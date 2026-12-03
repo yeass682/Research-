@@ -1,0 +1,647 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Upper Bhadra Lift Network</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;750&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical model for one curious reader, calm and exact
+   IDEA an engineer's glass relief model: land as a faint glass sheet, water works lit inside it
+   PICTURE full-screen 3D terrain with canals, rising mains, tunnels and pumps glowing through it
+   COLOUR night ground #081017, ink #e9f0f5, canal cyan, lift orange as the one hot accent, tunnel violet
+   TYPE Inter Tight display + Inter text
+   LAYOUT laptop: model fills the screen, details panel docked right; phone: model above, bottom sheet that peeks, opens half or full */
+:root{color-scheme:dark;--bg:#081017;--panel:rgba(11,19,27,.94);--panel2:#13212d;--ink:#e9f0f5;--mut:#9fb0bf;--rule:#243442;--canal:#3fd0ff;--approx:#93b4ff;--lift:#ff7a1a;--tunnel:#c591ff;--aq:#ffd23f;--pipe:#e9b46c;--rel:#5fe3c4;--river:#3f86b8;--res:#2f78b0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+#gl{position:fixed;inset:0;touch-action:none}
+#gl canvas{display:block;width:100%;height:100%}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:6px;padding:3px 9px 3px 6px;border-radius:999px;background:rgba(8,16,23,.78);border:1px solid var(--rule);font-size:12.5px;font-weight:500;white-space:nowrap;cursor:pointer;will-change:transform}
+.lbl i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c,#fff)}
+.lbl.pump i,.lbl.fillpump i{border-radius:2px;background:var(--lift)}
+.lbl.pump{border-color:rgba(255,122,26,.6)}
+.lbl:not(.dot):not(.town)::after{content:"";position:absolute;left:-8px;bottom:-8px;width:9px;height:9px;border-left:1.5px solid var(--c,#fff);transform:skewX(45deg);transform-origin:bottom left;opacity:.8}
+.lbl.town{background:none;border:0;color:var(--mut);font-size:12px;padding:0;gap:4px}
+.lbl.town i{width:4px;height:4px;background:var(--mut)}
+.lbl.dot{padding:0;border:0;background:none}
+.lbl.dot i{width:9px;height:9px;border:2px solid var(--bg)}
+.lbl.sel{background:var(--ink);color:#081017;border-color:var(--ink)}
+.lbl.off{visibility:hidden}
+.top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));pointer-events:none}
+.top>*{pointer-events:auto}
+h1{font:750 clamp(20px,2.6vw,30px)/1.05 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;margin:0 0 8px;text-shadow:0 1px 12px #081017}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:8px 12px;border-radius:7px;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--mut);min-height:36px}
+.seg button[aria-pressed=true]{background:var(--panel2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}
+.tools{display:flex;gap:8px}
+.ib{height:42px;min-width:42px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);background:var(--panel);cursor:pointer;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.ib:hover{border-color:#3a5063}
+.ib svg{width:18px;height:18px}
+#layers{position:fixed;top:calc(env(safe-area-inset-top,0px) + 62px);right:max(16px,env(safe-area-inset-right,0px));width:min(340px,calc(100vw - 32px));max-height:calc(100% - 140px);overflow:auto;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;z-index:5}
+#layers h3,.sheet h3{font:600 13px/1.3 Inter,sans-serif;color:var(--mut);margin:14px 0 6px}
+#layers h3:first-child{margin-top:0}
+.row{display:flex;align-items:center;gap:10px;min-height:38px;cursor:pointer;font-size:14px}
+.row input[type=checkbox]{width:18px;height:18px;accent-color:#3fd0ff;margin:0}
+.sw{width:26px;height:8px;border-radius:4px;flex:none;background:var(--c)}
+.sw.dash{background:repeating-linear-gradient(90deg,var(--c) 0 6px,transparent 6px 10px)}
+.sw.dot{height:4px;background:repeating-linear-gradient(90deg,var(--c) 0 3px,transparent 3px 6px)}
+.sw.sq{width:12px;height:12px;border-radius:2px;margin:0 7px}
+.rng{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:14px;margin-top:6px}
+.rng input{grid-column:1/3;width:100%;accent-color:#3fd0ff;height:28px}
+.rng b{font-weight:600;font-variant-numeric:tabular-nums}
+.sheet{position:fixed;left:0;right:0;bottom:0;height:var(--h,150px);background:var(--panel);border-top:1px solid var(--rule);border-radius:16px 16px 0 0;display:flex;flex-direction:column;z-index:4;transition:height .25s ease;padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet.drag{transition:none}
+.grab{height:22px;display:grid;place-items:center;cursor:grab;touch-action:none;flex:none}
+.grab::after{content:"";width:44px;height:5px;border-radius:3px;background:#3a4b5a}
+.sh-head{padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));flex:none}
+.sh-title{font:650 17px/1.25 'Inter Tight',Inter,sans-serif;margin:0 0 2px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.sh-title span{font:500 13px Inter,sans-serif;color:var(--mut);white-space:nowrap}
+.tabs{display:flex;gap:4px;margin:8px 0 0;border-bottom:1px solid var(--rule)}
+.tabs button{flex:1;border:0;background:none;padding:9px 4px 10px;font-size:13.5px;font-weight:600;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--canal)}
+.sh-body{overflow:auto;padding:12px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));flex:1;overscroll-behavior:contain}
+.sh-body p{margin:0 0 10px;color:#cdd8e1}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--rule);margin:2px 0 10px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+ul.facts{margin:0 0 12px;padding:0;list-style:none}
+ul.facts li{padding:7px 0;border-bottom:1px solid var(--rule)}
+.note{font-size:13.5px;color:var(--mut)}
+.lift{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:stretch;margin:4px 0 14px}
+.lift .bar{width:14px;border-radius:3px;background:linear-gradient(var(--lift),#7a3208)}
+.lift b{font:750 26px/1 'Inter Tight',sans-serif;color:var(--lift)}
+.lift div div{font-size:13px;color:var(--mut)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+.nums div{background:var(--panel2);border-radius:10px;padding:10px 12px}
+.nums b{display:block;font:750 22px/1.1 'Inter Tight',sans-serif}
+.nums span{font-size:12.5px;color:var(--mut)}
+ol.steps{margin:0 0 12px;padding:0;list-style:none;counter-reset:s}
+ol.steps li{position:relative;padding:0 0 12px 34px;counter-increment:s}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--c,#3fd0ff);color:#081017;font:700 12.5px/22px Inter,sans-serif;text-align:center}
+ol.steps b{display:block;font-weight:600}
+.st{display:grid;grid-template-columns:3.4em 14px minmax(0,1fr) auto;gap:4px 10px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:9px 0;border-bottom:1px solid var(--rule);cursor:pointer;font-size:14px}
+.st:hover{background:rgba(255,255,255,.03)}
+.st .k{color:var(--mut);font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+.st .z{color:var(--mut);font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+.st i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.st i.sq{border-radius:2px}
+.st small{display:block;color:var(--mut);font-size:12.5px}
+#prof{position:relative;height:230px;margin:4px 0 6px}
+#prof canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#probe-read{font-size:13.5px;color:var(--mut);min-height:22px;font-variant-numeric:tabular-nums}
+.src a{color:#8fd8ff;overflow-wrap:anywhere}
+.src li{margin-bottom:8px}
+#load{position:fixed;inset:0;display:grid;place-items:center;text-align:center;z-index:9;background:var(--bg);padding:24px}
+#load b{font:750 24px 'Inter Tight',sans-serif;display:block;margin-bottom:6px}
+#load span{color:var(--mut)}
+.attr{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(var(--h,150px) + 6px);font-size:11px;color:#6f8394;pointer-events:none}
+@media (min-width:900px){
+ .sheet{left:auto;top:calc(env(safe-area-inset-top,0px) + 16px);right:max(16px,env(safe-area-inset-right,0px));bottom:16px;width:390px;height:auto!important;border:1px solid var(--rule);border-radius:16px;padding-top:14px}
+ .grab{display:none}
+ #layers{right:428px}
+ .top{padding-right:428px}
+ .attr{bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none}}
+</style>
+
+<div id="load"><div><b>Upper Bhadra Lift Network</b><span id="loadmsg">Loading terrain and canal data…</span></div></div>
+<div id="gl"></div>
+<div id="labels"></div>
+<div class="top">
+  <div>
+    <h1>Upper Bhadra Lift Network</h1>
+    <div class="seg" role="group" aria-label="Area">
+      <button id="sc-head" aria-pressed="true">Lifts &amp; headworks</button>
+      <button id="sc-full" aria-pressed="false">Whole system</button>
+    </div>
+  </div>
+  <div class="tools">
+    <button class="ib" id="btn-home" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
+    <button class="ib" id="btn-layers" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Layers</button>
+  </div>
+</div>
+<div id="layers" hidden>
+  <h3>Water network</h3>
+  <label class="row"><span class="sw" style="--c:var(--canal)"></span><span style="flex:1">Gravity canals (mapped)</span></label>
+  <label class="row"><span class="sw" style="--c:var(--lift)"></span><span style="flex:1">Rising mains and pumps</span></label>
+  <label class="row"><span class="sw" style="--c:var(--tunnel)"></span><span style="flex:1">Tunnels (seen through the land)</span></label>
+  <label class="row"><span class="sw" style="--c:var(--aq)"></span><span style="flex:1">Aqueduct</span></label>
+  <label class="row"><input type="checkbox" id="ly-approx" checked><span class="sw dash" style="--c:var(--approx)"></span><span style="flex:1">Approximate routes</span></label>
+  <label class="row"><input type="checkbox" id="ly-pipes" checked><span class="sw dot" style="--c:var(--pipe)"></span><span style="flex:1">Tank-filling pipes (illustrative)</span></label>
+  <label class="row"><input type="checkbox" id="ly-flow" checked><span class="sw" style="--c:linear-gradient(90deg,#3fd0ff,#fff,#3fd0ff)"></span><span style="flex:1">Animate flow direction</span></label>
+  <h3>Reference</h3>
+  <label class="row"><input type="checkbox" id="ly-land" checked><span class="sw sq" style="--c:#6f8698"></span><span style="flex:1">Land surface</span></label>
+  <label class="row"><input type="checkbox" id="ly-cont" checked><span class="sw" style="--c:#9fb3c4;height:2px"></span><span style="flex:1">Contour lines</span></label>
+  <label class="row"><input type="checkbox" id="ly-water" checked><span class="sw sq" style="--c:var(--res)"></span><span style="flex:1">Reservoirs and tanks</span></label>
+  <label class="row"><input type="checkbox" id="ly-river" checked><span class="sw" style="--c:var(--river);height:3px"></span><span style="flex:1">Rivers</span></label>
+  <label class="row"><input type="checkbox" id="ly-town" checked><span class="sw sq" style="--c:var(--mut);border-radius:50%;width:6px;height:6px;margin:0 10px"></span><span style="flex:1">Towns</span></label>
+  <h3>View</h3>
+  <div class="rng"><span>Land opacity</span><b id="v-op">45%</b><input type="range" id="r-op" min="5" max="100" value="45"></div>
+  <div class="rng"><span>Vertical exaggeration</span><b id="v-ex">4×</b><input type="range" id="r-ex" min="1" max="15" value="4"></div>
+</div>
+<div class="sheet" id="sheet">
+  <div class="grab" id="grab" aria-label="Resize panel"></div>
+  <div class="sh-head">
+    <div class="sh-title" id="sh-title">How the water climbs<span id="sh-sub"></span></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-t="info" aria-selected="true">Info</button>
+      <button role="tab" data-t="route" aria-selected="false">Route</button>
+      <button role="tab" data-t="profile" aria-selected="false">Profile</button>
+      <button role="tab" data-t="src" aria-selected="false">Sources</button>
+    </div>
+  </div>
+  <div class="sh-body" id="sh-body"></div>
+</div>
+<div class="attr">Terrain: AWS Terrain Tiles · Map data © OpenStreetMap contributors</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const KIND = {
+  canal:{c:'--canal',r:1,dash:1.2,label:'Gravity canal'},
+  'canal-approx':{c:'--approx',r:.85,dash:1.2,gap:.4,label:'Gravity canal, approximate route'},
+  rising:{c:'--lift',r:1.7,dash:.35,label:'Rising main (pumped)'},
+  tunnel:{c:'--tunnel',r:1.05,dash:1.2,label:'Tunnel'},
+  aqueduct:{c:'--aq',r:1.35,dash:1.2,label:'Aqueduct'},
+  pipe:{c:'--pipe',r:.38,dash:.6,gap:.22,label:'Tank-filling pipeline (illustrative)'},
+  release:{c:'--rel',r:.55,dash:1.2,gap:.5,label:'Natural channel to reservoir'}
+};
+const MK = {pump:['--lift',10,'Pump house'],fillpump:['--lift',4,'Tank-filling lift'],offtake:['--pipe',3,'Gravity offtake'],delivery:['--canal',7,'Delivery chamber'],
+  portal:['--tunnel',8,'Tunnel portal'],distrib:['--canal',9,'Distribution chamber'],aqueduct:['--aq',7,'Aqueduct'],intake:['--canal',8,'Intake'],
+  outfall:['--canal',6,'Outfall'],reservoir:['--res',7,'Reservoir'],release:['--rel',6,'Escape'],tank:['--pipe',1,'Tank'],town:['--mut',2,'Town']};
+const CONF = {mapped:['#3fd0ff','Mapped (OpenStreetMap)'],reported:['#ffd23f','Reported in official notes or news'],approx:['#93b4ff','Approximate, placed from terrain'],illustrative:['#e9b46c','Illustrative, not surveyed']};
+const SC = {
+  head:{exag:5,contour:20,r:.1,cam:[-3,46,47],phone:[-58,62,16],zoom:9,pz:3},
+  full:{exag:9,contour:50,r:.3,cam:[0,150,175],phone:[-150,210,70],zoom:30,pz:9}
+};
+const ORDER = ['s1-pump1','s1-pump2','s1-dc','s1-out','bhadra-res','lakkavalli-intake','s2-ph1','s2-aq','s2-ph2','tlis-pump','tun-in','tun-out','cbc-t-in','vv-escape','gonur','cbc-end'];
+const BRANCH = ['tbc-end','jbc-end','vvs','gajanur'];
+
+let D, S, cur = 'head', exag = 4, opacity = .45, flow = true, sel = null, tab = 'info';
+const show = {approx:true, pipes:true, land:true, cont:true, water:true, river:true, town:true};
+let curR = .1;
+function wantR() { return Math.min(SC[cur].r * 1.4, Math.max(.012, camera.position.distanceTo(controls.target) * .0017)); }
+function maybeRadius() { const w = wantR(); if (Math.abs(Math.log(w / curR)) > Math.log(1.45)) { curR = w; buildNetwork(); } }
+let renderer, scene, camera, controls, terrain, terrainMat, netGroup, markGroup, probe, kx, ky, latc, lonc;
+let lineObjs = [], labelEls = [], dirty = true, tStart = performance.now(), fly = null;
+const COL = {};
+
+// ---------- loading with progress
+(async () => {
+  try {
+    const res = await fetch('data.json');
+    const rd = res.body.getReader(); let got = 0; const parts = [];
+    for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; $('#loadmsg').textContent = `Loading terrain and canal data… ${(got/1048576).toFixed(1)} MB`; }
+    const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+    D = JSON.parse(new TextDecoder().decode(buf));
+    init();
+    $('#load').hidden = true;
+  } catch (e) { $('#loadmsg').textContent = 'Could not load the model data. ' + e.message; }
+})();
+
+function b64(s) { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+
+function init() {
+  for (const k of ['--canal','--approx','--lift','--tunnel','--aq','--pipe','--rel','--river','--res','--mut']) COL[k] = new THREE.Color(css(k));
+  renderer = new THREE.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  $('#gl').appendChild(renderer.domElement);
+  scene = new THREE.Scene(); scene.background = new THREE.Color('#081017');
+  camera = new THREE.PerspectiveCamera(45, 1, .05, 3000);
+  controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = .09; controls.maxPolarAngle = Math.PI * .495; controls.minDistance = .4;
+  controls.addEventListener('change', () => dirty = true);
+  controls.addEventListener('end', () => setTimeout(maybeRadius, 60));
+  probe = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({color:'#ffffff'}));
+  probe.visible = false; scene.add(probe);
+  addEventListener('resize', resize);
+  wireUI();
+  setScene('head', true);
+  resize();
+  renderer.setAnimationLoop(loop);
+}
+
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  // keep the model's centre in the part of the screen the panel does not cover
+  if (w >= 900) camera.setViewOffset(w, h, 210, 0, w, h);
+  else { const sh = $('#sheet').offsetHeight || 150; camera.setViewOffset(w, h, 0, Math.round(sh * .45), w, h); }
+  camera.updateProjectionMatrix(); dirty = true;
+}
+
+// ---------- geometry helpers
+let G, gw, gh;
+function X(lon) { return (lon - lonc) * kx; }
+function Z(lat) { return (latc - lat) * ky; }
+function ground(lat, lon) {
+  const y = (S.lat1 - lat) / (S.lat1 - S.lat0) * (gh - 1), x = (lon - S.lon0) / (S.lon1 - S.lon0) * (gw - 1);
+  const i = Math.max(0, Math.min(gh - 2, Math.floor(y))), j = Math.max(0, Math.min(gw - 2, Math.floor(x))), fy = y - i, fx = x - j;
+  const a = G[i*gw+j], b = G[i*gw+j+1], c = G[(i+1)*gw+j], d = G[(i+1)*gw+j+1];
+  return (a*(1-fx)*(1-fy) + b*fx*(1-fy) + c*(1-fx)*fy + d*fx*fy) / 4;
+}
+const inBox = (lat, lon, m = 0) => lat > S.lat0 + m && lat < S.lat1 - m && lon > S.lon0 + m && lon < S.lon1 - m;
+function P3(lat, lon, z) { return new THREE.Vector3(X(lon), z / 1000 * exag, Z(lat)); }
+
+function setScene(name, first) {
+  cur = name; S = D.scenes[name]; exag = SC[name].exag; curR = SC[name].r;
+  $('#sc-head').setAttribute('aria-pressed', name === 'head'); $('#sc-full').setAttribute('aria-pressed', name === 'full');
+  $('#r-ex').value = exag; $('#v-ex').textContent = exag + '×';
+  latc = (S.lat0 + S.lat1) / 2; lonc = (S.lon0 + S.lon1) / 2; kx = 111.32 * Math.cos(latc * Math.PI / 180); ky = 110.57;
+  G = new Uint16Array(b64(S.elev).buffer); gw = S.w; gh = S.h;
+  buildTerrain(); buildNetwork(); buildLabels();
+  if (sel && !visibleItem(sel)) sel = null;
+  home(true); renderPanel();
+}
+
+function buildTerrain() {
+  if (terrain) { scene.remove(terrain); terrain.geometry.dispose(); }
+  const W = b64(S.water), n = gw * gh;
+  const pos = new Float32Array(n * 3), el = new Float32Array(n), wa = new Float32Array(n);
+  for (let i = 0; i < gh; i++) for (let j = 0; j < gw; j++) {
+    const k = i * gw + j, e = G[k] / 4;
+    pos[k*3] = X(S.lon0 + j / (gw - 1) * (S.lon1 - S.lon0)); pos[k*3+1] = e / 1000; pos[k*3+2] = Z(S.lat1 - i / (gh - 1) * (S.lat1 - S.lat0));
+    el[k] = e; wa[k] = W[k];
+  }
+  const idx = new Uint32Array((gw - 1) * (gh - 1) * 6); let t = 0;
+  for (let i = 0; i < gh - 1; i++) for (let j = 0; j < gw - 1; j++) { const a = i*gw+j, b = a+1, c = a+gw, d = c+1; idx[t++]=a; idx[t++]=c; idx[t++]=b; idx[t++]=b; idx[t++]=c; idx[t++]=d; }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aElev', new THREE.BufferAttribute(el, 1)); g.setAttribute('aWater', new THREE.BufferAttribute(wa, 1));
+  g.setIndex(new THREE.BufferAttribute(idx, 1));
+  terrainMat = terrainMat || new THREE.ShaderMaterial({
+    transparent:true, depthWrite:false, extensions:{derivatives:true},
+    uniforms:{uOp:{value:opacity}, uCont:{value:20}, uShowC:{value:1}, uShowW:{value:1}, uLand:{value:1}, uMin:{value:500}, uMax:{value:1200},
+      uLow:{value:new THREE.Color('#1b2a37')}, uHigh:{value:new THREE.Color('#8ba0b2')}, uLine:{value:new THREE.Color('#b9cad8')}, uWat:{value:new THREE.Color('#2f78b0')}, uTank:{value:new THREE.Color('#3b8fc4')}},
+    vertexShader:`attribute float aElev;attribute float aWater;varying float vE;varying float vW;varying vec3 vP;
+      void main(){vE=aElev;vW=aWater;vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+    fragmentShader:`uniform float uOp,uCont,uShowC,uShowW,uLand,uMin,uMax;uniform vec3 uLow,uHigh,uLine,uWat,uTank;varying float vE;varying float vW;varying vec3 vP;
+      void main(){vec3 n=normalize(cross(dFdx(vP),dFdy(vP)));float sh=clamp(dot(n,normalize(vec3(-.45,.8,-.35)))*.75+.35,.15,1.25);
+      float t=clamp((vE-uMin)/(uMax-uMin),0.,1.);vec3 c=mix(uLow,uHigh,pow(t,.8))*sh;float a=uOp*uLand;
+      float f=vE/uCont;float g=abs(fract(f-.5)-.5)/fwidth(f);float ln=1.-min(g,1.);
+      float fm=vE/(uCont*5.);float gm=abs(fract(fm-.5)-.5)/fwidth(fm);float mj=1.-min(gm/1.4,1.);
+      float L=max(ln*.45,mj)*uShowC;c=mix(c,uLine,L*.75);a=max(a,L*.5);
+      if(vW>.5&&uShowW>.5){c=(vW>1.5?uTank:uWat)*(.75+.3*sh);a=max(a,.82);}
+      if(a<.01)discard;gl_FragColor=vec4(c,a);}`
+  });
+  const u = terrainMat.uniforms;
+  u.uCont.value = SC[cur].contour; u.uMin.value = S.zmin; u.uMax.value = Math.min(S.zmax, S.zmin + 900);
+  terrainMat.depthWrite = opacity > .97;
+  terrain = new THREE.Mesh(g, terrainMat); terrain.renderOrder = 2; terrain.scale.y = exag; scene.add(terrain);
+}
+
+function tubeGeo(P, r, rad) {
+  const n = P.length, pos = new Float32Array(n*rad*3), nor = new Float32Array(n*rad*3), dist = new Float32Array(n*rad), idx = [];
+  let N = null, d = 0; const t = new THREE.Vector3(), B = new THREE.Vector3(), v = new THREE.Vector3();
+  for (let i = 0; i < n; i++) {
+    t.subVectors(P[Math.min(i+1, n-1)], P[Math.max(i-1, 0)]).normalize();
+    if (!N) N = new THREE.Vector3().crossVectors(t, Math.abs(t.y) > .9 ? new THREE.Vector3(1,0,0) : new THREE.Vector3(0,1,0)).normalize();
+    B.crossVectors(t, N).normalize(); N.crossVectors(B, t).normalize();
+    if (i) d += P[i].distanceTo(P[i-1]);
+    for (let k = 0; k < rad; k++) {
+      const a = k / rad * Math.PI * 2; v.copy(N).multiplyScalar(Math.cos(a)).addScaledVector(B, Math.sin(a));
+      const q = (i*rad+k)*3; pos[q] = P[i].x + v.x*r; pos[q+1] = P[i].y + v.y*r; pos[q+2] = P[i].z + v.z*r; nor[q] = v.x; nor[q+1] = v.y; nor[q+2] = v.z; dist[i*rad+k] = d;
+    }
+  }
+  for (let i = 0; i < n-1; i++) for (let k = 0; k < rad; k++) { const a = i*rad+k, b = i*rad+(k+1)%rad; idx.push(a, a+rad, b, b, a+rad, b+rad); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('aDist', new THREE.BufferAttribute(dist, 1)); g.setIndex(idx);
+  return g;
+}
+const tubeVS = `attribute float aDist;varying float vD;varying vec3 vN;void main(){vD=aDist;vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const tubeFS = `uniform vec3 uC;uniform float uT,uDash,uGap,uFlow,uHi;varying float vD;varying vec3 vN;
+  void main(){if(uGap>0.&&fract(vD/uGap)>.58)discard;float l=.5+.55*max(dot(vN,normalize(vec3(.3,.9,.45))),0.);
+  float s=fract(vD/uDash-uT);float p=uFlow*smoothstep(0.,.06,s)*(1.-smoothstep(.18,.42,s));
+  vec3 c=uC*l+uC*.55*p+vec3(.9)*uHi*.45;gl_FragColor=vec4(c,1.);}`;
+
+function lineVisible(l) {
+  if (l.kind === 'river') return show.river;
+  if (l.kind === 'pipe') return show.pipes;
+  if (l.conf === 'approx' && l.kind !== 'rising') return show.approx;
+  return true;
+}
+
+function buildNetwork() {
+  if (netGroup) { scene.remove(netGroup); netGroup.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
+  if (markGroup) scene.remove(markGroup);
+  netGroup = new THREE.Group(); markGroup = new THREE.Group(); lineObjs = [];
+  const R = curR, m = 0.002;
+  for (const l of D.lines) {
+    const runs = []; let run = [];
+    for (const [lat, lon, z] of l.pts) {
+      if (inBox(lat, lon, m)) {
+        const off = l.kind === 'river' ? 4 : l.kind === 'pipe' ? 3 : l.kind === 'release' ? 5 : 0;
+        run.push(P3(lat, lon, z == null ? ground(lat, lon) + off : z + (l.kind === 'canal' || l.kind === 'canal-approx' ? 2 : 0)));
+      } else if (run.length) { runs.push(run); run = []; }
+    }
+    if (run.length) runs.push(run);
+    for (const P of runs) {
+      if (P.length < 2) continue;
+      let obj;
+      if (l.kind === 'river') {
+        obj = new THREE.Line(new THREE.BufferGeometry().setFromPoints(P), new THREE.LineBasicMaterial({color:COL['--river'], transparent:true, opacity:.8}));
+      } else {
+        const K = KIND[l.kind];
+        const mat = new THREE.ShaderMaterial({vertexShader:tubeVS, fragmentShader:tubeFS,
+          uniforms:{uC:{value:COL[K.c]}, uT:{value:0}, uDash:{value:K.dash * R * 18}, uGap:{value:(K.gap || 0) * R * 18}, uFlow:{value:flow ? 1 : 0}, uHi:{value:0}}});
+        obj = new THREE.Mesh(tubeGeo(P, R * K.r, l.kind === 'pipe' ? 5 : 10), mat);
+      }
+      obj.userData.line = l; obj.visible = lineVisible(l);
+      netGroup.add(obj); lineObjs.push(obj);
+    }
+  }
+  for (const mk of D.markers) {
+    if (!inBox(mk.lat, mk.lon) || ['town','tank','reservoir'].includes(mk.kind)) continue;
+    const R2 = R * (mk.kind === 'pump' ? 1.15 : mk.kind === 'fillpump' ? .8 : 1.1);
+    const geo = mk.kind.includes('pump') ? new THREE.BoxGeometry(R2*2.4, R2*1.3, R2*1.6) : new THREE.SphereGeometry(R2, 14, 10);
+    const o = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({color:COL[MK[mk.kind][0]]}));
+    const z = mk.z == null ? ground(mk.lat, mk.lon) : mk.z;
+    o.position.copy(P3(mk.lat, mk.lon, z)); if (mk.kind.includes('pump')) o.position.y += R2 * .7;
+    o.userData.mk = mk; o.visible = mk.conf !== 'illustrative' || show.pipes;
+    markGroup.add(o);
+  }
+  scene.add(netGroup); scene.add(markGroup);
+  probe.scale.setScalar(R * 2.2);
+  highlight(); dirty = true;
+}
+
+function buildLabels() {
+  const box = $('#labels'); box.innerHTML = ''; labelEls = [];
+  for (const mk of D.markers) {
+    if (!inBox(mk.lat, mk.lon)) continue;
+    const [c, pri] = MK[mk.kind];
+    const el = document.createElement('button');
+    const small = mk.kind === 'tank' || mk.kind === 'offtake' || mk.kind === 'fillpump';
+    el.className = 'lbl ' + mk.kind + (small ? ' dot' : '');
+    el.style.setProperty('--c', `var(${c})`);
+    el.innerHTML = '<i></i>' + (small ? '' : `<span>${esc(mk.name)}</span>`);
+    el.setAttribute('aria-label', mk.name);
+    el.onclick = e => { e.stopPropagation(); select({type:'mk', id:mk.id}, true); };
+    box.appendChild(el);
+    const z = mk.z == null ? ground(mk.lat, mk.lon) + 10 : mk.z;
+    labelEls.push({el, mk, pri, pos:P3(mk.lat, mk.lon, z), w:0, h:0});
+  }
+  dirty = true;
+}
+
+function placeLabels() {
+  const W = innerWidth, H = innerHeight, v = new THREE.Vector3(), placed = [];
+  for (const el of document.querySelectorAll('.top > div')) { const q = el.getBoundingClientRect(); placed.push({x:q.x - 4, y:q.y - 4, w:q.width + 8, h:q.height + 8}); }
+  const sheetTop = innerWidth >= 900 ? H : H - $('#sheet').offsetHeight;
+  const rightEdge = innerWidth >= 900 ? W - 420 : W;
+  const items = labelEls.slice().sort((a, b) => (isSel(b) - isSel(a)) || (b.pri - a.pri));
+  for (const L of items) {
+    const mk = L.mk;
+    let ok = (mk.kind !== 'town' || show.town) && (mk.conf !== 'illustrative' || show.pipes) && (mk.conf !== 'approx' || show.approx || mk.kind === 'pump' || mk.kind === 'delivery');
+    if (ok) { v.copy(L.pos); v.project(camera); ok = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1; }
+    if (!ok) { L.el.classList.add('off'); continue; }
+    if (!L.w) { L.w = L.el.offsetWidth; L.h = L.el.offsetHeight; }
+    const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H;
+    const dotty = L.el.classList.contains('dot') || mk.kind === 'town';
+    const r = dotty ? {x: x - L.w / 2, y: y - L.h / 2, w: L.w, h: L.h} : {x: x + 8, y: y - L.h - 8, w: L.w, h: L.h};
+    const hit = !isSel(L) && (r.y + r.h > sheetTop || r.x > rightEdge || r.y < 0 || placed.some(p => r.x < p.x + p.w + 4 && r.x + r.w + 4 > p.x && r.y < p.y + p.h + 2 && r.y + r.h + 2 > p.y));
+    if (hit) { L.el.classList.add('off'); continue; }
+    if (!dotty || mk.kind === 'town') placed.push(r);
+    L.el.classList.remove('off');
+    L.el.style.transform = `translate(${r.x.toFixed(1)}px,${r.y.toFixed(1)}px)`;
+  }
+}
+const isSel = L => sel && sel.type === 'mk' && sel.id === L.mk.id ? 1 : 0;
+
+// ---------- camera
+function home(instant) {
+  const c = innerWidth < 600 ? SC[cur].phone : SC[cur].cam;
+  const to = {t:new THREE.Vector3(0, .7 * exag, 0), p:new THREE.Vector3(c[0], c[1], c[2])};
+  if (instant) { controls.target.copy(to.t); camera.position.copy(to.p); controls.update(); dirty = true; }
+  else flyTo(to.t, to.p);
+}
+function flyTo(t, p) { fly = {t0:controls.target.clone(), p0:camera.position.clone(), t1:t, p1:p, s:performance.now(), d:900}; }
+function focus(lat, lon, z, close) {
+  const t = P3(lat, lon, z);
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  if (dir.y < .45) { dir.y = .45; dir.normalize(); }
+  if (close) { dir.y = 0; dir.normalize(); dir.y = .32; dir.normalize(); }
+  const dist = (close ? SC[cur].pz : SC[cur].zoom) * (innerWidth < 600 ? 1.3 : 1);
+  flyTo(t, t.clone().addScaledVector(dir, dist));
+}
+
+// ---------- selection & panel
+function findItem(s) {
+  if (!s) return null;
+  if (s.type === 'mk') return D.markers.find(m => m.id === s.id);
+  return D.lines.find(l => l.id === s.id);
+}
+function visibleItem(s) {
+  const it = findItem(s); if (!it) return false;
+  if (s.type === 'mk') return inBox(it.lat, it.lon);
+  return it.pts.some(p => inBox(p[0], p[1]));
+}
+function select(s, doFocus) {
+  if (s && !visibleItem(s) && cur === 'head') setScene('full');
+  sel = s; highlight(); setTab('info'); openSheet('half');
+  if (s && doFocus) {
+    const it = findItem(s);
+    if (s.type === 'mk') focus(it.lat, it.lon, it.z == null ? ground(it.lat, it.lon) : it.z, ['pump','delivery','portal','distrib','aqueduct','intake'].includes(it.kind));
+    else { const p = it.pts[Math.floor(it.pts.length / 2)]; focus(p[0], p[1], p[2] == null ? ground(p[0], p[1]) : p[2]); }
+  }
+  dirty = true;
+}
+function highlight() {
+  const it = sel && sel.type === 'line' ? findItem(sel) : null;
+  for (const o of lineObjs) if (o.material.uniforms) o.material.uniforms.uHi.value = it && (o.userData.line === it || (it.group !== 'main' && it.group !== 'river' && o.userData.line.group === it.group)) ? 1 : 0;
+  for (const L of labelEls) L.el.classList.toggle('sel', !!isSel(L));
+}
+
+function confBadge(c) { const [col, t] = CONF[c] || CONF.mapped; return `<div class="badge" style="--c:${col}"><i></i>${esc(t)}</div>`; }
+function overview() {
+  return `<p>Two pumped lifts raise river water onto the Chitradurga plateau. From the Ajjampura tunnel onwards, gravity carries it down two long branch canals, and small lifts and pipes fill the tanks.</p>
+  <div class="nums"><div><b>29.9 TMC</b><span>a year: 17.4 Tunga + 12.5 Bhadra</span></div><div><b>2,25,515 ha</b><span>drip and micro irrigation</span></div>
+  <div><b>367 tanks</b><span>filled: 157 CBC + 131 TBC + 79 Tarikere</span></div><div><b>₹21,500 cr</b><span>revised cost; about ₹11,500 cr spent by Sept 2026</span></div></div>
+  <ol class="steps">
+  <li style="--c:var(--lift)"><b>Tunga lift (Stage 1)</b>Two pump stages raise the Tunga about 89 m over the divide. An 11.26 km canal then drops it into the Bhadra reservoir. Only the last power-line towers were pending in Sept 2026.</li>
+  <li style="--c:var(--res)"><b>Bhadra reservoir</b>Stores the Tunga water with Bhadra's own 12.5 TMC share. FRL is about 657.7 m.</li>
+  <li style="--c:var(--lift)"><b>Bhadra lift (Stage 2)</b>From the Lakkavalli intake, two pump houses lift about 50 m and 44 m along a 40.3 km canal, to about 740 m. Reported physically complete.</li>
+  <li style="--c:var(--tunnel)"><b>Ajjampura tunnel</b>About 7 km under the ridge into the Vedavathi basin, ending at the distribution chamber.</li>
+  <li style="--c:var(--canal)"><b>Gravity branches</b>Chitradurga Branch (about 135 to 140 km, 1,07,265 ha), Tumkur Branch (about 158 to 160 km, 84,900 ha) and Jagalur Branch (26 km, 13,200 ha). About 2 TMC goes to Vani Vilas Sagar.</li>
+  <li style="--c:var(--pipe)"><b>Last mile</b>Land above the canal needs its own lifts. The Tarikere scheme pumps from the canal for 20,150 ha and 79 tanks.</li></ol>
+  <p class="note">The command areas add up exactly: 1,07,265 + 84,900 + 20,150 + 13,200 = 2,25,515 ha. Tap any pump, tunnel or canal in the model for details. Solid lines are mapped, dashed are approximate, dotted are illustrative.</p>`;
+}
+function infoHTML() {
+  const it = findItem(sel);
+  if (!it) return overview();
+  if (sel.type === 'mk') {
+    const lift = it.lift ? `<div class="lift"><div class="bar"></div><div><b>+${Math.round(it.lift[1] - it.lift[0])} m</b><div>from about ${Math.round(it.lift[0])} m to ${Math.round(it.lift[1])} m above sea level</div></div></div>` : '';
+    const z = it.z != null ? `<li>Water level here: about ${Math.round(it.z)} m</li>` : (it.kind !== 'town' ? `<li>Ground: about ${Math.round(groundSafe(it.lat, it.lon))} m</li>` : `<li>Ground: about ${Math.round(groundSafe(it.lat, it.lon))} m</li>`);
+    return confBadge(it.conf) + lift + `<ul class="facts">${(it.facts || []).map(f => `<li>${esc(f)}</li>`).join('')}${z}</ul>` + (it.note ? `<p class="note">${esc(it.note)}</p>` : '') + `<p class="note">${it.lat.toFixed(4)}° N, ${it.lon.toFixed(4)}° E</p>`;
+  }
+  const len = it.pts.reduce((s, p, i) => i ? s + Math.hypot((p[1]-it.pts[i-1][1])*107.9, (p[0]-it.pts[i-1][0])*110.6) : 0, 0);
+  const zs = it.pts.map(p => p[2]).filter(z => z != null);
+  const lv = zs.length ? `<li>Water level ${Math.round(zs[0])} m at start, ${Math.round(zs[zs.length-1])} m at end</li>` : '';
+  return confBadge(it.conf) + `<p>${esc(it.info || (it.kind === 'pipe' ? 'Shows how tanks near the canal are fed through buried pipes. Where a tank sits above the canal, a small pump at the offtake lifts the water. The real pipe alignments are not in open data.' : ''))}</p>
+    <ul class="facts"><li>${esc(KIND[it.kind] ? KIND[it.kind].label : 'River')}</li><li>Drawn length about ${len.toFixed(1)} km</li>${lv}</ul>`;
+}
+const groundSafe = (la, lo) => inBox(la, lo) ? ground(la, lo) : 0;
+
+function kmOf(mk) {
+  let best = 1e9, bi = -1;
+  D.profile.forEach((r, i) => { const d = Math.hypot((r[5]-mk.lon)*107.9, (r[4]-mk.lat)*110.6); if (d < best) { best = d; bi = i; } });
+  return best < 2.5 ? D.profile[bi][0] : null;
+}
+function routeHTML() {
+  const row = id => { const m = D.markers.find(x => x.id === id); if (!m) return ''; const k = kmOf(m); const c = MK[m.kind][0];
+    const z = m.z != null ? Math.round(m.z) + ' m' : '';
+    return `<button class="st" data-id="${esc(m.id)}"><span class="k">${k != null ? Math.round(k) + ' km' : ''}</span><i class="${m.kind.includes('pump') ? 'sq' : ''}" style="--c:var(${c})"></i><span>${esc(m.name)}<small>${esc(m.sub || MK[m.kind][2])}</small></span><span class="z">${z}</span></button>`; };
+  return `<p class="note">Distances run along the main line from the Tunga intake. Levels are water levels above sea level.</p>${ORDER.map(row).join('')}<h3>Branches and reservoirs</h3>${BRANCH.map(row).join('')}`;
+}
+function srcHTML() {
+  const S = [
+    ['Visvesvaraya Jala Nigam: Upper Bhadra Project (packages, canal lengths, areas, tanks, Tarikere lift)', 'https://vjnl.karnataka.gov.in/info-2/Upper+Bhadra+Project/en'],
+    ['Swarajya, Feb 2022: national project status, 40.3 km Stage-2 canal, two pump houses, Jambadahalla aqueduct, 7 km tunnel', 'https://swarajyamag.com/news-brief/karnatakas-upper-bhadra-irrigation-project-granted-national-project-status-what-it-means-for-people-of-the-state'],
+    ['Deccan Herald, 2019: pilot release from Pump House-2 at Bettatavarekere, 44 m lift, 18,412 hp, 500 cusec', 'https://www.deccanherald.com/india/karnataka/bhadra-water-flows-into-vani-vilas-sagar-dam-766085.html'],
+    ['The Bengaluru Live, 6 Sept 2026: trial flow into the Chitradurga Branch, Gonur, Tunga tower works, costs', 'https://thebengalurulive.com/upper-bhadra-project-milestone-trial-water-flow-begins-towards-chitradurga-%E2%82%B921500-crore-project-targets-2-25-lakh-hectares/'],
+    ['Brief note on Upper Bhadra Project (MoEF, 2015): 89 m static head in two stages, 11.263 km Tunga canal, branch lengths, about 242 MW (read through search excerpts)', 'https://environmentclearance.nic.in/writereaddata/Online/TOR/0_0_17_Mar_2015_1701255971Additionaldetails.pdf'],
+    ['Deccan Herald, Jan 2025: ₹5,300 crore central assistance not yet released', 'https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fkarnataka-cm-writes-to-pm-fm-seeking-release-of-rs-5300-cr-for-upper-bhadra-project-3373010'],
+    ['Tarikere Lift Irrigation Scheme Package-I tender (2017): 6,556 ha and 59 tanks', 'https://www.tendertiger.co.in/viewtenderdetail.aspx?SrNo=27545388&tendertype=995524332a1bb7290hserF&Year=0'],
+    ['Industry report placing Stage-1 at Mutthinakoppa (N.R. Pura taluk)', 'https://hydel-power.industry-focus.net/karnataka-hydel-projects/88-karnataka-neeravari-nigam-plans-upper-bhadra-lift-irrigation-project-stage-i-in-mutthinakoppa.html'],
+    ['Wikipedia: Upper Bhadra Irrigation project (history, 6.9 km tunnel, Jagalur branch)', 'https://en.wikipedia.org/wiki/Upper_Bhadra_Irrigation_project'],
+    ['OpenStreetMap: canal, tunnel and aqueduct geometry, reservoirs, tanks, rivers (ODbL)', 'https://www.openstreetmap.org/copyright'],
+    ['AWS Terrain Tiles (SRTM-derived elevation)', 'https://registry.opendata.aws/terrain-tiles/']];
+  return `<h3>How this model was built</h3>
+  <ul class="facts"><li><b>Mapped:</b> the Stage-2 canal from Lakkavalli to the Ajjampura tunnel and the full Chitradurga Branch come from OpenStreetMap. The pump-house steps show in the terrain profile exactly where the mapped canal jumps uphill.</li>
+  <li><b>Reported:</b> lift heights, lengths, areas and status come from the sources below. Pump House-1's head (about 50 m) is estimated from terrain. Pump House-2's 44 m is reported.</li>
+  <li><b>Approximate:</b> the Tunga lift, Tumkur Branch and Jagalur Branch are not in open map data. They are drawn as terrain-following routes between places the project is reported to serve. Treat them as diagrams of the mechanism, not alignments.</li>
+  <li><b>Illustrative:</b> tank-filling pipes link real tanks to the canal with the shortest pipe network, to show how the last mile works. The project's actual tank list is not public in map form.</li>
+  <li><b>Where sources disagree:</b> the tunnel is given as 6.9 km and 7 km. The Chitradurga Branch is 134.6 km (VJNL) or 139.6 km (2015 note). The Tumkur Branch is 159.7 or 157.5 km.</li></ul>
+  <h3>Sources</h3><ul class="src">${S.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>`;
+}
+
+function renderPanel() {
+  const it = findItem(sel);
+  $('#sh-title').innerHTML = (it ? esc(it.name) : 'How the water climbs') + `<span>${it ? esc(sel.type === 'mk' ? (MK[it.kind] || [])[2] || '' : (KIND[it.kind] || {label:'River'}).label.split(',')[0]) : ''}</span>`;
+  const b = $('#sh-body');
+  if (tab === 'info') b.innerHTML = (it && it.sub ? `<p class="note" style="margin-top:-4px">${esc(it.sub)}</p>` : '') + infoHTML();
+  if (tab === 'route') b.innerHTML = routeHTML();
+  if (tab === 'src') b.innerHTML = srcHTML();
+  if (tab === 'profile') { b.innerHTML = `<p class="note">Water level (coloured) over the ground (grey) from the Tunga intake to the Chitradurga Branch tail. The orange steps are the pumps. Drag across the chart to move the white probe in the model.</p><div id="prof"><canvas></canvas></div><div id="probe-read">Drag across the chart</div>`; drawProfile(); }
+  b.querySelectorAll('.st').forEach(e => e.onclick = () => select({type:'mk', id:e.dataset.id}, true));
+  if (tab !== 'profile') probe.visible = false;
+}
+function setTab(t) { tab = t; document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t)); renderPanel(); }
+
+// ---------- profile chart
+let profX = null;
+function drawProfile(hx) {
+  const wrap = $('#prof'); if (!wrap) return;
+  const cv = wrap.querySelector('canvas'), dpr = Math.min(devicePixelRatio, 2), W = wrap.clientWidth, H = wrap.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.scale(dpr, dpr);
+  const P = D.profile, m = {l:42, r:10, t:20, b:26};
+  const kmax = P[P.length-1][0], zmin = 570, zmax = 800;
+  const x = k => m.l + k / kmax * (W - m.l - m.r), y = z => m.t + (1 - (Math.min(Math.max(z, zmin), zmax) - zmin) / (zmax - zmin)) * (H - m.t - m.b);
+  g.font = '12px Inter,sans-serif'; g.fillStyle = '#7f93a4'; g.strokeStyle = '#22313f'; g.lineWidth = 1;
+  for (let z = 600; z <= 800; z += 50) { g.beginPath(); g.moveTo(m.l, y(z)); g.lineTo(W - m.r, y(z)); g.stroke(); g.fillText(z + ' m', 2, y(z) + 4); }
+  for (let k = 0; k <= kmax; k += 50) g.fillText(k + ' km', Math.min(x(k) - 10, W - 44), H - 7);
+  g.beginPath(); g.moveTo(x(0), H - m.b); P.forEach(r => g.lineTo(x(r[0]), y(r[1]))); g.lineTo(x(kmax), H - m.b); g.closePath();
+  g.fillStyle = 'rgba(139,160,178,.22)'; g.fill();
+  g.beginPath(); P.forEach((r, i) => i ? g.lineTo(x(r[0]), y(r[1])) : g.moveTo(x(r[0]), y(r[1]))); g.strokeStyle = 'rgba(160,180,196,.55)'; g.stroke();
+  const colOf = k => ({rising:css('--lift'), pump:css('--lift'), tunnel:css('--tunnel'), reservoir:css('--res')}[k] || css('--canal'));
+  for (let i = 1; i < P.length; i++) { g.beginPath(); g.moveTo(x(P[i-1][0]), y(P[i-1][2])); g.lineTo(x(P[i][0]), y(P[i][2])); g.strokeStyle = colOf(P[i][3]); g.lineWidth = P[i][3] === 'rising' ? 4 : 2.2; g.stroke(); }
+  // annotate lifts
+  g.lineWidth = 1; g.fillStyle = css('--lift'); g.font = '600 12px Inter,sans-serif';
+  let s = null; const lifts = [];
+  P.forEach((r, i) => { if (r[3] === 'rising' && s == null) s = i - 1; if (r[3] !== 'rising' && s != null) { lifts.push([s, i - 1]); s = null; } });
+  lifts.forEach(([a, b], n) => { const d = Math.round(P[b][2] - P[a][2]); const tx = x(P[b][0]) + 4; g.fillText('+' + d + ' m', Math.min(tx, W - 44), y(P[b][2]) - 6 - (n % 2) * 0); });
+  g.fillStyle = '#9fb0bf'; g.font = '12px Inter,sans-serif';
+  let lastX = -99;
+  [['Tunga', 's1-pump1'], ['Bhadra', 'lakkavalli-intake'], ['Ajjampura', 'tun-out'], ['Hosadurga', 'cbc-t-in'], ['Chitradurga', 'gonur']].forEach(([t, id]) => {
+    const mk = D.markers.find(q => q.id === id), k = mk && kmOf(mk); if (k == null) return;
+    const w = g.measureText(t).width, px = Math.min(Math.max(x(k) - w / 2, m.l), W - m.r - w);
+    if (px < lastX + 8) return; g.fillText(t, px, 13); lastX = px + w;
+    g.strokeStyle = '#3a4b5a'; g.beginPath(); g.moveTo(x(k), 17); g.lineTo(x(k), m.t + 4); g.stroke(); });
+  if (hx != null) {
+    const k = (hx - m.l) / (W - m.l - m.r) * kmax; let bi = 0, bd = 1e9;
+    P.forEach((r, i) => { const d = Math.abs(r[0] - k); if (d < bd) { bd = d; bi = i; } });
+    const r = P[bi]; g.strokeStyle = '#fff'; g.beginPath(); g.moveTo(x(r[0]), m.t); g.lineTo(x(r[0]), H - m.b); g.stroke();
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(x(r[0]), y(r[2]), 4, 0, 7); g.fill();
+    const kind = {rising:'pumped rising main', pump:'pump intake', tunnel:'tunnel', reservoir:'reservoir', canal:'gravity canal'}[r[3]];
+    $('#probe-read').textContent = `${r[0].toFixed(1)} km: water ${Math.round(r[2])} m, ground ${Math.round(r[1])} m, ${kind}`;
+    if (inBox(r[4], r[5])) { probe.position.copy(P3(r[4], r[5], r[2])); probe.visible = true; } else probe.visible = false;
+    dirty = true;
+  }
+}
+
+// ---------- sheet (phone)
+const SNAP = {peek:150, half:() => Math.round(innerHeight * .46), full:() => Math.round(innerHeight * .86)};
+let sheetState = 'peek';
+function openSheet(s) {
+  if (innerWidth >= 900) return;
+  sheetState = s; const h = typeof SNAP[s] === 'function' ? SNAP[s]() : SNAP[s];
+  document.documentElement.style.setProperty('--h', h + 'px'); $('#sheet').style.height = h + 'px'; setTimeout(() => camera && resize(), 270);
+}
+
+function wireUI() {
+  $('#sc-head').onclick = () => cur !== 'head' && setScene('head');
+  $('#sc-full').onclick = () => cur !== 'full' && setScene('full');
+  $('#btn-home').onclick = () => home(false);
+  $('#btn-layers').onclick = () => { const p = $('#layers'); p.hidden = !p.hidden; $('#btn-layers').setAttribute('aria-expanded', !p.hidden); };
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { setTab(b.dataset.t); if (sheetState === 'peek') openSheet('half'); });
+  const chk = (id, key, fn) => $(id).onchange = e => { show[key] = e.target.checked; fn && fn(); refreshVis(); };
+  chk('#ly-approx', 'approx'); chk('#ly-pipes', 'pipes'); chk('#ly-river', 'river'); chk('#ly-town', 'town');
+  chk('#ly-land', 'land', () => terrainMat.uniforms.uLand.value = show.land ? 1 : 0);
+  chk('#ly-cont', 'cont', () => terrainMat.uniforms.uShowC.value = show.cont ? 1 : 0);
+  chk('#ly-water', 'water', () => terrainMat.uniforms.uShowW.value = show.water ? 1 : 0);
+  $('#ly-flow').onchange = e => { flow = e.target.checked; lineObjs.forEach(o => o.material.uniforms && (o.material.uniforms.uFlow.value = flow ? 1 : 0)); dirty = true; };
+  $('#r-op').oninput = e => { opacity = e.target.value / 100; $('#v-op').textContent = e.target.value + '%'; terrainMat.uniforms.uOp.value = opacity; terrainMat.depthWrite = opacity > .97; dirty = true; };
+  let exT; $('#r-ex').oninput = e => { const v = +e.target.value; $('#v-ex').textContent = v + '×'; clearTimeout(exT);
+    exT = setTimeout(() => { const f = v / exag; exag = v; terrain.scale.y = exag; controls.target.y *= f; camera.position.y = controls.target.y + (camera.position.y - controls.target.y); buildNetwork(); buildLabels(); }, 120); };
+  // sheet dragging
+  const grab = $('#grab'); let sy = 0, sh = 0, moved = false;
+  grab.addEventListener('pointerdown', e => { sy = e.clientY; sh = $('#sheet').offsetHeight; moved = false; grab.setPointerCapture(e.pointerId); $('#sheet').classList.add('drag'); });
+  grab.addEventListener('pointermove', e => { if (!grab.hasPointerCapture(e.pointerId)) return; const d = sy - e.clientY; if (Math.abs(d) > 4) moved = true;
+    const h = Math.max(110, Math.min(innerHeight * .92, sh + d)); $('#sheet').style.height = h + 'px'; });
+  grab.addEventListener('pointerup', e => { $('#sheet').classList.remove('drag'); const h = $('#sheet').offsetHeight;
+    if (!moved) return openSheet(sheetState === 'peek' ? 'half' : 'peek');
+    const opts = [['peek', 150], ['half', SNAP.half()], ['full', SNAP.full()]]; opts.sort((a, b) => Math.abs(a[1] - h) - Math.abs(b[1] - h)); openSheet(opts[0][0]); });
+  // tap on 3D lines
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let down = null;
+  renderer.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
+  renderer.domElement.addEventListener('pointerup', e => {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+    ptr.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(ptr, camera);
+    const hits = ray.intersectObjects([...markGroup.children.filter(o => o.visible), ...lineObjs.filter(o => o.visible && o.isMesh)], false);
+    if (hits.length) { const o = hits[0].object; if (o.userData.mk) select({type:'mk', id:o.userData.mk.id}, false); else select({type:'line', id:o.userData.line.id}, false); }
+  });
+  // profile scrubbing
+  $('#sh-body').addEventListener('pointermove', e => { if (tab !== 'profile' || !e.target.closest('#prof')) return; const r = $('#prof').getBoundingClientRect(); drawProfile(e.clientX - r.left); });
+  $('#sh-body').addEventListener('pointerdown', e => { if (tab !== 'profile' || !e.target.closest('#prof')) return; const r = $('#prof').getBoundingClientRect(); drawProfile(e.clientX - r.left); });
+  addEventListener('resize', () => { if (tab === 'profile') drawProfile(); if (innerWidth < 900) openSheet(sheetState); });
+  openSheet('peek');
+}
+function refreshVis() {
+  for (const o of lineObjs) o.visible = lineVisible(o.userData.line);
+  for (const o of markGroup.children) o.visible = o.userData.mk.conf !== 'illustrative' || show.pipes;
+  dirty = true;
+}
+
+// ---------- loop
+function loop(now) {
+  if (fly) {
+    let t = Math.min(1, (now - fly.s) / fly.d); const e = t < .5 ? 2*t*t : 1 - (-2*t + 2) ** 2 / 2;
+    controls.target.lerpVectors(fly.t0, fly.t1, e); camera.position.lerpVectors(fly.p0, fly.p1, e);
+    if (t >= 1) { fly = null; setTimeout(maybeRadius, 30); } dirty = true;
+  }
+  controls.update();
+  if (flow) { const tt = (now - tStart) / 1000 * .45; for (const o of lineObjs) if (o.material.uniforms) o.material.uniforms.uT.value = tt; }
+  if (dirty) placeLabels();
+  if (dirty || flow) renderer.render(scene, camera);
+  dirty = false;
+}
+}
+</script>
