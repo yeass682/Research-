@@ -12,7 +12,7 @@
    COLOUR night ground #081017, ink #e9f0f5, canal cyan, lift orange as the one hot accent, tunnel violet
    TYPE Inter Tight display + Inter text
    LAYOUT laptop: model fills the screen, details panel docked right; phone: model above, bottom sheet that peeks, opens half or full */
-:root{color-scheme:dark;--bg:#081017;--panel:rgba(11,19,27,.94);--panel2:#13212d;--ink:#e9f0f5;--mut:#9fb0bf;--rule:#243442;--canal:#3fd0ff;--approx:#93b4ff;--lift:#ff7a1a;--tunnel:#c591ff;--aq:#ffd23f;--pipe:#e9b46c;--rel:#5fe3c4;--river:#3f86b8;--res:#2f78b0}
+:root{color-scheme:dark;--bg:#081017;--panel:rgba(11,19,27,.94);--panel2:#13212d;--ink:#e9f0f5;--mut:#9fb0bf;--rule:#243442;--canal:#3fd0ff;--approx:#93b4ff;--lift:#ff7a1a;--tunnel:#c591ff;--aq:#ffd23f;--pipe:#e9b46c;--rel:#5fe3c4;--dw:#8be37a;--river:#3f86b8;--res:#2f78b0}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
@@ -71,6 +71,14 @@ h1{font:750 clamp(20px,2.6vw,30px)/1.05 'Inter Tight',Inter,sans-serif;letter-sp
 ul.facts{margin:0 0 12px;padding:0;list-style:none}
 ul.facts li{padding:7px 0;border-bottom:1px solid var(--rule)}
 .note{font-size:13.5px;color:var(--mut)}
+.how{border-left:3px solid var(--c);background:var(--panel2);border-radius:0 10px 10px 0;padding:9px 12px;margin:0 0 12px;font-size:14px;color:#cdd8e1}
+.how b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.mech{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:0 0 14px;font-size:13.5px}
+.mech span{display:flex;align-items:center;gap:8px}
+.mech i{width:22px;height:6px;border-radius:3px;background:var(--c);flex:none}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.jump button{border:1px solid var(--rule);background:var(--panel2);border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:36px}
+.jump button:hover{border-color:#3a5063}
 .lift{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:stretch;margin:4px 0 14px}
 .lift .bar{width:14px;border-radius:3px;background:linear-gradient(var(--lift),#7a3208)}
 .lift b{font:750 26px/1 'Inter Tight',sans-serif;color:var(--lift)}
@@ -127,19 +135,19 @@ ol.steps b{display:block;font-weight:600}
 </div>
 <div id="layers" hidden>
   <h3>Water network</h3>
-  <label class="row"><span class="sw" style="--c:var(--canal)"></span><span style="flex:1">Gravity canals (mapped)</span></label>
-  <label class="row"><span class="sw" style="--c:var(--lift)"></span><span style="flex:1">Rising mains and pumps</span></label>
-  <label class="row"><span class="sw" style="--c:var(--tunnel)"></span><span style="flex:1">Tunnels (seen through the land)</span></label>
-  <label class="row"><span class="sw" style="--c:var(--aq)"></span><span style="flex:1">Aqueduct</span></label>
+  <label class="row"><span class="sw" style="--c:var(--canal)"></span><span style="flex:1">Gravity canals: flow downhill on their own</span></label>
+  <label class="row"><span class="sw" style="--c:var(--lift)"></span><span style="flex:1">Pumped: rising mains and pump houses</span></label>
+  <label class="row"><span class="sw" style="--c:var(--tunnel)"></span><span style="flex:1">Tunnels: gravity, seen through the land</span></label>
+  <label class="row"><span class="sw" style="--c:var(--aq)"></span><span style="flex:1">Aqueducts: gravity, over valleys</span></label>
   <label class="row"><input type="checkbox" id="ly-approx" checked><span class="sw dash" style="--c:var(--approx)"></span><span style="flex:1">Approximate routes</span></label>
-  <label class="row"><input type="checkbox" id="ly-pipes" checked><span class="sw dot" style="--c:var(--pipe)"></span><span style="flex:1">Tank-filling pipes (illustrative)</span></label>
+  <label class="row"><input type="checkbox" id="ly-pipes" checked><span class="sw dot" style="--c:var(--pipe)"></span><span style="flex:1">Last-mile pipes: tanks <span style="color:var(--pipe)">●</span> and drinking water <span style="color:var(--dw)">●</span> (illustrative)</span></label>
   <label class="row"><input type="checkbox" id="ly-flow" checked><span class="sw" style="--c:linear-gradient(90deg,#3fd0ff,#fff,#3fd0ff)"></span><span style="flex:1">Animate flow direction</span></label>
   <h3>Reference</h3>
   <label class="row"><input type="checkbox" id="ly-land" checked><span class="sw sq" style="--c:#6f8698"></span><span style="flex:1">Land surface</span></label>
   <label class="row"><input type="checkbox" id="ly-cont" checked><span class="sw" style="--c:#9fb3c4;height:2px"></span><span style="flex:1">Contour lines</span></label>
   <label class="row"><input type="checkbox" id="ly-water" checked><span class="sw sq" style="--c:var(--res)"></span><span style="flex:1">Reservoirs and tanks</span></label>
   <label class="row"><input type="checkbox" id="ly-river" checked><span class="sw" style="--c:var(--river);height:3px"></span><span style="flex:1">Rivers</span></label>
-  <label class="row"><input type="checkbox" id="ly-town" checked><span class="sw sq" style="--c:var(--mut);border-radius:50%;width:6px;height:6px;margin:0 10px"></span><span style="flex:1">Towns</span></label>
+  <label class="row"><input type="checkbox" id="ly-town" checked><span class="sw sq" style="--c:var(--mut);border-radius:50%;width:6px;height:6px;margin:0 10px"></span><span style="flex:1">Towns and canal kilometres</span></label>
   <h3>View</h3>
   <div class="rng"><span>Land opacity</span><b id="v-op">45%</b><input type="range" id="r-op" min="5" max="100" value="45"></div>
   <div class="rng"><span>Vertical exaggeration</span><b id="v-ex">4×</b><input type="range" id="r-ex" min="1" max="15" value="4"></div>
@@ -151,6 +159,7 @@ ol.steps b{display:block;font-weight:600}
     <div class="tabs" role="tablist">
       <button role="tab" data-t="info" aria-selected="true">Info</button>
       <button role="tab" data-t="route" aria-selected="false">Route</button>
+      <button role="tab" data-t="people" aria-selected="false">Last mile</button>
       <button role="tab" data-t="profile" aria-selected="false">Profile</button>
       <button role="tab" data-t="src" aria-selected="false">Sources</button>
     </div>
@@ -167,29 +176,32 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const KIND = {
-  canal:{c:'--canal',r:1,dash:1.2,label:'Gravity canal'},
-  'canal-approx':{c:'--approx',r:.85,dash:1.2,gap:.4,label:'Gravity canal, approximate route'},
-  rising:{c:'--lift',r:1.7,dash:.35,label:'Rising main (pumped)'},
-  tunnel:{c:'--tunnel',r:1.05,dash:1.2,label:'Tunnel'},
-  aqueduct:{c:'--aq',r:1.35,dash:1.2,label:'Aqueduct'},
-  pipe:{c:'--pipe',r:.38,dash:.6,gap:.22,label:'Tank-filling pipeline (illustrative)'},
-  release:{c:'--rel',r:.55,dash:1.2,gap:.5,label:'Natural channel to reservoir'}
+  canal:{c:'--canal',r:1,dash:1.2,label:'Gravity canal',how:'Gravity. The open canal is built with a very gentle downhill slope, so water flows on its own with no pumping.'},
+  'canal-approx':{c:'--approx',r:.85,dash:1.2,gap:.4,label:'Gravity canal, approximate route',how:'Gravity. An open canal sloping gently downhill; route approximate.'},
+  rising:{c:'--lift',r:1.7,dash:.35,label:'Rising main (pumped)',how:'Pumped. Electric pumps push water uphill through closed steel pipes under pressure, into a delivery cistern at the top.'},
+  tunnel:{c:'--tunnel',r:1.05,dash:1.2,label:'Tunnel',how:'Gravity. A lined tunnel through the ridge, sloping slightly downhill, so it needs no pumps.'},
+  aqueduct:{c:'--aq',r:1.35,dash:1.2,label:'Aqueduct',how:'Gravity. A bridge-like channel carries the canal across a valley at the same gentle slope.'},
+  pipe:{c:'--pipe',r:.38,dash:.6,gap:.22,label:'Tank-filling pipeline (illustrative)',how:'Buried pipe. Runs by gravity where the tank is below the canal; a small pump at the offtake lifts it where the tank is higher.'},
+  release:{c:'--rel',r:.55,dash:1.2,gap:.5,label:'Natural channel to reservoir',how:'Natural drainage. Released canal water follows the stream bed downhill to the reservoir.'},
+  dw:{c:'--dw',r:.45,dash:.6,gap:.3,label:'Drinking-water link (illustrative)',how:'Pumped pipeline. Raw water is pumped from the reservoir to a treatment plant, then to overhead tanks and taps.'}
 };
+const STL = {'s2-rm1':'s2-ph1','s2-rm2':'s2-ph2','s1-rm1':'s1-pump1','s1-rm2':'s1-pump2'};
 const MK = {pump:['--lift',10,'Pump house'],fillpump:['--lift',4,'Tank-filling lift'],offtake:['--pipe',3,'Gravity offtake'],delivery:['--canal',7,'Delivery chamber'],
   portal:['--tunnel',8,'Tunnel portal'],distrib:['--canal',9,'Distribution chamber'],aqueduct:['--aq',7,'Aqueduct'],intake:['--canal',8,'Intake'],
-  outfall:['--canal',6,'Outfall'],reservoir:['--res',7,'Reservoir'],release:['--rel',6,'Escape'],tank:['--pipe',1,'Tank'],town:['--mut',2,'Town']};
+  outfall:['--canal',6,'Outfall'],reservoir:['--res',7,'Reservoir'],release:['--rel',6,'Escape'],tank:['--pipe',1,'Tank'],town:['--mut',2,'Town'],
+  tap:['--dw',6,'Drinking-water town'],works:['--aq',4,'Works under way'],km:['--mut',0,'Chainage']};
 const CONF = {mapped:['#3fd0ff','Mapped (OpenStreetMap)'],reported:['#ffd23f','Reported in official notes or news'],approx:['#93b4ff','Approximate, placed from terrain'],illustrative:['#e9b46c','Illustrative, not surveyed']};
 const SC = {
   head:{exag:5,contour:20,r:.1,cam:[-3,46,47],phone:[-58,62,16],zoom:9,pz:3},
   full:{exag:9,contour:50,r:.3,cam:[0,150,175],phone:[-150,210,70],zoom:30,pz:9}
 };
-const ORDER = ['s1-pump1','s1-pump2','s1-dc','s1-out','bhadra-res','lakkavalli-intake','s2-ph1','s2-aq','s2-ph2','tlis-pump','tun-in','tun-out','cbc-t-in','vv-escape','gonur','cbc-end'];
-const BRANCH = ['tbc-end','jbc-end','vvs','gajanur'];
+const ORDER = ['s1-pump1','s1-pump2','s1-dc','s1-out','bhadra-res','lakkavalli-intake','s2-ph1','s2-aq','s2-ph2','tlis-pump','tun-in','tun-out','cbc-t-in','vv-escape','cbc-gonur-aq','gonur','cbc-end'];
+const BRANCH = ['tbc-end','jbc-end','gajanur','vvs','vvs-dam','town-Hiriyur','town-Chitradurga','town-Challakere','town-Hosadurga'];
 
 let D, S, cur = 'head', exag = 4, opacity = .45, flow = true, sel = null, tab = 'info';
 const show = {approx:true, pipes:true, land:true, cont:true, water:true, river:true, town:true};
 let curR = .1;
-function wantR() { return Math.min(SC[cur].r * 1.4, Math.max(.012, camera.position.distanceTo(controls.target) * .0017)); }
+function wantR() { return Math.min(SC[cur].r * 1.4, Math.max(.0025, camera.position.distanceTo(controls.target) * .0017)); }
 function maybeRadius() { const w = wantR(); if (Math.abs(Math.log(w / curR)) > Math.log(1.45)) { curR = w; buildNetwork(); } }
 let renderer, scene, camera, controls, terrain, terrainMat, netGroup, markGroup, probe, kx, ky, latc, lonc;
 let lineObjs = [], labelEls = [], dirty = true, tStart = performance.now(), fly = null;
@@ -211,7 +223,7 @@ const COL = {};
 function b64(s) { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
 
 function init() {
-  for (const k of ['--canal','--approx','--lift','--tunnel','--aq','--pipe','--rel','--river','--res','--mut']) COL[k] = new THREE.Color(css(k));
+  for (const k of ['--canal','--approx','--lift','--tunnel','--aq','--pipe','--rel','--river','--res','--mut','--dw']) COL[k] = new THREE.Color(css(k));
   renderer = new THREE.WebGLRenderer({antialias:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   $('#gl').appendChild(renderer.domElement);
@@ -221,6 +233,8 @@ function init() {
   controls.enableDamping = true; controls.dampingFactor = .09; controls.maxPolarAngle = Math.PI * .495; controls.minDistance = .4;
   controls.addEventListener('change', () => dirty = true);
   controls.addEventListener('end', () => setTimeout(maybeRadius, 60));
+  scene.add(new THREE.HemisphereLight('#dbe9f5', '#243442', .95));
+  const sun = new THREE.DirectionalLight('#ffffff', .55); sun.position.set(-3, 8, -4); scene.add(sun);
   probe = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({color:'#ffffff'}));
   probe.visible = false; scene.add(probe);
   addEventListener('resize', resize);
@@ -324,7 +338,7 @@ const tubeFS = `uniform vec3 uC;uniform float uT,uDash,uGap,uFlow,uHi;varying fl
 
 function lineVisible(l) {
   if (l.kind === 'river') return show.river;
-  if (l.kind === 'pipe') return show.pipes;
+  if (l.kind === 'pipe' || l.kind === 'dw') return show.pipes;
   if (l.conf === 'approx' && l.kind !== 'rising') return show.approx;
   return true;
 }
@@ -332,13 +346,16 @@ function lineVisible(l) {
 function buildNetwork() {
   if (netGroup) { scene.remove(netGroup); netGroup.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
   if (markGroup) scene.remove(markGroup);
-  netGroup = new THREE.Group(); markGroup = new THREE.Group(); lineObjs = [];
+  netGroup = new THREE.Group(); markGroup = new THREE.Group(); lineObjs = []; blades = [];
   const R = curR, m = 0.002;
+  const hasSt = id => (D.structures || []).some(s => s.id === id && inBox(s.hall[0], s.hall[1]));
+  const closeUp = R < .03;
   for (const l of D.lines) {
+    if (STL[l.id] && closeUp && hasSt(STL[l.id])) continue;
     const runs = []; let run = [];
     for (const [lat, lon, z] of l.pts) {
       if (inBox(lat, lon, m)) {
-        const off = l.kind === 'river' ? 4 : l.kind === 'pipe' ? 3 : l.kind === 'release' ? 5 : 0;
+        const off = l.kind === 'river' ? 4 : l.kind === 'pipe' || l.kind === 'dw' ? 3 : l.kind === 'release' ? 5 : 0;
         run.push(P3(lat, lon, z == null ? ground(lat, lon) + off : z + (l.kind === 'canal' || l.kind === 'canal-approx' ? 2 : 0)));
       } else if (run.length) { runs.push(run); run = []; }
     }
@@ -352,14 +369,15 @@ function buildNetwork() {
         const K = KIND[l.kind];
         const mat = new THREE.ShaderMaterial({vertexShader:tubeVS, fragmentShader:tubeFS,
           uniforms:{uC:{value:COL[K.c]}, uT:{value:0}, uDash:{value:K.dash * R * 18}, uGap:{value:(K.gap || 0) * R * 18}, uFlow:{value:flow ? 1 : 0}, uHi:{value:0}}});
-        obj = new THREE.Mesh(tubeGeo(P, R * K.r, l.kind === 'pipe' ? 5 : 10), mat);
+        obj = new THREE.Mesh(tubeGeo(P, R * K.r, l.kind === 'pipe' || l.kind === 'dw' ? 5 : 10), mat);
       }
       obj.userData.line = l; obj.visible = lineVisible(l);
       netGroup.add(obj); lineObjs.push(obj);
     }
   }
   for (const mk of D.markers) {
-    if (!inBox(mk.lat, mk.lon) || ['town','tank','reservoir'].includes(mk.kind)) continue;
+    if (!inBox(mk.lat, mk.lon) || ['town','tank','reservoir','km','tap','works'].includes(mk.kind)) continue;
+    if (closeUp && hasSt(mk.id)) continue;
     const R2 = R * (mk.kind === 'pump' ? 1.15 : mk.kind === 'fillpump' ? .8 : 1.1);
     const geo = mk.kind.includes('pump') ? new THREE.BoxGeometry(R2*2.4, R2*1.3, R2*1.6) : new THREE.SphereGeometry(R2, 14, 10);
     const o = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({color:COL[MK[mk.kind][0]]}));
@@ -368,9 +386,69 @@ function buildNetwork() {
     o.userData.mk = mk; o.visible = mk.conf !== 'illustrative' || show.pipes;
     markGroup.add(o);
   }
+  if (closeUp) for (const st of D.structures || []) if (inBox(st.hall[0], st.hall[1])) buildStation(st);
   scene.add(netGroup); scene.add(markGroup);
   probe.scale.setScalar(R * 2.2);
   highlight(); dirty = true;
+}
+
+// ---------- pump-station models (real footprint; heights follow the vertical exaggeration)
+let blades = [];
+function buildStation(st) {
+  const mk = D.markers.find(m => m.id === st.id), approx = st.conf !== 'mapped';
+  const line = D.lines.find(l => STL[l.id] === st.id);
+  const yy = z => z / 1000 * exag;
+  const H = P3(st.hall[0], st.hall[1], 0), C = P3(st.dc[0], st.dc[1], 0);
+  const u = new THREE.Vector3(C.x - H.x, 0, C.z - H.z), span = u.length(); u.normalize();
+  const v = new THREE.Vector3(-u.z, 0, u.x), ang = Math.atan2(-u.z, u.x);
+  const mat = (c, o = 1, wire = false) => new THREE.MeshLambertMaterial({color:c, transparent:o < 1, opacity:o, wireframe:wire, depthWrite:o >= 1});
+  const add = (geo, m, at, rot = true) => { const o = new THREE.Mesh(geo, m); o.position.copy(at); if (rot) o.rotation.y = ang; o.userData.mk = mk; markGroup.add(o); return o; };
+  const at = (p, y) => new THREE.Vector3(p.x, y, p.z);
+  const box = (w, h, d, c, o, p, y0, wire) => add(new THREE.BoxGeometry(w, Math.max(h, 1e-4), d), mat(c, o, wire), at(p, y0 + h / 2));
+  const gHall = Math.max(st.hall[2], st.sump), gDc = st.dc[2];
+  const sp = .0085, hallW = .014 + st.n * sp, hallL = .03;
+  // forebay: the pool the pumps draw from
+  const F = P3(st.fore[0], st.fore[1], 0);
+  box(.034, yy(gHall + 2) - yy(st.sump - 6), .04, '#7f93a4', .08, F, yy(st.sump - 6));
+  box(.03, yy(1.2), .036, css('--res'), .9, F, yy(st.sump - 1.2));
+  // pump hall, cut open so the pumps show through
+  const yb = yy(st.sump - 5), yt = yy(gHall + 12);
+  box(hallL, yt - yb, hallW, approx ? '#9fb3c4' : '#b9c8d4', approx ? .5 : .16, H, yb, approx);
+  box(hallL * 1.12, yy(1.5), hallW * 1.08, '#dfe7ee', approx ? .25 : .85, H, yt, approx);
+  const mains = [];
+  for (let i = 0; i < st.n; i++) {
+    const off = (i - (st.n - 1) / 2) * sp, base = H.clone().addScaledVector(v, off);
+    add(new THREE.CylinderGeometry(.0034, .0034, yy(3.5), 14), mat(css('--lift')), at(base, yy(st.sump + 1.75)), false);
+    const motorY = yy(st.sump + 3.5);
+    add(new THREE.CylinderGeometry(.0026, .003, yy(4), 14), mat('#e9f0f5'), at(base, motorY + yy(2)), false);
+    const bl = add(new THREE.BoxGeometry(.0075, yy(.5), .0016), mat('#081017'), at(base, motorY + yy(4.3)), false);
+    bl.rotation.y = i; blades.push(bl);
+    // rising main: up out of the pit, then along the slope to the cistern
+    const P = [], e = H.clone().addScaledVector(u, hallL / 2).addScaledVector(v, off);
+    P.push(at(base, yy(st.sump + 2.5)));
+    P.push(at(e, yy(st.sump + 2.5)));
+    const end = C.clone().addScaledVector(u, -.012).addScaledVector(v, off * .55);
+    for (let t = .1; t <= 1.0001; t += .1) {
+      const q = e.clone().lerp(end, t), z = st.sump + 2.5 + (st.deliv - 1 - st.sump - 2.5) * (t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+      P.push(at(q, yy(z)));
+    }
+    mains.push(P);
+  }
+  for (const P of mains) {
+    const m = new THREE.ShaderMaterial({vertexShader:tubeVS, fragmentShader:tubeFS,
+      uniforms:{uC:{value:COL['--lift']}, uT:{value:0}, uDash:{value:.035}, uGap:{value:0}, uFlow:{value:flow ? 1 : 0}, uHi:{value:0}}});
+    const o = new THREE.Mesh(tubeGeo(P, .0019, 8), m); o.userData.line = line; netGroup.add(o); lineObjs.push(o);
+  }
+  // delivery cistern: water spills out here into the next canal
+  box(.03, yy(st.deliv + 4) - yy(Math.min(gDc, st.deliv) - 4), .03, '#b9c8d4', approx ? .3 : .38, C, yy(Math.min(gDc, st.deliv) - 4), approx);
+  box(.026, yy(1), .026, css('--canal'), .95, C, yy(st.deliv - 1));
+  // switchyard: power for the pump motors
+  const Y = P3(st.yard[0], st.yard[1], 0), gy = yy(st.yard[2]);
+  box(.04, yy(1), .04, '#506273', .9, Y, gy);
+  for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) box(.0016, yy(16), .0016, '#c9d4de', 1, Y.clone().addScaledVector(u, a * .016).addScaledVector(v, b * .016), gy);
+  for (const a of [-1, 1]) box(.008, yy(4), .006, '#8a9bab', 1, Y.clone().addScaledVector(u, a * .007), gy + yy(1));
+  const wire = new THREE.Line(new THREE.BufferGeometry().setFromPoints([at(Y, gy + yy(14)), at(H, yt + yy(2))]), new THREE.LineBasicMaterial({color:'#c9d4de', transparent:true, opacity:.7}));
+  markGroup.add(wire); wire.userData.mk = mk;
 }
 
 function buildLabels() {
@@ -380,7 +458,7 @@ function buildLabels() {
     const [c, pri] = MK[mk.kind];
     const el = document.createElement('button');
     const small = mk.kind === 'tank' || mk.kind === 'offtake' || mk.kind === 'fillpump';
-    el.className = 'lbl ' + mk.kind + (small ? ' dot' : '');
+    el.className = 'lbl ' + (mk.kind === 'km' ? 'town km' : mk.kind) + (small ? ' dot' : '');
     el.style.setProperty('--c', `var(${c})`);
     el.innerHTML = '<i></i>' + (small ? '' : `<span>${esc(mk.name)}</span>`);
     el.setAttribute('aria-label', mk.name);
@@ -400,16 +478,16 @@ function placeLabels() {
   const items = labelEls.slice().sort((a, b) => (isSel(b) - isSel(a)) || (b.pri - a.pri));
   for (const L of items) {
     const mk = L.mk;
-    let ok = (mk.kind !== 'town' || show.town) && (mk.conf !== 'illustrative' || show.pipes) && (mk.conf !== 'approx' || show.approx || mk.kind === 'pump' || mk.kind === 'delivery');
+    let ok = ((mk.kind !== 'town' && mk.kind !== 'km') || show.town) && (mk.conf !== 'illustrative' || show.pipes) && (mk.conf !== 'approx' || show.approx || mk.kind === 'pump' || mk.kind === 'delivery');
     if (ok) { v.copy(L.pos); v.project(camera); ok = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1; }
     if (!ok) { L.el.classList.add('off'); continue; }
     if (!L.w) { L.w = L.el.offsetWidth; L.h = L.el.offsetHeight; }
     const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H;
-    const dotty = L.el.classList.contains('dot') || mk.kind === 'town';
+    const dotty = L.el.classList.contains('dot') || mk.kind === 'town' || mk.kind === 'km';
     const r = dotty ? {x: x - L.w / 2, y: y - L.h / 2, w: L.w, h: L.h} : {x: x + 8, y: y - L.h - 8, w: L.w, h: L.h};
     const hit = !isSel(L) && (r.y + r.h > sheetTop || r.x > rightEdge || r.y < 0 || placed.some(p => r.x < p.x + p.w + 4 && r.x + r.w + 4 > p.x && r.y < p.y + p.h + 2 && r.y + r.h + 2 > p.y));
     if (hit) { L.el.classList.add('off'); continue; }
-    if (!dotty || mk.kind === 'town') placed.push(r);
+    if (!dotty || mk.kind === 'town' || mk.kind === 'km') placed.push(r);
     L.el.classList.remove('off');
     L.el.style.transform = `translate(${r.x.toFixed(1)}px,${r.y.toFixed(1)}px)`;
   }
@@ -424,16 +502,17 @@ function home(instant) {
   else flyTo(to.t, to.p);
 }
 function flyTo(t, p) { fly = {t0:controls.target.clone(), p0:camera.position.clone(), t1:t, p1:p, s:performance.now(), d:900}; }
-function focus(lat, lon, z, close) {
+function focus(lat, lon, z, close, dist0, dir0) {
   const t = P3(lat, lon, z);
-  const dir = camera.position.clone().sub(controls.target).normalize();
+  const dir = dir0 ? dir0.clone().normalize() : camera.position.clone().sub(controls.target).normalize();
   if (dir.y < .45) { dir.y = .45; dir.normalize(); }
-  if (close) { dir.y = 0; dir.normalize(); dir.y = .32; dir.normalize(); }
-  const dist = (close ? SC[cur].pz : SC[cur].zoom) * (innerWidth < 600 ? 1.3 : 1);
+  if (close && !dir0) { dir.y = 0; dir.normalize(); dir.y = .32; dir.normalize(); }
+  const dist = (dist0 || (close ? SC[cur].pz : SC[cur].zoom)) * (innerWidth < 600 ? 1.3 : 1);
   flyTo(t, t.clone().addScaledVector(dir, dist));
 }
 
 // ---------- selection & panel
+const stOf = id => (D.structures || []).find(s => s.id === id);
 function findItem(s) {
   if (!s) return null;
   if (s.type === 'mk') return D.markers.find(m => m.id === s.id);
@@ -449,7 +528,13 @@ function select(s, doFocus) {
   sel = s; highlight(); setTab('info'); openSheet('half');
   if (s && doFocus) {
     const it = findItem(s);
-    if (s.type === 'mk') focus(it.lat, it.lon, it.z == null ? ground(it.lat, it.lon) : it.z, ['pump','delivery','portal','distrib','aqueduct','intake'].includes(it.kind));
+    const st = s.type === 'mk' && stOf(it.id);
+    if (st) { // look at the station side-on, so the climb of the rising mains reads as a profile
+      const H = P3(st.hall[0], st.hall[1], 0), C = P3(st.dc[0], st.dc[1], 0), u = C.clone().sub(H).setY(0).normalize();
+      const dir = new THREE.Vector3(-u.z, 0, u.x).addScaledVector(u, -.25); dir.y = .5;
+      focus((st.hall[0] + st.dc[0]) / 2, (st.hall[1] + st.dc[1]) / 2, (st.sump + st.deliv) / 2, true, innerWidth < 600 ? .62 : .5, dir);
+    }
+    else if (s.type === 'mk') focus(it.lat, it.lon, it.z == null ? ground(it.lat, it.lon) : it.z, ['pump','delivery','portal','distrib','aqueduct','intake'].includes(it.kind));
     else { const p = it.pts[Math.floor(it.pts.length / 2)]; focus(p[0], p[1], p[2] == null ? ground(p[0], p[1]) : p[2]); }
   }
   dirty = true;
@@ -460,32 +545,90 @@ function highlight() {
   for (const L of labelEls) L.el.classList.toggle('sel', !!isSel(L));
 }
 
+function pumpSVG(sump, deliv, n, groundHall, approx) {
+  const W = 340, Hh = 178, z0 = Math.min(sump, groundHall) - 14, z1 = Math.max(deliv, groundHall) + 22;
+  const y = z => 10 + (1 - (z - z0) / (z1 - z0)) * (Hh - 34);
+  const g = Math.max(groundHall, sump + 4), gs = y(g), ys = y(sump), yd = y(deliv);
+  return `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Cutaway of the pump station" style="width:100%;height:auto;display:block;margin:2px 0 6px">
+  <defs><marker id="ah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#e9f0f5"/></marker></defs>
+  <path d="M0 ${gs} L64 ${gs} L64 ${ys + 10} L96 ${ys + 10} L96 ${y(sump - 6)} L136 ${y(sump - 6)} L136 ${gs} L262 ${yd + 6} L340 ${yd + 6} L340 ${Hh} L0 ${Hh}Z" fill="#1d2c39" stroke="#3a4b5a"/>
+  <rect x="10" y="${ys}" width="86" height="${ys + 10 - ys}" fill="var(--res)"/>
+  <rect x="96" y="${y(g + 12)}" width="40" height="${y(sump - 6) - y(g + 12)}" fill="none" stroke="#9fb3c4" stroke-dasharray="${approx ? '4 3' : '0'}"/>
+  <circle cx="116" cy="${ys + 2}" r="7" fill="var(--lift)"/><rect x="110" y="${ys - 16}" width="12" height="11" rx="2" fill="#e9f0f5"/>
+  <path d="M123 ${ys + 2} L136 ${ys + 2} L262 ${yd + 2}" fill="none" stroke="var(--lift)" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="256" y="${yd - 12}" width="26" height="${18}" fill="none" stroke="#9fb3c4"/><rect x="257" y="${yd}" width="24" height="5" fill="var(--canal)"/>
+  <path d="M282 ${yd + 3} L340 ${yd + 3}" stroke="var(--canal)" stroke-width="5"/>
+  <path d="M20 ${ys + 5} L84 ${ys + 5}" stroke="#e9f0f5" stroke-width="1.4" marker-end="url(#ah)"/>
+  <path d="M296 ${yd - 4} L332 ${yd - 4}" stroke="#e9f0f5" stroke-width="1.4" marker-end="url(#ah)"/>
+  <path d="M170 ${(ys + yd) / 2 + 2} L214 ${(ys + yd) / 2 - (ys - yd) * .35 + 2}" stroke="#e9f0f5" stroke-width="1.4" marker-end="url(#ah)"/>
+  <g font-family="Inter,sans-serif" font-size="11" fill="#cdd8e1">
+  <text x="10" y="${ys - 6}">Forebay ~${Math.round(sump)} m</text>
+  <text x="100" y="${y(g + 12) - 6}">Pump hall</text>
+  <text x="${150}" y="${ys + 22}" fill="var(--lift)">${n} rising main${n > 1 ? 's' : ''} (pumped)</text>
+  <text x="${222}" y="${yd - 18}">Cistern ~${Math.round(deliv)} m</text>
+  <text x="290" y="${yd + 22}" fill="var(--canal)">canal</text>
+  <text x="300" y="${Hh - 6}" font-size="10" fill="#7f93a4" text-anchor="end">not to scale</text></g>
+  <g font-family="Inter Tight,sans-serif" font-weight="750" font-size="20" fill="var(--lift)"><text x="150" y="${Hh - 8}">+${Math.round(deliv - sump)} m</text></g></svg>`;
+}
+function howBlock(kind, extra) {
+  const K = KIND[kind]; if (!K) return '';
+  return `<div class="how" style="--c:var(${K.c})"><b>How the water moves</b>${esc(K.how)}${extra ? ' ' + esc(extra) : ''}</div>`;
+}
+const MKHOW = {pump:'Pumped. Electric pumps lift the water from a pool (forebay) through closed pipes to a cistern higher up. From there it flows on by gravity.',
+  fillpump:'Pumped. A small lift at the canal bank pushes water up through pipes to tanks that sit above the canal.',
+  offtake:'Gravity. A gate in the canal bank lets water into a buried pipe that runs downhill to the tanks.',
+  delivery:'The top of a lift. Water spills out of the pipes here and starts flowing by gravity again.',
+  portal:'Gravity. Water enters the tunnel and runs slightly downhill through the ridge.',
+  distrib:'Gravity. Gates split the flow between the branch canals.',
+  aqueduct:'Gravity. The canal crosses the valley on a bridge, keeping its gentle slope.',
+  intake:'Gravity. Water leaves the reservoir through gates into the canal.',
+  outfall:'Gravity. The canal empties here.',
+  release:'Gravity. Water is let out of the canal into a natural stream.',
+  tank:'Stored. Canal water fills the tank (kere). It soaks into the ground and raises the water in nearby wells and borewells, which is how most villagers get it.',
+  tap:'Pumped and treated. Reservoir water is pumped to a treatment plant, then to overhead tanks, then to household taps and public standposts.',
+  reservoir:'Stored behind a dam and drawn off through gates.'};
+
 function confBadge(c) { const [col, t] = CONF[c] || CONF.mapped; return `<div class="badge" style="--c:${col}"><i></i>${esc(t)}</div>`; }
 function overview() {
   return `<p>Two pumped lifts raise river water onto the Chitradurga plateau. From the Ajjampura tunnel onwards, gravity carries it down two long branch canals, and small lifts and pipes fill the tanks.</p>
+  <h3>Colour tells you how the water moves</h3>
+  <div class="mech"><span style="--c:var(--lift)"><i></i>Pumped uphill</span><span style="--c:var(--canal)"><i></i>Gravity canal</span>
+  <span style="--c:var(--tunnel)"><i></i>Tunnel (gravity)</span><span style="--c:var(--aq)"><i></i>Aqueduct (gravity)</span>
+  <span style="--c:var(--rel)"><i></i>Natural stream</span><span style="--c:var(--pipe)"><i></i>Pipes to tanks</span>
+  <span style="--c:var(--dw)"><i></i>Drinking water</span><span style="--c:var(--approx)"><i></i>Route approximate</span></div>
+  <h3>See the pumps up close</h3>
+  <div class="jump"><button data-id="s2-ph1">Pump House 1</button><button data-id="s2-ph2">Pump House 2</button><button data-id="s1-pump1">Tunga lift</button><button data-id="cbc-gonur-aq">Gonur aqueduct</button></div>
   <div class="nums"><div><b>29.9 TMC</b><span>a year: 17.4 Tunga + 12.5 Bhadra</span></div><div><b>2,25,515 ha</b><span>drip and micro irrigation</span></div>
-  <div><b>367 tanks</b><span>filled: 157 CBC + 131 TBC + 79 Tarikere</span></div><div><b>₹21,500 cr</b><span>revised cost; about ₹11,500 cr spent by Sept 2026</span></div></div>
+  <div><b>367 tanks</b><span>filled: 157 CBC + 131 TBC + 79 Tarikere</span></div><div><b>₹21,168 cr</b><span>revised cost; ₹11,410 cr spent by Sept 2026</span></div></div>
   <ol class="steps">
   <li style="--c:var(--lift)"><b>Tunga lift (Stage 1)</b>Two pump stages raise the Tunga about 89 m over the divide. An 11.26 km canal then drops it into the Bhadra reservoir. Only the last power-line towers were pending in Sept 2026.</li>
   <li style="--c:var(--res)"><b>Bhadra reservoir</b>Stores the Tunga water with Bhadra's own 12.5 TMC share. FRL is about 657.7 m.</li>
   <li style="--c:var(--lift)"><b>Bhadra lift (Stage 2)</b>From the Lakkavalli intake, two pump houses lift about 50 m and 44 m along a 40.3 km canal, to about 740 m. Reported physically complete.</li>
   <li style="--c:var(--tunnel)"><b>Ajjampura tunnel</b>About 7 km under the ridge into the Vedavathi basin, ending at the distribution chamber.</li>
   <li style="--c:var(--canal)"><b>Gravity branches</b>Chitradurga Branch (about 135 to 140 km, 1,07,265 ha), Tumkur Branch (about 158 to 160 km, 84,900 ha) and Jagalur Branch (26 km, 13,200 ha). About 2 TMC goes to Vani Vilas Sagar.</li>
-  <li style="--c:var(--pipe)"><b>Last mile</b>Land above the canal needs its own lifts. The Tarikere scheme pumps from the canal for 20,150 ha and 79 tanks.</li></ol>
+  <li style="--c:var(--pipe)"><b>Last mile</b>Land above the canal needs its own lifts. The Tarikere scheme pumps from the canal for 20,150 ha and 79 tanks. See the <b style="display:inline">Last mile</b> tab for where people actually get the water.</li></ol>
   <p class="note">The command areas add up exactly: 1,07,265 + 84,900 + 20,150 + 13,200 = 2,25,515 ha. Tap any pump, tunnel or canal in the model for details. Solid lines are mapped, dashed are approximate, dotted are illustrative.</p>`;
 }
 function infoHTML() {
   const it = findItem(sel);
   if (!it) return overview();
   if (sel.type === 'mk') {
+    const st = stOf(it.id);
+    const cut = st ? pumpSVG(st.sump, st.deliv, st.n, st.hall[2], st.conf !== 'mapped') + (st.src ? `<p class="note">${esc(st.src)}. In the 3D model: forebay pool, pump hall with ${st.n} spinning pump motors, ${st.n} rising mains, delivery cistern and switchyard.</p>` : '')
+      : it.lift ? pumpSVG(it.lift[0], it.lift[1], 2, it.lift[0], true) : '';
+    const how = MKHOW[it.kind] ? `<div class="how" style="--c:var(${MK[it.kind][0]})"><b>How the water moves</b>${esc(MKHOW[it.kind])}</div>` : '';
     const lift = it.lift ? `<div class="lift"><div class="bar"></div><div><b>+${Math.round(it.lift[1] - it.lift[0])} m</b><div>from about ${Math.round(it.lift[0])} m to ${Math.round(it.lift[1])} m above sea level</div></div></div>` : '';
     const z = it.z != null ? `<li>Water level here: about ${Math.round(it.z)} m</li>` : (it.kind !== 'town' ? `<li>Ground: about ${Math.round(groundSafe(it.lat, it.lon))} m</li>` : `<li>Ground: about ${Math.round(groundSafe(it.lat, it.lon))} m</li>`);
-    return confBadge(it.conf) + lift + `<ul class="facts">${(it.facts || []).map(f => `<li>${esc(f)}</li>`).join('')}${z}</ul>` + (it.note ? `<p class="note">${esc(it.note)}</p>` : '') + `<p class="note">${it.lat.toFixed(4)}° N, ${it.lon.toFixed(4)}° E</p>`;
+    return confBadge(it.conf) + how + cut + (cut ? '' : lift) + `<ul class="facts">${(it.facts || []).map(f => `<li>${esc(f)}</li>`).join('')}${z}</ul>` + (it.note ? `<p class="note">${esc(it.note)}</p>` : '') + `<p class="note">${it.lat.toFixed(4)}° N, ${it.lon.toFixed(4)}° E</p>`;
   }
   const len = it.pts.reduce((s, p, i) => i ? s + Math.hypot((p[1]-it.pts[i-1][1])*107.9, (p[0]-it.pts[i-1][0])*110.6) : 0, 0);
   const zs = it.pts.map(p => p[2]).filter(z => z != null);
   const lv = zs.length ? `<li>Water level ${Math.round(zs[0])} m at start, ${Math.round(zs[zs.length-1])} m at end</li>` : '';
-  return confBadge(it.conf) + `<p>${esc(it.info || (it.kind === 'pipe' ? 'Shows how tanks near the canal are fed through buried pipes. Where a tank sits above the canal, a small pump at the offtake lifts the water. The real pipe alignments are not in open data.' : ''))}</p>
+  let ex = '';
+  if (zs.length > 1 && len > .3) { const dz = zs[0] - zs[zs.length - 1];
+    if (it.kind === 'rising') ex = `Here it climbs about ${Math.round(-dz)} m in ${(len * 1000).toFixed(0)} m of pipe.`;
+    else if (dz > .2) ex = `Here it falls about ${dz.toFixed(dz < 3 ? 1 : 0)} m over ${len.toFixed(1)} km, roughly 1 m every ${(len / dz).toFixed(1)} km.`; }
+  return confBadge(it.conf) + howBlock(it.kind, ex) + `<p>${esc(it.info || (it.kind === 'pipe' ? 'Shows how tanks near the canal are fed through buried pipes. Where a tank sits above the canal, a small pump at the offtake lifts the water. The real pipe alignments are not in open data.' : ''))}</p>
     <ul class="facts"><li>${esc(KIND[it.kind] ? KIND[it.kind].label : 'River')}</li><li>Drawn length about ${len.toFixed(1)} km</li>${lv}</ul>`;
 }
 const groundSafe = (la, lo) => inBox(la, lo) ? ground(la, lo) : 0;
@@ -501,6 +644,29 @@ function routeHTML() {
     return `<button class="st" data-id="${esc(m.id)}"><span class="k">${k != null ? Math.round(k) + ' km' : ''}</span><i class="${m.kind.includes('pump') ? 'sq' : ''}" style="--c:var(${c})"></i><span>${esc(m.name)}<small>${esc(m.sub || MK[m.kind][2])}</small></span><span class="z">${z}</span></button>`; };
   return `<p class="note">Distances run along the main line from the Tunga intake. Levels are water levels above sea level.</p>${ORDER.map(row).join('')}<h3>Branches and reservoirs</h3>${BRANCH.map(row).join('')}`;
 }
+function peopleHTML() {
+  const box = (x, y, w, t, c) => `<rect x="${x}" y="${y}" width="${w}" height="30" rx="7" fill="#13212d" stroke="${c}"/><text x="${x + w / 2}" y="${y + 19}" text-anchor="middle">${t}</text>`;
+  const ar = (x1, y1, x2, y2, c) => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${c}" stroke-width="2" marker-end="url(#ah2)"/>`;
+  const svg = `<svg viewBox="0 0 340 218" role="img" aria-label="Where the canal water goes" style="width:100%;height:auto;display:block;margin:4px 0 10px">
+  <defs><marker id="ah2" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#9fb0bf"/></marker></defs>
+  <g font-family="Inter,sans-serif" font-size="11.5" fill="#e9f0f5">
+  ${box(110, 4, 120, 'Branch canal', 'var(--canal)')}
+  ${ar(140, 34, 58, 62, 'var(--pipe)')}${ar(170, 34, 170, 62, 'var(--lift)')}${ar(200, 34, 282, 62, 'var(--rel)')}
+  ${box(6, 64, 104, 'Offtake / lift', 'var(--pipe)')}${box(118, 64, 104, 'Pumped pipes', 'var(--lift)')}${box(230, 64, 104, 'Reservoir (VVS)', 'var(--rel)')}
+  ${ar(58, 94, 58, 120, 'var(--pipe)')}${ar(170, 94, 170, 120, 'var(--lift)')}${ar(282, 94, 282, 120, 'var(--dw)')}
+  ${box(6, 122, 104, 'Tank (kere)', 'var(--pipe)')}${box(118, 122, 104, 'Drip outlets', 'var(--lift)')}${box(230, 122, 104, 'Treatment plant', 'var(--dw)')}
+  ${ar(58, 152, 58, 178, 'var(--pipe)')}${ar(170, 152, 170, 178, 'var(--lift)')}${ar(282, 152, 282, 178, 'var(--dw)')}
+  ${box(6, 180, 104, 'Wells, borewells', 'var(--pipe)')}${box(118, 180, 104, 'Farm fields', 'var(--lift)')}${box(230, 180, 104, 'Town taps', 'var(--dw)')}</g></svg>`;
+  const j = (id, t) => `<button data-id="${id}">${t}</button>`;
+  return `<p>Almost nobody drinks straight from the canal. The water reaches people in three ways, and most of it arrives indirectly, through the ground.</p>${svg}
+  <ol class="steps">
+  <li style="--c:var(--pipe)"><b>Tanks, then wells (most villages)</b>Offtakes and small lifts send canal water through buried pipes into village tanks (kere). The project fills about 367 tanks, reportedly to about half their capacity. The stored water soaks into the ground and raises the level in nearby open wells and borewells. That is where most villagers draw water for homes, cattle and fields. It also helps dilute fluoride in the groundwater. In autumn 2026 about 80 tanks were being filled across Hiriyur, Hosadurga, Chitradurga, Challakere, Kadur and Tarikere taluks.</li>
+  <li style="--c:var(--lift)"><b>Drip irrigation (farms)</b>The 2,25,515 ha command is planned as drip and micro-irrigation, not flooded fields. Pumps at the canal push water into pressurised pipe networks. Valve outlets serve blocks of farms, and farmers connect their own drip lines. Farmers may not pump from the canal themselves: unauthorised pumpsets on the canal are banned.</li>
+  <li style="--c:var(--dw)"><b>Drinking water (towns)</b>About 2 TMC goes to Vani Vilas Sagar. From there, drinking-water schemes pump raw water to treatment plants and overhead tanks for Hiriyur, Chitradurga, Challakere and Hosadurga, ending at household taps and public standposts. In 2026, 39 villages in Hiriyur taluk were reported to be on tanker supply.</li></ol>
+  <h3>Jump to</h3>
+  <div class="jump">${j('gonur', 'Gonur kere')}${j('vvs-dam', 'VVS outlet')}${j('town-Hiriyur', 'Hiriyur')}${j('town-Chitradurga', 'Chitradurga')}${j('town-Challakere', 'Challakere')}${j('tlis-pump', 'Tarikere lift')}</div>
+  <p class="note">Tank-filling pipes and drinking-water links in the model are illustrative: they connect real tanks and towns to the canal or reservoir to show the mechanism, but the actual pipe routes and tank lists are not public in map form.</p>`;
+}
 function srcHTML() {
   const S = [
     ['Visvesvaraya Jala Nigam: Upper Bhadra Project (packages, canal lengths, areas, tanks, Tarikere lift)', 'https://vjnl.karnataka.gov.in/info-2/Upper+Bhadra+Project/en'],
@@ -513,7 +679,13 @@ function srcHTML() {
     ['Industry report placing Stage-1 at Mutthinakoppa (N.R. Pura taluk)', 'https://hydel-power.industry-focus.net/karnataka-hydel-projects/88-karnataka-neeravari-nigam-plans-upper-bhadra-lift-irrigation-project-stage-i-in-mutthinakoppa.html'],
     ['Wikipedia: Upper Bhadra Irrigation project (history, 6.9 km tunnel, Jagalur branch)', 'https://en.wikipedia.org/wiki/Upper_Bhadra_Irrigation_project'],
     ['OpenStreetMap: canal, tunnel and aqueduct geometry, reservoirs, tanks, rivers (ODbL)', 'https://www.openstreetmap.org/copyright'],
-    ['AWS Terrain Tiles (SRTM-derived elevation)', 'https://registry.opendata.aws/terrain-tiles/']];
+    ['AWS Terrain Tiles (SRTM-derived elevation)', 'https://registry.opendata.aws/terrain-tiles/'],
+    ['Deccan Herald, 2026: Minister Raghumurthy seeks 2 TMC of Bhadra water; VVS drinking-water towns, 39 Hiriyur villages on tankers, tanks filled to half for recharge and fluoride dilution', 'https://www.deccanherald.com/india/karnataka/minister-raghumurthy-seeks-2-tmc-of-bhadra-water-to-avert-drinking-water-crisis-4226917'],
+    ['Deccan Herald, 2026: ₹11,409.55 crore spent against a revised ₹21,167.93 crore', 'https://www.deccanherald.com/india/karnataka/karnataka-bjp-mp-seeks-funds-for-upper-bhadra-project-in-lok-sabha-3455552'],
+    ['Nava Karnataka, Sept 2026: Bhadra water reaches Gonur kere (Kannada)', 'https://navakarnataka.in/bhadra-water-reaches-gonur-lake/'],
+    ['Prepozone, 2026: Upper Bhadra water reaches Chitradurga; tanks being filled', 'https://prepozone.com/news/upper-bhadra-project-water-reaches-chitradurga'],
+    ['Suddione, 2026: swimming in the canal and unauthorised pumpsets banned (Kannada)', 'https://suddione.com/swimming-in-bhadra-canal-installation-of-unauthorized-pump-sets-banned-deputy-commissioner-s-ramya/'],
+    ['Esri World Imagery: used to trace the pump halls, forebays, rising mains, cisterns and switchyards of both Stage-2 pump houses', 'https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9']];
   return `<h3>How this model was built</h3>
   <ul class="facts"><li><b>Mapped:</b> the Stage-2 canal from Lakkavalli to the Ajjampura tunnel and the full Chitradurga Branch come from OpenStreetMap. The pump-house steps show in the terrain profile exactly where the mapped canal jumps uphill.</li>
   <li><b>Reported:</b> lift heights, lengths, areas and status come from the sources below. Pump House-1's head (about 50 m) is estimated from terrain. Pump House-2's 44 m is reported.</li>
@@ -530,8 +702,9 @@ function renderPanel() {
   if (tab === 'info') b.innerHTML = (it && it.sub ? `<p class="note" style="margin-top:-4px">${esc(it.sub)}</p>` : '') + infoHTML();
   if (tab === 'route') b.innerHTML = routeHTML();
   if (tab === 'src') b.innerHTML = srcHTML();
+  if (tab === 'people') b.innerHTML = peopleHTML();
   if (tab === 'profile') { b.innerHTML = `<p class="note">Water level (coloured) over the ground (grey) from the Tunga intake to the Chitradurga Branch tail. The orange steps are the pumps. Drag across the chart to move the white probe in the model.</p><div id="prof"><canvas></canvas></div><div id="probe-read">Drag across the chart</div>`; drawProfile(); }
-  b.querySelectorAll('.st').forEach(e => e.onclick = () => select({type:'mk', id:e.dataset.id}, true));
+  b.querySelectorAll('.st,.jump button').forEach(e => e.onclick = () => select({type:'mk', id:e.dataset.id}, true));
   if (tab !== 'profile') probe.visible = false;
 }
 function setTab(t) { tab = t; document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t)); renderPanel(); }
@@ -626,7 +799,7 @@ function wireUI() {
 }
 function refreshVis() {
   for (const o of lineObjs) o.visible = lineVisible(o.userData.line);
-  for (const o of markGroup.children) o.visible = o.userData.mk.conf !== 'illustrative' || show.pipes;
+  for (const o of markGroup.children) o.visible = !o.userData.mk || o.userData.mk.conf !== 'illustrative' || show.pipes;
   dirty = true;
 }
 
@@ -638,7 +811,7 @@ function loop(now) {
     if (t >= 1) { fly = null; setTimeout(maybeRadius, 30); } dirty = true;
   }
   controls.update();
-  if (flow) { const tt = (now - tStart) / 1000 * .45; for (const o of lineObjs) if (o.material.uniforms) o.material.uniforms.uT.value = tt; }
+  if (flow) { const tt = (now - tStart) / 1000 * .45; for (const o of lineObjs) if (o.material.uniforms) o.material.uniforms.uT.value = tt; for (const b of blades) b.rotation.y += .22; }
   if (dirty) placeLabels();
   if (dirty || flow) renderer.render(scene, camera);
   dirty = false;

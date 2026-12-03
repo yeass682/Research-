@@ -164,8 +164,8 @@ def add_marker(**k):
     markers.append(k)
 
 # --- Stage 2 hydraulic levels (sump/delivery levels estimated from terrain; PH-2 head from reported 44 m)
-LA = (650.0, 648.5)
-PH1 = (648.5, 700.0)
+LA = (650.0, 649.0)
+PH1 = (649.0, 700.0)
 LB = (700.0, 696.0)
 PH2 = (696.0, 740.0)
 LC = (740.0, 739.0)
@@ -399,15 +399,17 @@ add_marker(id='cbc-t-in', name='Branch tunnel inlet (Janakallu)', kind='portal',
            sub='Chitradurga Branch Canal', facts=['About 2.6 km tunnel to Dodda Kittadahalli'], note='')
 add_marker(id='cbc-end', name='Chitradurga Branch tail (Kelagote)', kind='outfall', conf='mapped', lat=pc2[-1][0], lon=pc2[-1][1], z=pc2[-1][2],
            sub='End of mapped canal', facts=['Branch length about 134.6 km (VJNL) or 139.6 km (2015 note)', 'Command 1,07,265 ha drip and 157 tanks (VJNL)', 'Built in 12 packages'], note='')
-gon = [e for e in water['elements'] if e['tags'].get('name') == 'Gonuru Kere'][0]['geometry']
+# two OSM polygons are named Gonuru Kere; the project's Gonur is the one beside the km 114 aqueduct east of Chitradurga
+gon = min((e for e in water['elements'] if e['tags'].get('name') == 'Gonuru Kere'),
+          key=lambda e: km((e['geometry'][0]['lat'], e['geometry'][0]['lon']), (14.2415, 76.447)))['geometry']
 add_marker(id='gonur', name='Gonur kere', kind='tank', conf='reported', lat=float(np.mean([p['lat'] for p in gon])), lon=float(np.mean([p['lon'] for p in gon])), z=None,
            sub='First tank targeted by the 2026 trial flow', facts=['Trial water released on 6 Sept 2026 was expected to reach Gonur within a week'], note='')
 add_marker(id='tbc-end', name='Tumkur Branch tail (approx.)', kind='outfall', conf='approx', lat=tbl[-1][0], lon=tbl[-1][1], z=tbl[-1][2],
            sub='Sira taluk area', facts=['Tank filling off the branch: Pavagada, Sira, Hiriyur and Chikkanayakanahalli taluks (9 packages)', 'Reported status: under progress'], note='Approximate.')
 add_marker(id='jbc-end', name='Jagalur Branch tail (approx.)', kind='outfall', conf='approx', lat=jbl[-1][0], lon=jbl[-1][1], z=jbl[-1][2],
            sub='Towards Jagalur', facts=['About 26.17 km', 'Irrigation for Jagalur taluk, Davanagere district'], note='Approximate.')
-add_marker(id='vvs', name='Vani Vilas Sagar (Marikanive)', kind='reservoir', conf='mapped', lat=13.875, lon=76.46, z=None,
-           sub='Hiriyur taluk', facts=['About 2 TMC allocated from the project', 'Built 1907 on the Vedavathi river'], note='')
+add_marker(id='vvs', name='Vani Vilas Sagar (Marikanive)', kind='reservoir', conf='mapped', lat=13.875, lon=76.43, z=None,
+           sub='Hiriyur taluk', facts=['About 2 TMC a year allocated from the project, much of it for drinking water', 'Built 1907 on the Vedavathi river', 'Supplies drinking water to Hiriyur, Chitradurga, Challakere and Hosadurga'], note='')
 add_marker(id='gajanur', name='Tunga reservoir (Gajanur)', kind='reservoir', conf='mapped', lat=13.905, lon=75.515, z=None,
            sub='Upper Tunga Project', facts=['FRL about 588 m', 'Source of the 17.40 TMC Tunga lift'], note='')
 
@@ -419,6 +421,87 @@ towns = [('Shivamogga', 13.9299, 75.5681), ('Bhadravathi', 13.8426, 75.7035), ('
 for n, a, b in towns:
     add_marker(id='town-'+n, name=n, kind='town', conf='mapped', lat=a, lon=b, z=None, sub='', facts=[], note='')
 
+# ---------------------------------------------------------------- pump-station structures (for 3D models)
+structures = []
+def offset(p, q, f, perp=0.0):
+    """p moved f times the vector p->q, plus perp km to the side"""
+    dy, dx = (q[0]-p[0])*110.6, (q[1]-p[1])*107.9; L = math.hypot(dx, dy) or 1
+    return (p[0]+(dy*f + dx/L*perp)/110.6, p[1]+(dx*f - dy/L*perp)/107.9)
+def station(id, name, conf, hall, fore, dc, yard, n, sump, deliv, gfun, src):
+    structures.append(dict(id=id, name=name, conf=conf, n=n, sump=sump, deliv=deliv, src=src,
+        hall=[round(hall[0], 5), round(hall[1], 5), round(gfun(*hall), 1)], fore=[round(fore[0], 5), round(fore[1], 5), round(gfun(*fore), 1)],
+        dc=[round(dc[0], 5), round(dc[1], 5), round(gfun(*dc), 1)], yard=[round(yard[0], 5), round(yard[1], 5), round(gfun(*yard), 1)]))
+station('s2-ph1', 'Stage-2 Pump House-1', 'mapped', (13.67645, 75.72145), (13.67716, 75.72092), (13.67528, 75.72231), (13.67747, 75.72231),
+        5, PH1[0], PH1[1], elev, 'Building, forebay, five rising mains and delivery cistern traced from satellite imagery')
+station('s2-ph2', 'Stage-2 Pump House-2', 'mapped', (13.71698, 75.89217), (13.71713, 75.89169), (13.71596, 75.89381), (13.71536, 75.89196),
+        6, PH2[0], PH2[1], elev, 'Building, forebay, six rising-main outlets and delivery cistern traced from satellite imagery')
+for sid, nm, a, b, z0, z1 in (('s1-pump1', 'Stage-1 Pump House-1', S1_INT, mid, 589, 633), ('s1-pump2', 'Stage-1 Pump House-2', mid, S1_DC, 633, 678)):
+    station(sid, nm, 'approx', a, offset(a, b, -0.18), b, offset(a, b, 0.0, 0.09), 4, z0, z1, s1g, 'Layout is a generic diagram placed from terrain; the real site is not in open data')
+# replace the single-line Stage-2 rising mains with the traced hall -> cistern geometry
+for l in lines:
+    if l['id'] in ('s2-rm1', 's2-rm2'):
+        st = [s for s in structures if s['id'] == ('s2-ph1' if l['id'] == 's2-rm1' else 's2-ph2')][0]
+        l['pts'] = [[st['fore'][0], st['fore'][1], st['sump']], [st['hall'][0], st['hall'][1], st['sump']], [st['dc'][0], st['dc'][1], st['deliv']]]
+for m in markers:
+    if m['id'] == 's2-ph1':
+        m.update(lat=13.67645, lon=75.72145, sub='Near Shanthipura / Gurupura, Tarikere taluk',
+                 facts=['Five parallel rising mains run about 150 m up the slope to a delivery cistern (satellite imagery)',
+                        'Water rises from about 649 m in the forebay to about 700 m: roughly 51 m',
+                        'Ground at the building is about 692 m and at the cistern about 703 m, so the sump sits in a deep cut fed by the approach canal',
+                        'Power for Package I, II and the Tarikere lift: about 242 MW (2015 project note)'],
+                 note='Head estimated from terrain on either side; the project has not published it.')
+    if m['id'] == 's2-ph2':
+        m.update(lat=13.71698, lon=75.89217, conf='mapped', note='Position traced from satellite imagery; head and power reported by Deccan Herald (2019).',
+                 facts=['Reported lift 44 m, from about 696 m to 740 m',
+                        'Six round outlets are visible on the delivery cistern, one per rising main (satellite imagery)',
+                        '18,412 hp (about 13.7 MW) used in the 2019 pilot', 'Pilot released up to 500 cusec towards Vani Vilas Sagar'])
+
+# ---------------------------------------------------------------- CBC chainage (measured from the Ajjampura tunnel outlet)
+cbc_chain = pc1 + pct[1:] + pc2[1:]
+cd = [0.0]
+for a, b in zip(cbc_chain, cbc_chain[1:]): cd.append(cd[-1]+km(a, b))
+off0 = km(tun_out, cbc_chain[0])
+cd = [c+off0 for c in cd]
+def chain_at(lat, lon):
+    i = min(range(len(cbc_chain)), key=lambda k: km((lat, lon), cbc_chain[k][:2])); return i, cd[i]
+def point_at(ch):
+    i = min(range(len(cd)), key=lambda k: abs(cd[k]-ch)); return cbc_chain[i]
+print('CBC drawn length km', round(cd[-1], 2))
+gq = point_at(114.142)
+print('km 114.142 at', gq[:2], 'reported site (14.2415, 76.447) offset km', round(km(gq[:2], (14.2415, 76.447)), 2))
+add_marker(id='cbc-gonur-aq', name='Gonur aqueduct (km 114)', kind='aqueduct', conf='reported', lat=14.2415, lon=76.447, z=gq[2],
+           sub='Chitradurga Branch Canal, east of Chitradurga',
+           facts=['Reported chainage 114.142 km from the Ajjampura distribution chamber', 'The 2026 trial flow reached Gonur on 12 Sept 2026, six days after release',
+                  'Beyond Gonur the canal is meant to feed tanks towards Challakere, Pavagada, Jagalur and Molakalmuru'],
+           note='Placed where the mapped canal passes chainage 114.142 km.')
+for k in range(20, int(cd[-1]), 20):
+    p = point_at(k)
+    add_marker(id=f'cbc-km{k}', name=f'km {k}', kind='km', conf='mapped', lat=p[0], lon=p[1], z=p[2], sub='Chitradurga Branch Canal chainage', facts=[f'{k} km downstream of the Ajjampura distribution chamber', f'Water level about {p[2]:.0f} m'], note='Chainage measured along the mapped canal.')
+for m in markers:
+    if m['id'] in ('cbc-t-in', 'vv-escape', 'cbc-end', 'gonur'):
+        m['facts'] = [f'Chitradurga Branch km {chain_at(m["lat"], m["lon"])[1]:.0f}'] + m['facts']
+
+# ---------------------------------------------------------------- last mile: where people actually get the water
+VVS_DAM = (13.8872, 76.4886)
+vvs_lvl = gf(13.875, 76.43)
+add_marker(id='vvs-dam', name='Marikanive dam (VVS outlet)', kind='intake', conf='mapped', lat=VVS_DAM[0], lon=VVS_DAM[1], z=vvs_lvl,
+           sub='Where Vani Vilas Sagar releases into the Vedavathi', facts=['Drinking-water schemes for Hiriyur, Chitradurga, Challakere and Hosadurga draw from this reservoir', f'Reservoir surface about {vvs_lvl:.0f} m in the terrain model'],
+           note='Dam position from the OpenStreetMap river and reservoir outlines.')
+DW = {'Hiriyur': ('Downstream on the Vedavathi; reported 2026: 39 villages in the taluk on tanker supply', 0),
+      'Chitradurga': ('District headquarters; city supply pumped from VVS', 1),
+      'Challakere': ('Drought-prone taluk; also a target for CBC tank filling beyond Gonur', 1),
+      'Hosadurga': ('Taluk town on the plateau west of VVS', 1)}
+for n, a, b in towns:
+    if n not in DW: continue
+    gz = gf(a, b); up = gz - vvs_lvl
+    path = [(VVS_DAM[0]+(a-VVS_DAM[0])*t, VVS_DAM[1]+(b-VVS_DAM[1])*t) for t in np.linspace(0, 1, 40)]
+    add_line(f'dw-{n}', f'Drinking water: Vani Vilas Sagar to {n} (illustrative)', 'dw', 'illustrative', [[p[0], p[1], None] for p in path],
+             f'Shows the drinking-water link from Vani Vilas Sagar to {n}. The town sits about {gz:.0f} m, {abs(up):.0f} m {"above" if up > 0 else "below"} the reservoir, so water must be {"pumped up through a rising main" if up > 3 else "pumped or let down by gravity"}, treated and stored in overhead tanks before reaching household taps. The real pipeline route is not in open data.', group='dw')
+    for m in markers:
+        if m['id'] == 'town-'+n:
+            m.update(kind='tap', conf='reported', sub='Drinking water from Vani Vilas Sagar',
+                     facts=[DW[n][0], f'Town ground about {gz:.0f} m, reservoir about {vvs_lvl:.0f} m', 'Chain: reservoir → raw-water pumps → treatment plant → overhead tanks → taps and public standposts'],
+                     note='VVS drinking-water supply to these four towns is reported; pipeline routes are drawn as straight links.')
 # ---------------------------------------------------------------- rivers (reference)
 def dp(pts, eps):
     if len(pts) < 3: return pts
@@ -456,6 +539,6 @@ for seg, kind in ((pA, 'canal'), (pR1, 'rising'), (pB+pAq[1:]+pB2[1:], 'canal'),
 prof = [r[:4]+[round(r[4], 5), round(r[5], 5)] for r in prof]
 print('profile pts', len(prof), 'total km', prof[-1][0])
 
-data = dict(scenes=dict(head=S_head, full=S_full), lines=lines, markers=markers, profile=prof)
+data = dict(scenes=dict(head=S_head, full=S_full), lines=lines, markers=markers, profile=prof, structures=structures)
 json.dump(data, open(OUT, 'w'), separators=(',', ':'))
 print('lines', len(lines), 'markers', len(markers), 'bytes', os.path.getsize(OUT))
