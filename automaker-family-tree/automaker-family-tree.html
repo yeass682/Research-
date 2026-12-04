@@ -8340,4 +8340,95 @@ renderLandscape();renderSide();buildDeals();renderShared();route();
  if(!panel.hidden&&typeof RECENT!=='undefined'&&RECENT[0]&&RECENT[0].t==='v'){try{const box=panel.querySelector('.lineup');if(box)hook(VEH[RECENT[0].id]);}catch(err){}}
 })();
 </script>
+<style id="v150-polish">
+:root{--champ:#d9c193;--ring:color-mix(in srgb,var(--accent) 60%,transparent);--hair:color-mix(in srgb,var(--ink) 7%,transparent)}
+html{scrollbar-color:#25303c transparent;scrollbar-width:thin}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+::selection{background:color-mix(in srgb,var(--accent) 30%,transparent);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#202a35;border-radius:10px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:#2c3946;background-clip:padding-box;border:2px solid transparent}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+
+/* Section labels: small spaced capitals in the text face instead of terminal-style mono */
+.eyebrow,.side h3,.colh,.sech,.panel h4,.pwlist h3,.cov-h h5,.res-head,.gl-cat,.glance dt{font-family:var(--f-body)!important;font-weight:650;letter-spacing:.13em;font-size:11px;color:var(--ink-3)}
+.eyebrow{margin-bottom:10px}
+.intro .eyebrow{max-width:none!important}
+.eyebrow::before{content:"";display:inline-block;width:18px;height:1px;margin:0 10px 3px 0;vertical-align:middle;background:var(--champ);opacity:.8}
+.panel h4,.pwlist h3,.side h3{color:color-mix(in srgb,var(--ink-2) 80%,var(--ink-3))}
+
+/* Brand mark: a small hub glyph, quieter year */
+.brandmark{display:flex;align-items:center;gap:10px}
+.brandmark::before{content:"";flex:0 0 18px;height:18px;border-radius:50%;border:1.5px solid var(--accent);
+ background:radial-gradient(circle,var(--accent) 0 2.5px,transparent 3px);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 10%,transparent)}
+.brandmark span{color:var(--champ);font-weight:500;opacity:.9;margin-left:-4px}
+
+/* Header and view tabs */
+header.top{background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid var(--hair);box-shadow:0 10px 30px -22px rgba(0,0,0,.9)}
+.tabs a{transition:color .15s,background-color .15s}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current="page"]{color:var(--ink);background:linear-gradient(180deg,#142c3a,#0f202b);box-shadow:inset 0 0 0 1px #29475a,inset 0 1px 0 rgba(255,255,255,.05)}
+.search{transition:border-color .15s,box-shadow .15s}
+.search:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent)}
+.search .kslash{position:absolute;right:92px;top:50%;transform:translateY(-50%);font:600 11px var(--f-mono);color:var(--ink-3);
+ border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;pointer-events:none;background:var(--surface-2)}
+.search:focus-within .kslash,.search:has(input:not(:placeholder-shown)) .kslash{display:none}
+@media(max-width:700px){.search .kslash{display:none}}
+
+/* Company bubbles: soft lit spheres with a monogram */
+.bub{position:relative;border-width:1.5px;border-color:color-mix(in srgb,var(--accent) 70%,transparent);
+ background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--accent) 34%,transparent) 0%,color-mix(in srgb,var(--accent) 11%,transparent) 52%,color-mix(in srgb,var(--accent) 3%,transparent) 100%);
+ box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 5%,transparent),0 14px 30px -16px color-mix(in srgb,var(--accent) 55%,transparent);
+ transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.bub.sm{background:transparent;box-shadow:none;border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.bub .mono{font-family:var(--f-display);font-weight:800;letter-spacing:-.02em;line-height:1;color:#eaf7ff;opacity:.9;text-shadow:0 1px 8px rgba(0,0,0,.35);user-select:none}
+.gcard{border-color:transparent}
+.gcard:hover{border-color:var(--line-2);background:linear-gradient(180deg,rgba(143,220,255,.035),transparent)}
+.gcard:hover .bub{transform:scale(1.045);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 9%,transparent),0 18px 36px -14px color-mix(in srgb,var(--accent) 70%,transparent)}
+.gcard .gname{letter-spacing:-.005em}
+
+/* Region cards and quick lookup */
+.cat{border-color:var(--hair);background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 92%,#fff 1%),var(--surface));transition:border-color .2s}
+.cat:hover{border-color:var(--line-2)}
+.cat h2{letter-spacing:-.01em}
+.q-side{display:flex;align-items:center;justify-content:flex-end}
+.q-cta{transition:background-color .15s,border-color .15s,transform .15s}
+.q-cta:hover{transform:translateY(-1px)}
+.qchip{transition:border-color .15s,color .15s,background-color .15s}
+.qchip:hover{border-color:var(--accent);color:var(--ink)}
+
+/* Vehicle About card */
+.v-about{border-color:var(--line-2);background:linear-gradient(180deg,#0c1720,#0a121a);border-left:2px solid color-mix(in srgb,var(--champ) 70%,transparent)}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+<script id="v150-polish-js">
+(function(){
+ var STOP=/^(motor|motors|co\.?|group|holding|holdings|automobile|automotive|&|the|\(.*\))$/i;
+ var MAP={'General Motors':'GM','Volkswagen Group':'VW','Great Wall Motor':'GWM','Mahindra & Mahindra':'M&M','Ford Motor Co.':'F','Mercedes-Benz Group':'MB','Hyundai Motor Group':'H'};
+ function mono(name){
+  if(MAP[name]) return MAP[name];
+  var w=name.replace(/[()]/g,' ').split(/[\s\-]+/).filter(function(x){return x&&!STOP.test(x);});
+  if(!w.length) return '';
+  if(/^[A-Z0-9]{2,4}$/.test(w[0])) return w[0];
+  return (w[0][0]+(w[1]&&/^[A-Z]/.test(w[1])?w[1][0]:'')).toUpperCase();
+ }
+ function paint(){
+  document.querySelectorAll('.gcard .bub:not([data-m])').forEach(function(b){
+   b.setAttribute('data-m','1');
+   var card=b.closest('.gcard'),n=card&&card.querySelector('.gname');if(!n)return;
+   var d=parseFloat(b.style.width)||b.offsetWidth; if(d<44) return;
+   var t=mono(n.textContent.trim()); if(!t) return;
+   var sp=document.createElement('span');sp.className='mono';sp.setAttribute('aria-hidden','true');sp.textContent=t;
+   sp.style.fontSize=Math.max(11,Math.min(34,d*(t.length>2?.24:.32)))+'px';b.appendChild(sp);
+  });
+  var q=document.getElementById('q');
+  if(q&&!q.dataset.v150){q.dataset.v150='1';q.placeholder=window.innerWidth<520?'Engine, model or brand':'Search engines, models or brands';
+   var s=q.closest('.search');if(s&&!s.querySelector('.kslash')){var k=document.createElement('kbd');k.className='kslash';k.textContent='/';k.setAttribute('aria-hidden','true');s.appendChild(k);}}
+ }
+ var pend=false;function sched(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;paint();});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paint);else paint();
+ new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body></html>
