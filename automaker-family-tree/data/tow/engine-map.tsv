@@ -120,3 +120,5 @@ gm|Chevrolet|Silverado 1500	2005-2006	research	5300 V8	gm:lm7|gm:ho5300	The manu
 gm|Chevrolet|Silverado 1500	2005-2006	research	5300 V8 w/4WS	gm:lm7|gm:ho5300	The manual's "5300 V8" rows don't separate the iron-block LM7 from the aluminum H.O. 5.3L, so they're shown under both.
 gm|GMC|Sierra 1500	2005-2006	research	5300 V8	gm:lm7|gm:ho5300	The manual's "5300 V8" rows don't separate the iron-block LM7 from the aluminum H.O. 5.3L, so they're shown under both.
 gm|GMC|Sierra 1500	2005-2006	research	5300 V8 w/4WS	gm:lm7|gm:ho5300	The manual's "5300 V8" rows don't separate the iron-block LM7 from the aluminum H.O. 5.3L, so they're shown under both.
+gm|GMC|Sierra 1500	2024	research	TurboMax	gm:l3b	
+gm|GMC|Sierra 1500	2025	research	TurboMax	gm:l3b	
