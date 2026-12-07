@@ -11,6 +11,7 @@ Going back to a finished vehicle takes three steps:
 You never edit the page by hand.
 
 ```
+python3 tools/tow_build.py sync                    # register new raw files (<prefix>-<year>.tsv; prefixes in data/tow/slugs.tsv) in pages.tsv
 python3 tools/tow_build.py report                  # coverage per vehicle-year + PROBLEMS (unmapped labels, year mismatches, missing files)
 python3 tools/tow_build.py show 'gm|GMC|Sierra 1500' 2021   # parsed rows for one vehicle-year
 python3 tools/tow_build.py build                   # inject data + UI into automaker-family-tree.html (idempotent)
@@ -43,9 +44,24 @@ Write `N/A` or `-` when the page shows no figure. The UI shows "not listed" for 
 
 Cars.com lists only each trim's **standard** engine, and it uses generic labels ("Gas V8", "Twin Turbo Regular Gasoline V-6"). When a label could mean more than one engine card, map it to every card it could be and add a note that says so.
 
+- **Engine-specific table** (GM trailering guides and charts, articles): `engine  cab  bed  drive  axle  trim  towing`. Add `# source name:` (the link text), `# table: towing table` and `# basis:` lines. A cab of the form `TC10543` is shown as "GM model TC10543".
+
 ### `data/tow/pages.tsv`
 
-Columns: `file  key  year  cab`. `key` is the site's vehicle key (`gid|Brand|Model`, as in `#vehicle/...` links).
+Columns: `file  key  year  cab  skip  basis`.
+
+- `key`: the site's vehicle key (`gid|Brand|Model`, as in `#vehicle/...` links). `sync` fills this from `slugs.tsv`.
+- `skip`: if non-empty, the page is left out, and the reason appears in `report`.
+- `basis`: one plain sentence shown under the list, saying what the figures are.
+
+A page with no tow figure on any row is left out automatically. That vehicle-year keeps its older one-line summary.
+
+### Which sources work for which trucks
+
+- **Ford and Ram:** Cars.com trim tables give each trim's figure with its listed standard engine. They are usable.
+- **GM (Sierra, Silverado):** Cars.com and KBB print each style's *top* rating with any engine it can have, not the listed engine. For example, the 2021 Sierra "V6" rows reach 9,900 lb, while GM's 2021 chart rates the V6 at 7,400–7,800 lb. Those pages are kept in `raw/` but skipped. For GM, use GM's trailering guides, charts or brochures (`gmtt-*` files), or a Cars.com editorial article that ties figures to engines.
+- **Blocked sources:** GM Authority and some gm.com PDFs refuse automated fetches. Don't work around that. Use another copy (dealer-hosted GM PDFs have worked) or leave the year out.
+- **Agent scratch space:** give each agent its own scratch folder. In v172, two agents sharing `/tmp/claude-0/s` wrote F-150 rows into Ram files. A cross-check against each model's trim names caught it.
 
 ### `data/tow/engine-map.tsv`
 
@@ -57,7 +73,7 @@ Columns: `key  years  source  label  engines  note`.
 - `engines`: the site engine ids (`header [data-xe]` on each card) joined with `|`.
 - `note`: shown under the list whenever that label's rows are shown. Start it with `Sources differ:` to have it shown as a **Differ:** note.
 
-To list the engine ids for every year of a vehicle, run the scratch helper `engids.js` or read `[data-xe]` in the page.
+To list the engine ids for every year of a vehicle, run `node tools/tow_engids.js 'gm|GMC|Sierra 1500'`.
 
 ## Getting the raw rows (agent recipe)
 

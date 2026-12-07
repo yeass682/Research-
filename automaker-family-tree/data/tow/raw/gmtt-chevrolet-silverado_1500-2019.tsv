@@ -1,0 +1,57 @@
+# source: chevrolet-guide
+# source name: GM trailering guide
+# table: towing table
+# url: https://FifthWheelSt.com/documents/silverado/2019-chevrolet-trailering-guide.pdf
+# page_year: 2019
+# complete: yes
+# basis: GM 2019 Trailering Guide, Silverado 1500 conventional trailer weight ratings (lbs); new-body rows only, no LD/Legacy rows.
+engine	cab	bed	drive	axle	trim	towing
+4.3L V6	Regular Cab	Long Box	2WD	3.42	-	7,900 lbs
+4.3L V6	Regular Cab	Long Box	4WD	3.42	-	7,700 lbs
+4.3L V6	Double Cab	Standard Box	2WD	3.42	-	7,700 lbs
+4.3L V6	Double Cab	Standard Box	4WD	3.42	-	7,500 lbs
+4.3L V6	Crew Cab	Short Box	2WD	3.42	-	7,700 lbs
+4.3L V6	Crew Cab	Short Box	4WD	3.42	-	7,500 lbs
+4.3L V6	Crew Cab	Standard Box	2WD	3.42	-	7,600 lbs
+4.3L V6	Crew Cab	Standard Box	4WD	3.42	-	7,400 lbs
+4.3L V6	Double Cab	Standard Box	4WD	3.42	Trail Boss	7,400 lbs
+4.3L V6	Crew Cab	Short Box	4WD	3.42	Trail Boss	7,300 lbs
+4.3L V6	Crew Cab	Standard Box	4WD	3.42	Trail Boss	7,300 lbs
+5.3L V8 (with 6-speed)	Regular Cab	Long Box	2WD	3.42	-	10,100 lbs
+5.3L V8 (with 6-speed)	Regular Cab	Long Box	4WD	3.42	-	9,900 lbs
+5.3L V8 (with 6-speed)	Double Cab	Standard Box	2WD	3.42	-	9,800 lbs
+5.3L V8 (with 6-speed)	Double Cab	Standard Box	4WD	3.42	-	9,600 lbs
+5.3L V8 (with 6-speed)	Crew Cab	Short Box	2WD	3.42	-	9,800 lbs
+5.3L V8 (with 6-speed)	Crew Cab	Short Box	4WD	3.42	-	9,500 lbs
+5.3L V8 (with 6-speed)	Crew Cab	Standard Box	2WD	3.42	-	9,700 lbs
+5.3L V8 (with 6-speed)	Crew Cab	Standard Box	4WD	3.42	-	9,500 lbs
+5.3L V8 (with 6-speed)	Double Cab	Standard Box	4WD	3.42	Trail Boss	9,500 lbs
+5.3L V8 (with 6-speed)	Crew Cab	Short Box	4WD	3.42	Trail Boss	9,500 lbs
+5.3L V8 (with 6-speed)	Crew Cab	Standard Box	4WD	3.42	Trail Boss	9,400 lbs
+2.7L Turbo	Double Cab	Standard Box	2WD	3.42	-	7,000 lbs
+2.7L Turbo	Double Cab	Standard Box	4WD	3.42	-	6,700 lbs
+2.7L Turbo	Crew Cab	Short Box	2WD	3.42	-	6,900 lbs
+2.7L Turbo	Crew Cab	Short Box	4WD	3.42	-	6,700 lbs
+2.7L Turbo	Crew Cab	Standard Box	2WD	3.42	-	6,900 lbs
+2.7L Turbo	Crew Cab	Standard Box	4WD	3.42	-	6,700 lbs
+5.3L V8 (with 8-speed)	Double Cab	Standard Box	2WD	3.23	-	9,900 lbs
+5.3L V8 (with 8-speed)	Double Cab	Standard Box	4WD	3.23	-	9,700 lbs
+5.3L V8 (with 8-speed)	Crew Cab	Short Box	2WD	3.23	-	9,800 lbs
+5.3L V8 (with 8-speed)	Crew Cab	Short Box	4WD	3.23	-	9,600 lbs
+5.3L V8 (with 8-speed)	Crew Cab	Standard Box	2WD	3.23	-	9,800 lbs
+5.3L V8 (with 8-speed)	Crew Cab	Standard Box	4WD	3.23	-	9,600 lbs
+5.3L V8 (with 8-speed)	Double Cab	Standard Box	2WD	3.42	Max Trailering Package	11,600 lbs
+5.3L V8 (with 8-speed)	Double Cab	Standard Box	4WD	3.42	Max Trailering Package	11,400 lbs
+5.3L V8 (with 8-speed)	Crew Cab	Short Box	2WD	3.42	Max Trailering Package	11,600 lbs
+5.3L V8 (with 8-speed)	Crew Cab	Short Box	4WD	3.42	Max Trailering Package	11,400 lbs
+5.3L V8 (with 8-speed)	Crew Cab	Standard Box	2WD	3.42	Max Trailering Package	11,500 lbs
+5.3L V8 (with 8-speed)	Crew Cab	Standard Box	4WD	3.42	Max Trailering Package	11,300 lbs
+5.3L V8	Double Cab	Standard Box	4WD	3.23	Trail Boss	9,500 lbs
+5.3L V8	Crew Cab	Short Box	4WD	3.23	Trail Boss	9,500 lbs
+5.3L V8	Crew Cab	Standard Box	4WD	3.23	Trail Boss	9,400 lbs
+6.2L V8	Double Cab	Standard Box	4WD	3.23	-	9,300 lbs
+6.2L V8	Crew Cab	Short Box	4WD	3.23	-	9,300 lbs
+6.2L V8	Crew Cab	Standard Box	4WD	3.23	-	9,200 lbs
+6.2L V8	Double Cab	Standard Box	4WD	3.42	Max Trailering Package	12,200 lbs
+6.2L V8	Crew Cab	Short Box	4WD	3.42	Max Trailering Package	12,100 lbs
+6.2L V8	Crew Cab	Standard Box	4WD	3.42	Max Trailering Package	12,000 lbs

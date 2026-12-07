@@ -166,8 +166,11 @@ def collect(pages, emap):
                 bm = re.match(r'(\d+(?:\.\d+)?)\s*(?:feet|ft)', r.get('bed', '') or '')
                 bed = feet(bm.group(1)) + ' bed' if bm else (r.get('bed', '') or '').lower()
                 ax = r.get('axle', '')
-                cfg = {'cab': CABN.get(r['cab'].lower(), r['cab']), 'bed': bed, 'wb': '', 'drive': r.get('drive', ''), 'chassis': False,
-                       'trim': ', '.join(x for x in [r.get('trim', ''), (ax + ' axle') if ax else ''] if x)}
+                cab = r.get('cab', '')
+                cab = ('GM model ' + cab) if re.match(r'^T[CK]\d{5}$', cab) else CABN.get(cab.lower(), cab)
+                var = [v for v in re.findall(r'\b(\d+-speed|YK9)\b', label)]
+                cfg = {'cab': cab, 'bed': bed, 'wb': '', 'drive': r.get('drive', ''), 'chassis': False,
+                       'trim': ', '.join(x for x in [r.get('trim', '')] + var + [(ax + ' axle') if ax else ''] if x)}
             elif source == 'kbb':
                 bm = re.match(r'(\d+(?:\.\d+)?)\s*(?:feet|ft)', r.get('bed_length', '') or '')
                 trim = re.sub(r'\s*(?:Pickup|Chassis)\b.*$', '', r.get('trim_guess', '')).strip()
@@ -191,7 +194,7 @@ def collect(pages, emap):
         sn = meta.get('source name') or {'cars': 'Cars.com', 'kbb': 'KBB'}.get(source, meta.get('source', source))
         sw = meta.get('table') or {'cars': 'trim table', 'kbb': 'spec table'}.get(source, 'towing table')
         blk.append({'s': source, 'sn': sn, 'sw': sw, 'u': url, 'ok': meta.get('complete', 'yes'), 'inf': meta.get('trim mapping inferred from', ''),
-                    'bn': p.get('basis') or meta.get('basis', ''), 'r': out})
+                    'bn': ' '.join(x for x in [p.get('basis') or meta.get('basis', ''), ('GM\'s chart names each truck only by its model code (C = 2WD, K = 4WD).' if meta.get('model codes') else '')] if x), 'r': out})
         cover.append((key, year, source, len(rows), len(out), sum(1 for o in out if o['w'] is None), meta.get('complete', '?')))
     return data, problems, cover
 

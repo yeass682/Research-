@@ -1,0 +1,59 @@
+# source: chevrolet-brochure
+# source name: GM Silverado 1500 brochure (Payload & Trailering Weight Ratings)
+# table: towing table
+# url: https://dealerinspire-brochure.s3.amazonaws.com/3079.pdf
+# page_year: 2022
+# complete: yes
+# basis: GM 2022 Silverado 1500 brochure, max conventional trailering (lbs); axle not given; Max Trailering Package/wheel size noted in trim column; new 1500, not LTD.
+engine	cab	bed	drive	axle	trim	towing
+2.7L Turbo	Regular Cab	Standard Bed	2WD	-	-	9,100 lbs
+2.7L Turbo	Regular Cab	Long Bed	2WD	-	-	9,500 lbs
+5.3L V8	Regular Cab	Long Bed	2WD	-	-	9,800 lbs
+2.7L Turbo	Regular Cab	Standard Bed	4WD	-	-	8,900 lbs
+2.7L Turbo	Regular Cab	Long Bed	4WD	-	-	9,300 lbs
+5.3L V8	Regular Cab	Long Bed	4WD	-	-	9,600 lbs
+2.7L Turbo	Double Cab	Standard Bed	2WD	-	-	9,200 lbs
+5.3L V8	Double Cab	Standard Bed	2WD	-	-	9,500 lbs
+Duramax 3.0L I-6	Double Cab	Standard Bed	2WD	-	-	9,300 lbs
+5.3L V8	Double Cab	Standard Bed	2WD	-	Max Trailering Package	11,200 lbs
+Duramax 3.0L I-6	Double Cab	Standard Bed	2WD	-	Max Trailering Package	12,100 lbs
+Duramax 3.0L I-6	Double Cab	Standard Bed	2WD	-	Max Trailering Package and 20" Wheels	13,300 lbs
+2.7L Turbo	Double Cab	Standard Bed	4WD	-	-	9,000 lbs
+5.3L V8	Double Cab	Standard Bed	4WD	-	-	9,300 lbs
+6.2L V8	Double Cab	Standard Bed	4WD	-	-	9,200 lbs
+Duramax 3.0L I-6	Double Cab	Standard Bed	4WD	-	-	9,000 lbs
+5.3L V8	Double Cab	Standard Bed	4WD	-	Max Trailering Package	11,000 lbs
+6.2L V8	Double Cab	Standard Bed	4WD	-	Max Trailering Package	12,000 lbs
+Duramax 3.0L I-6	Double Cab	Standard Bed	4WD	-	Max Trailering Package	11,800 lbs
+6.2L V8	Double Cab	Standard Bed	4WD	-	Max Trailering Package and 20" Wheels	13,300 lbs
+Duramax 3.0L I-6	Double Cab	Standard Bed	4WD	-	Max Trailering Package and 20" Wheels	13,000 lbs
+2.7L Turbo	Crew Cab	Short Bed	2WD	-	-	9,200 lbs
+5.3L V8	Crew Cab	Short Bed	2WD	-	-	9,500 lbs
+Duramax 3.0L I-6	Crew Cab	Short Bed	2WD	-	-	9,300 lbs
+5.3L V8	Crew Cab	Short Bed	2WD	-	Max Trailering Package	11,200 lbs
+Duramax 3.0L I-6	Crew Cab	Short Bed	2WD	-	Max Trailering Package	12,000 lbs
+Duramax 3.0L I-6	Crew Cab	Short Bed	2WD	-	Max Trailering Package and 20" Wheels	13,200 lbs
+2.7L Turbo	Crew Cab	Standard Bed	2WD	-	-	9,200 lbs
+5.3L V8	Crew Cab	Standard Bed	2WD	-	-	9,400 lbs
+5.3L V8	Crew Cab	Standard Bed	2WD	-	Max Trailering Package	11,100 lbs
+2.7L Turbo	Crew Cab	Short Bed	4WD	-	-	9,000 lbs
+5.3L V8	Crew Cab	Short Bed	4WD	-	-	9,200 lbs
+6.2L V8	Crew Cab	Short Bed	4WD	-	-	9,100 lbs
+Duramax 3.0L I-6	Crew Cab	Short Bed	4WD	-	-	9,000 lbs
+5.3L V8	Crew Cab	Short Bed	4WD	-	Max Trailering Package	11,000 lbs
+6.2L V8	Crew Cab	Short Bed	4WD	-	Max Trailering Package and 18" Wheels	11,900 lbs
+Duramax 3.0L I-6	Crew Cab	Short Bed	4WD	-	Max Trailering Package and 18" Wheels	11,700 lbs
+6.2L V8	Crew Cab	Short Bed	4WD	-	Max Trailering Package and 20" Wheels	13,200 lbs
+Duramax 3.0L I-6	Crew Cab	Short Bed	4WD	-	Max Trailering Package and 20" Wheels	12,900 lbs
+5.3L V8	Crew Cab	Short Bed	4WD	-	Trail Boss	9,100 lbs
+6.2L V8	Crew Cab	Short Bed	4WD	-	ZR2	8,900 lbs
+2.7L Turbo	Crew Cab	Standard Bed	4WD	-	-	8,900 lbs
+5.3L V8	Crew Cab	Standard Bed	4WD	-	-	9,200 lbs
+6.2L V8	Crew Cab	Standard Bed	4WD	-	-	9,000 lbs
+Duramax 3.0L I-6	Crew Cab	Standard Bed	4WD	-	-	8,900 lbs
+5.3L V8	Crew Cab	Standard Bed	4WD	-	Max Trailering Package	10,900 lbs
+6.2L V8	Crew Cab	Standard Bed	4WD	-	Max Trailering Package and 18" Wheels	11,800 lbs
+Duramax 3.0L I-6	Crew Cab	Standard Bed	4WD	-	Max Trailering Package and 18" Wheels	11,700 lbs
+6.2L V8	Crew Cab	Standard Bed	4WD	-	Max Trailering Package and 20" Wheels	13,100 lbs
+Duramax 3.0L I-6	Crew Cab	Standard Bed	4WD	-	Max Trailering Package and 20" Wheels	12,900 lbs
+5.3L V8	Crew Cab	Standard Bed	4WD	-	Trail Boss	9,200 lbs

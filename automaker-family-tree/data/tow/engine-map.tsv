@@ -78,3 +78,28 @@ gm|Chevrolet|Silverado 1500	2023-2024	cars-article	2.7L Turbo 4-cyl	gm:l3b
 gm|Chevrolet|Silverado 1500	2023-2024	cars-article	5.3L V8	gm:l84	
 gm|Chevrolet|Silverado 1500	2023-2024	cars-article	6.2L V8	gm:l87	
 gm|Chevrolet|Silverado 1500	2023-2024	cars-article	3.0L Duramax Turbo-Diesel I6	gm:lz0	
+gm|Chevrolet|Silverado 1500	2019-2021	chevrolet-guide	4.3L V6	gm:lv3	
+gm|Chevrolet|Silverado 1500	2019-2021	chevrolet-guide	2.7L Turbo	gm:l3b	
+gm|Chevrolet|Silverado 1500	2019-2021	chevrolet-guide	6.2L V8	gm:l87	
+gm|Chevrolet|Silverado 1500	2020-2020	chevrolet-guide	Duramax 3.0L Turbo-Diesel	gm:lm2	
+gm|Chevrolet|Silverado 1500	2021-2021	chevrolet-guide	Duramax 3.0L I-6	gm:lm2	
+gm|Chevrolet|Silverado 1500	2019-2020	chevrolet-guide	5.3L V8	gm:l82|gm:l84	GM's guide names this 5.3 only by its transmission, not its engine code (L82 or L84), so the row is listed under both 5.3 cards.
+gm|Chevrolet|Silverado 1500	2019-2020	chevrolet-guide	5.3L V8 (with 6-speed)	gm:l82|gm:l84	GM's guide names this 5.3 only by its transmission, not its engine code (L82 or L84), so the row is listed under both 5.3 cards.
+gm|Chevrolet|Silverado 1500	2019-2020	chevrolet-guide	5.3L V8 (with 8-speed)	gm:l82|gm:l84	GM's guide names this 5.3 only by its transmission, not its engine code (L82 or L84), so the row is listed under both 5.3 cards.
+gm|Chevrolet|Silverado 1500	2019-2020	chevrolet-guide	5.3L V8 (with 10-speed)	gm:l82|gm:l84	GM's guide names this 5.3 only by its transmission, not its engine code (L82 or L84), so the row is listed under both 5.3 cards.
+gm|Chevrolet|Silverado 1500	2021-2021	chevrolet-guide	5.3L V8 (L82) with 6-speed	gm:l82	
+gm|Chevrolet|Silverado 1500	2021-2021	chevrolet-guide	5.3L V8 (L82/YK9) with 6-speed	gm:l82	
+gm|Chevrolet|Silverado 1500	2021-2021	chevrolet-guide	5.3L V8 (L84) with 8-speed	gm:l84	
+gm|Chevrolet|Silverado 1500	2021-2021	chevrolet-guide	5.3L V8 (L84/YK9) with 8-speed	gm:l84	
+gm|Chevrolet|Silverado 1500	2021-2021	chevrolet-guide	5.3L V8 (L84) with 10-speed	gm:l84	
+gm|Chevrolet|Silverado 1500	2022-2022	chevrolet-brochure	2.7L Turbo	gm:l3b	
+gm|Chevrolet|Silverado 1500	2022-2022	chevrolet-brochure	5.3L V8	gm:l84	
+gm|Chevrolet|Silverado 1500	2022-2022	chevrolet-brochure	6.2L V8	gm:l87	
+gm|Chevrolet|Silverado 1500	2022-2022	chevrolet-brochure	Duramax 3.0L I-6	gm:lm2	
+gm|GMC|Sierra 1500	2019-2021	gm-chart	4.3L EcoTec3 V6	gm:lv3	
+gm|GMC|Sierra 1500	2019-2022	gm-chart	2.7L Turbo	gm:l3b	
+gm|GMC|Sierra 1500	2019-2022	gm-chart	5.3L EcoTec3 V8 (L84)	gm:l84	
+gm|GMC|Sierra 1500	2019-2020	gm-chart	5.3L EcoTec3 V8 (L82)	gm:l82	
+gm|GMC|Sierra 1500	2021-2021	gm-chart	5.3L EcoTec3 V8 (L82)	gm:l84	GM's chart lists the L82 version of the 5.3 separately; this site has one 5.3 card for 2021, so the L82 rows are listed here too.
+gm|GMC|Sierra 1500	2019-2022	gm-chart	6.2L EcoTec3 V8	gm:l87	
+gm|GMC|Sierra 1500	2020-2022	gm-chart	3.0L Duramax Turbo-Diesel I6	gm:lm2	
