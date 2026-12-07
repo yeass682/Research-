@@ -48,3 +48,19 @@ re:Classic \(GMT800\); manual p\. \d+; maximum trailer weight with required trai
 re:Classic \(GMT800\); manual p\. \d+; maximum trailer weight with required trailering equipment; separate fifth-wheel limits excluded; SS chart does not specify cab, box or drivetrain\.	Owner's manual chart for the Classic (previous-generation, GMT800) body, with the trailering equipment the chart requires. Fifth-wheel limits aren't included.	The SS chart gives no cab, box or drive.	
 re:Classic \(GMT800\); manual p\. \d+; maximum trailer weight with required trailering equipment; separate fifth-wheel limits excluded; Engine has double asterisk.*	Owner's manual chart for the Classic (previous-generation, GMT800) body, with the trailering equipment the chart requires. Fifth-wheel limits aren't included.		
 re:(?:Classic|New body).*(?:NHT|Manual prints 8500|factory specification sheet).*			
+re:(?:[Pp]rinted (?:page|pp?\.) [\d-]+(?:, [\d-]+)?|PDF p\. \d+|Product information p\. \d+)			
+Factory maximum trailer weight	Owner's manual trailer-weight chart by cab, box, drive and axle ratio, with the trailering equipment the chart requires. Fifth-wheel limits aren't included.		
+Proper trailering equipment required	Owner's manual trailer-weight chart by cab, box, drive and axle ratio, with the trailering equipment the chart requires. Fifth-wheel limits aren't included.		
+Maximum trailer weight column	Owner's manual trailer-weight chart by cab, box, drive and axle ratio, with the trailering equipment the chart requires. Fifth-wheel limits aren't included.		
+re:(?:separate fifth-wheel limits not used|fifth-wheel and gooseneck not intended|check hitch, payload and GCWR limits|do not expand into individual configurations|Manual calls this C/K-1500 crew cab|1500HD classification|1500HD table, not standard 1500|4WS \(four-wheel steering\)|table continues onto following printed page|K-1500 label|ball hitch|axle pairing corroborated with same-year Chevrolet manual|verify against GMC page image|preserve brand-specific figure|verify axle availability|do not assume both sold|Trim maximum|weight-distributing hitch and sway control required|Supplement table does not specify cab or drivetrain|Denali manual labels K-1500|drivetrain retained as table designation, actual Denali system AWD|Source labels 1500 Crew Cab Short Box|likely heavy-duty variant, verify model mapping before import)			
+re:Handling/trailering suspension required above (\d+) lb		Ratings above \1 lb need the handling/trailering suspension (2WD) or the handling/trailering or off-road suspension (4WD).	
+re:Handling/trailering or off-road suspension required above (\d+) lb		Ratings above \1 lb need the handling/trailering suspension (2WD) or the handling/trailering or off-road suspension (4WD).	
+Manual does not distinguish cab or box		The 1999–2000 manuals give one chart per engine and drive for every cab and box.	
+cab/bed not stated in heading		The 1500HD chart doesn't name a cab or box.	
+Drive and cab not specified in chart		The SS chart gives no cab or drive.	
+cab/bed and AWD versus selectable 4WD not specified in towing chart		The Denali chart gives no cab or box, and its "K-1500" label doesn't say whether the truck is AWD or part-time 4WD.	
+hybrid-specific chart	Hybrid owner's manual supplement chart.		
+PDF text axle column order garbled in GMC mirror		The GMC manual copy's text scrambles the axle column for these rows; the axle pairing follows the 2002 Silverado manual, which prints the same figures.	
+re:Chevrolet and GMC manuals differ for 4\.10 4800 V8 Auto			
+Automatic			automatic
+CK15753			GM model CK15753

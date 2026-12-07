@@ -12,3 +12,11 @@ gm|GMC|Sierra 1500	2007	6.0L V8	Extended Cab	Standard Box	2WD	3.73	(none)	10300	
 gm|GMC|Sierra 1500	2007	6.0L V8	Extended Cab	Short Box	2WD	3.73		8700		drop	GMC chart misread: these figures match the Silverado's NHT-package rows; the twin Chevrolet chart has 8,700 (crew short), 8,800 (ext standard) without NHT and no ext-short NHT row
 gm|GMC|Sierra 1500	2015	EcoTec3 5.3L V-8	Double Cab	Standard Box	4WD	3.42		9200		note	Sources differ: for the Double Cab standard box 4WD, 3.42 axle, GMC's 2015 guide gives 9,200 lb and Chevrolet's gives 9,500 lb; the two guides agree on every other row. GMC's copy couldn't be checked (gmc.com refuses automated access).
 gm|Chevrolet|Silverado 1500	2015	EcoTec3 5.3L V8	Double Cab	Standard Box	4WD	3.42		9500		note	Sources differ: for the Double Cab standard box 4WD, 3.42 axle, GMC's 2015 guide gives 9,200 lb and Chevrolet's gives 9,500 lb; the two guides agree on every other row. GMC's copy couldn't be checked (gmc.com refuses automated access).
+	re:^(199|200[0-6])$	re:6000					re:1500HD			map gm:lq4	1500HD rows: the 1500HD used the LQ4 6.0L
+	2004	re:^6000 V8	Crew Cab	Short Box			(none)			map gm:lq4	2004 manual's 6.0L '1500 Crew Cab Short Box' rows: figures match the 1500HD tables of other years (LQ4)
+gm|Chevrolet|Silverado 1500	re:^200[3-6]$	re:6000					re:\bSS\b			map gm:lq9	Silverado SS: LQ9 high-output 6.0L
+gm|GMC|Sierra 1500	re:^200[0-6]$	re:6000					re:Denali|C3			map gm:lq9	Sierra Denali / C3: LQ9 high-output 6.0L
+	2006	6000 V8	Crew Cab				(none)			drop	6.0L crew cab rows outside the 1500HD table; the manual doesn't say which 6.0L (LQ4 or LQ9) they are
+	2006	5300 V8					Hybrid			map gm:lm7	2004-07 Silverado/Sierra Hybrid: Vortec 5300 with a starter-generator
+gm|Chevrolet|Silverado 1500	2005	4800 V8 (Auto)	Regular Cab	Long Box	4WD	4.10				note	Sources differ: for the 4.8L automatic regular cab long box 4WD with the 4.10 axle, the 2005 Chevrolet manual prints 7,800 lb and the GMC manual 7,900 lb. Each truck shows its own manual's figure.
+gm|GMC|Sierra 1500	2005	4800 V8 (Auto)	Regular Cab	Long Box	4WD	4.10				note	Sources differ: for the 4.8L automatic regular cab long box 4WD with the 4.10 axle, the 2005 Chevrolet manual prints 7,800 lb and the GMC manual 7,900 lb. Each truck shows its own manual's figure.

@@ -7,6 +7,8 @@ const ROOT=path.dirname(__dirname);const OUT=path.join(ROOT,'data','tow','engine
  const all=fs.existsSync(OUT)?JSON.parse(fs.readFileSync(OUT,'utf8')):{};
  for(const key of process.argv.slice(2)){await p.goto('file://'+path.join(ROOT,'automaker-family-tree.html')+'#vehicle/'+encodeURIComponent(key));await p.waitForTimeout(1200);
   const ys=await p.evaluate(()=>[...document.querySelectorAll('.lineup .ly-sel option')].map(o=>o.value));const out={};
+  /* years the site shows through a twin vehicle ("via twin"): their cards have no sources drop-down, so nothing can attach */
+  const twin=await p.evaluate(()=>[...document.querySelectorAll('.lineup .ly-sel option')].filter(o=>/twin/.test(o.textContent)).map(o=>o.value));if(twin.length)out._twin=twin;
   for(const y of ys){await p.evaluate(y=>{const s=document.querySelector('.lineup .ly-sel');s.value=y;s.dispatchEvent(new Event('change',{bubbles:true}));},y);await p.waitForTimeout(150);
    out[y]=await p.evaluate(()=>[...document.querySelectorAll('.lineup .ly-body article.ly-eng header [data-xe]')].map(b=>[b.dataset.xe,b.textContent.replace(/\s+/g,' ').trim()]));}
   if(!ys.length)console.log('no lineup for',key);else{all[key]=out;console.log(key,ys.length,'years');}}

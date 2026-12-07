@@ -217,7 +217,7 @@ def collect_research(emap, data, problems, cover, only=None):
     _, nrows = rows_of(os.path.join(rdir, 'notes.tsv')) if os.path.exists(os.path.join(rdir, 'notes.tsv')) else ({}, [])
     notes = {r['raw']: r for r in nrows if not r['raw'].startswith('re:')}
     nres = [(re.compile(r['raw'][3:]), r) for r in nrows if r['raw'].startswith('re:')]
-    def note_of(raw):
+    def one(raw):
         if raw in notes:
             return notes[raw], None
         for rx, r in nres:
@@ -225,12 +225,34 @@ def collect_research(emap, data, problems, cover, only=None):
             if m:
                 return r, m
         return None, None
+    def note_of(raw):
+        """Whole-cell match first; otherwise split the cell into clauses ('; ' or '. ') and map each one.
+        Returns (dict with basis/note/trim lists, list of unmatched clauses)."""
+        def ex(r, m, f):
+            v = r.get(f) or ''
+            return m.expand(v) if (m and v) else v
+        r, m = one(raw)
+        parts = [(r, m)] if r is not None else []
+        bad = []
+        if r is None:
+            for c in re.split(r';\s+|(?<! p)(?<!pp)\.\s+', raw.strip()):
+                c = c.strip().rstrip('.').strip()
+                if not c:
+                    continue
+                cr, cm = one(c)
+                if cr is None:
+                    bad.append(c)
+                else:
+                    parts.append((cr, cm))
+        out = {f: [ex(r, m, f) for r, m in parts if ex(r, m, f)] for f in ('basis', 'note', 'trim')}
+        return out, bad
     _, drops = rows_of(os.path.join(rdir, 'review.tsv')) if os.path.exists(os.path.join(rdir, 'review.tsv')) else ({}, [])
     _, srows = rows_of(os.path.join(rdir, 'sources.tsv')) if os.path.exists(os.path.join(rdir, 'sources.tsv')) else ({}, [])
     srcs = [(re.compile(x['source']), x) for x in srows]
     def reviewed(r):
         for d in drops:
-            if all(not d.get(f) or d[f] == r.get(f, '') or (d[f] == '(none)' and not r.get(f)) for f in
+            if all(not d.get(f) or d[f] == r.get(f, '') or (d[f] == '(none)' and not r.get(f))
+                   or (d[f].startswith('re:') and re.search(d[f][3:], r.get(f, ''))) for f in
                    ('site_key', 'model_year', 'engine', 'cab', 'bed', 'drive', 'axle', 'trim_or_package', 'towing_lb')) \
                     and (not d.get('source') or d['source'] in r.get('source_name', '')):
                 return d
@@ -249,6 +271,17 @@ def collect_research(emap, data, problems, cover, only=None):
                 groups[g] = {'file': f, 'url': r['source_url'], 'rows': []}
                 order.append(g)
             groups[g]['rows'].append(r)
+    # the same document split across hosts (no cab tells the copies apart): merge into the first group
+    first = {}
+    for g in list(order):
+        cabs = frozenset(r['cab'] for r in groups[g]['rows'])
+        k = g[:3]
+        if k in first and (not cabs or cabs == frozenset(r['cab'] for r in groups[first[k]]['rows']) or cabs == {''}):
+            groups[first[k]]['rows'] += groups[g]['rows']
+            order.remove(g)
+            del groups[g]
+        else:
+            first.setdefault(k, g)
     # several source documents with the same name in one year (e.g. separate cab press kits): tell them apart by cab
     names = {}
     for g in order:
@@ -257,41 +290,53 @@ def collect_research(emap, data, problems, cover, only=None):
         G = groups[(key, year, sn, base)]
         y = int(year)
         yc = cards.get(key, {}).get(year)
+        if year in cards.get(key, {}).get('_twin', []):
+            cover.append((key, y, 'rsrch', len(G['rows']), 0, 0, 'held: the site shows %d through its twin, with no sources drop-down' % y))
+            continue
         out, bases, held, heldwhy = [], [], 0, set()
         for r in G['rows']:
             tow = flt(r['towing_lb'])
             if tow is None:          # no figure: 'no source found', or a row the researcher left blank on purpose
                 continue
             rv = reviewed(r)
-            if rv and rv.get('action', 'drop') != 'note':
+            act = (rv or {}).get('action', '') or 'drop'
+            if rv and act != 'note' and not act.startswith('map '):
                 held += 1
                 continue
             sx = next((x for rx, x in srcs if rx.search(r['source_name'])), {})
             if sx.get('basis') and sx['basis'] not in bases:
                 bases.append(sx['basis'])
-            n, nm = note_of(r['notes'])
-            if n is None and not r['notes']:
-                n = {'basis': '', 'note': ''}
-            if n is None:
-                problems.append('%s %s research: note not in research/notes.tsv: %r' % (key, year, r['notes'][:80]))
-                n = {'basis': '', 'note': ''}
-            xtrim = nm.expand(n['trim']) if (nm and n.get('trim')) else (n.get('trim') or '')
-            xtrim = re.sub(r'\b(\d{1,2})(\d{3}) lb\b', r'\1,\2 lb', xtrim)
-            if n.get('basis') and n['basis'] not in bases:
-                bases.append(n['basis'])
+            n, bad = note_of(r['notes'])
+            for c in bad:
+                problems.append('%s %s research: note clause not in research/notes.tsv: %r' % (key, year, c[:90]))
+            fmt = lambda t: re.sub(r'\b(\d{1,2})(\d{3}) lb\b', r'\1,\2 lb', t)
+            xtrim = ', '.join(fmt(t) for t in n['trim'])
+            for b in n['basis']:
+                if b not in bases:
+                    bases.append(b)
             m = map_engine(emap, key, y, r['engine'], 'research')
+            if rv and act.startswith('map '):     # review.tsv assigns this row's engine card(s)
+                m = {'engines': act[4:].strip(), 'note': ''}
+            if m and m['engines'].strip() not in ('-', '') and yc is not None:
+                have = {i for i, _ in yc}
+                keep = [x for x in m['engines'].split('|') if x in have]
+                if not keep:
+                    held += 1
+                    heldwhy.add('%s (no %s card that year)' % (r['engine'], m['engines']))
+                    continue
+                m = dict(m, engines='|'.join(keep))
             if m and m['engines'].strip() == '-':      # mapped to 'no card on the site': hold
                 held += 1
                 heldwhy.add('%s (%s)' % (r['engine'], m.get('note') or 'no card'))
                 continue
             if m:
                 ids = [x for x in m['engines'].split('|') if x]
-                note = ' '.join(x for x in [m.get('note', ''), n.get('note', '')] if x)
+                note = ''
             elif yc is None:
-                ids, note = [], n.get('note', '')
+                ids, note = [], ''
             else:
                 ids, why = auto_engine(yc, r['engine'], r.get('trim_or_package', ''))
-                note = n.get('note', '')
+                note = ''
                 if not ids and why.startswith('NOCARD'):
                     held += 1
                     heldwhy.add('%s (%s)' % (r['engine'], why[7:]))
@@ -299,7 +344,7 @@ def collect_research(emap, data, problems, cover, only=None):
                 if not ids:
                     problems.append('%s %s research: %r: %s (add a research line to engine-map.tsv)' % (key, year, r['engine'], why))
                     continue
-            nl = [x for x in [m.get('note', '') if m else '', n.get('note', ''), sx.get('note', ''), rv.get('reason', '') if rv else ''] if x]
+            nl = [x for x in [m.get('note', '') if m else ''] + [fmt(t) for t in n['note']] + [sx.get('note', ''), rv.get('reason', '') if rv and act == 'note' else ''] if x]
             note = nl[0] if len(nl) == 1 else (nl or '')
             ax = r.get('axle', '')
             trim = ', '.join(x for x in [r.get('trim_or_package', '').replace('; ', ', '), (ax + ' axle') if ax else '', xtrim] if x)
