@@ -158,26 +158,42 @@ def disp(label):
     return '%s.%s' % (m.group(1), m.group(2)) if m else None
 
 
-def auto_engine(cards, label):
-    """Match a research engine label to the vehicle-year's cards by displacement and fuel, then RPO/engine code."""
-    d, dz = disp(label), bool(DIESEL.search(label))
+HYBRID = re.compile(r'hybrid|eassist', re.I)
+
+
+def auto_engine(cards, label, extra=''):
+    """Match a research engine label to the vehicle-year's cards by displacement and fuel (diesel, hybrid), then RPO code."""
+    d, dz, hy = disp(label), bool(DIESEL.search(label)), bool(HYBRID.search(label + ' ' + extra))
     if not d:
         return [], 'no displacement in label'
-    c = [(i, t) for i, t in cards if disp(t) == d and bool(DIESEL.search(t + ' ' + i)) == dz]
+    c = [(i, t) for i, t in cards if disp(t) == d and bool(DIESEL.search(t + ' ' + i)) == dz and bool(HYBRID.search(t + ' ' + i)) == hy]
     if len(c) > 1:
         codes = [x.lower() for x in re.findall(r'\b(L[A-Z0-9]{2})\b', label)]
         k = [(i, t) for i, t in c if any(x in i.lower() or re.search(r'\b' + x + r'\b', t.lower()) for x in codes)]
         if len(k) == 1:
             c = k
     if not c:
-        return [], 'no %sL %s card' % (d, 'diesel' if dz else 'gas')
+        return [], 'NOCARD no %sL %s card' % (d, 'diesel' if dz else ('hybrid' if hy else 'gas'))
     if len(c) > 1:
         return [], 'several %sL cards (%s)' % (d, ', '.join(i for i, _ in c))
     return [c[0][0]], ''
 
 
+def show_label(l):
+    """Source engine label as shown on a row when several labels share one card: '4300 V6 (Auto)' -> '4.3L V6, automatic'."""
+    l = re.sub(r'\b([1-9])(\d)00\b', r'\1.\2L', l)
+    l = re.sub(r'\s*\(Auto\)', ', automatic', l)
+    l = re.sub(r'\s*\(Manual\)', ', manual transmission', l)
+    l = re.sub(r'\s+(\d+)[ -][Ss]peed [Aa]utomatic', r', \1-speed automatic', l)
+    l = re.sub(r'\s*\((\d+)-speed automatic\)', r', \1-speed automatic', l)
+    return re.sub(r'\s+(Automatic|Manual) Transmission', lambda m: ', ' + m.group(1).lower() + ' transmission', l)
+
+
 def bed_of(v):
     v = (v or '').strip()
+    m = re.match(r'^(Short|Standard|Long) (Box|Bed)$', v, re.I)
+    if m:
+        return m.group(1).capitalize() + ' ' + m.group(2).lower()
     if re.match(r'^(?:short wheel ?base|swb)$', v, re.I):
         return 'Short wheelbase'
     if re.match(r'^(?:long wheel ?base|lwb)$', v, re.I):
@@ -189,6 +205,9 @@ def bed_of(v):
     return (feet(m.group(1), m.group(2) or 0) + ' bed') if m else v
 
 
+notices = []
+
+
 def collect_research(emap, data, problems, cover, only=None):
     rdir = os.path.join(DATA, 'research')
     if not os.path.isdir(rdir):
@@ -196,14 +215,26 @@ def collect_research(emap, data, problems, cover, only=None):
     cpath = os.path.join(DATA, 'engine-cards.json')
     cards = json.load(open(cpath, encoding='utf-8')) if os.path.exists(cpath) else {}
     _, nrows = rows_of(os.path.join(rdir, 'notes.tsv')) if os.path.exists(os.path.join(rdir, 'notes.tsv')) else ({}, [])
-    notes = {r['raw']: r for r in nrows}
+    notes = {r['raw']: r for r in nrows if not r['raw'].startswith('re:')}
+    nres = [(re.compile(r['raw'][3:]), r) for r in nrows if r['raw'].startswith('re:')]
+    def note_of(raw):
+        if raw in notes:
+            return notes[raw], None
+        for rx, r in nres:
+            m = rx.fullmatch(raw)
+            if m:
+                return r, m
+        return None, None
     _, drops = rows_of(os.path.join(rdir, 'review.tsv')) if os.path.exists(os.path.join(rdir, 'review.tsv')) else ({}, [])
-    def dropped(r):
+    _, srows = rows_of(os.path.join(rdir, 'sources.tsv')) if os.path.exists(os.path.join(rdir, 'sources.tsv')) else ({}, [])
+    srcs = [(re.compile(x['source']), x) for x in srows]
+    def reviewed(r):
         for d in drops:
-            if all(not d.get(f) or d[f] == r.get(f, '') for f in ('site_key', 'model_year', 'engine', 'cab', 'drive', 'towing_lb')) \
+            if all(not d.get(f) or d[f] == r.get(f, '') or (d[f] == '(none)' and not r.get(f)) for f in
+                   ('site_key', 'model_year', 'engine', 'cab', 'bed', 'drive', 'axle', 'trim_or_package', 'towing_lb')) \
                     and (not d.get('source') or d['source'] in r.get('source_name', '')):
-                return True
-        return False
+                return d
+        return None
     groups, order = {}, []
     for f in sorted(x for x in os.listdir(rdir) if x.endswith('.csv')):
         for r in csv.DictReader(open(os.path.join(rdir, f), encoding='utf-8-sig')):
@@ -211,8 +242,9 @@ def collect_research(emap, data, problems, cover, only=None):
             key, year = r['site_key'], r['model_year']
             if only and (key, year) != only:
                 continue
-            sn = re.sub(r'\s+pp?\.\s*[\d\u2013-]+$', '', r['source_name'])
-            g = (key, year, sn, r['source_url'].split('#')[0])
+            sn = re.sub(r'(?:,?\s+(?:pp?\.|pages?)\s*[\d\u2013-]+)+$', '', r['source_name'])
+            base = re.sub(r'[?&]page=\d+|/\d+$', '', r['source_url'].split('#')[0])
+            g = (key, year, sn, base)
             if g not in groups:
                 groups[g] = {'file': f, 'url': r['source_url'], 'rows': []}
                 order.append(g)
@@ -225,34 +257,52 @@ def collect_research(emap, data, problems, cover, only=None):
         G = groups[(key, year, sn, base)]
         y = int(year)
         yc = cards.get(key, {}).get(year)
-        out, bases, held = [], [], 0
+        out, bases, held, heldwhy = [], [], 0, set()
         for r in G['rows']:
             tow = flt(r['towing_lb'])
-            if tow is None and 'no source found' in r['notes'].lower():
+            if tow is None:          # no figure: 'no source found', or a row the researcher left blank on purpose
                 continue
-            if dropped(r):
+            rv = reviewed(r)
+            if rv and rv.get('action', 'drop') != 'note':
                 held += 1
                 continue
-            n = notes.get(r['notes'])
+            sx = next((x for rx, x in srcs if rx.search(r['source_name'])), {})
+            if sx.get('basis') and sx['basis'] not in bases:
+                bases.append(sx['basis'])
+            n, nm = note_of(r['notes'])
+            if n is None and not r['notes']:
+                n = {'basis': '', 'note': ''}
             if n is None:
                 problems.append('%s %s research: note not in research/notes.tsv: %r' % (key, year, r['notes'][:80]))
                 n = {'basis': '', 'note': ''}
+            xtrim = nm.expand(n['trim']) if (nm and n.get('trim')) else (n.get('trim') or '')
+            xtrim = re.sub(r'\b(\d{1,2})(\d{3}) lb\b', r'\1,\2 lb', xtrim)
             if n.get('basis') and n['basis'] not in bases:
                 bases.append(n['basis'])
             m = map_engine(emap, key, y, r['engine'], 'research')
+            if m and m['engines'].strip() == '-':      # mapped to 'no card on the site': hold
+                held += 1
+                heldwhy.add('%s (%s)' % (r['engine'], m.get('note') or 'no card'))
+                continue
             if m:
                 ids = [x for x in m['engines'].split('|') if x]
                 note = ' '.join(x for x in [m.get('note', ''), n.get('note', '')] if x)
             elif yc is None:
                 ids, note = [], n.get('note', '')
             else:
-                ids, why = auto_engine(yc, r['engine'])
+                ids, why = auto_engine(yc, r['engine'], r.get('trim_or_package', ''))
                 note = n.get('note', '')
+                if not ids and why.startswith('NOCARD'):
+                    held += 1
+                    heldwhy.add('%s (%s)' % (r['engine'], why[7:]))
+                    continue
                 if not ids:
                     problems.append('%s %s research: %r: %s (add a research line to engine-map.tsv)' % (key, year, r['engine'], why))
                     continue
+            nl = [x for x in [m.get('note', '') if m else '', n.get('note', ''), sx.get('note', ''), rv.get('reason', '') if rv else ''] if x]
+            note = nl[0] if len(nl) == 1 else (nl or '')
             ax = r.get('axle', '')
-            trim = ', '.join(x for x in [r.get('trim_or_package', '').replace('; ', ', '), (ax + ' axle') if ax else ''] if x)
+            trim = ', '.join(x for x in [r.get('trim_or_package', '').replace('; ', ', '), (ax + ' axle') if ax else '', xtrim] if x)
             cab = r.get('cab', '')
             out.append({'e': ids, 'l': r['engine'], 't': trim, 'c': CABN.get(cab.lower(), cab), 'b': bed_of(r.get('bed', '')),
                         'd': r.get('drive', ''), 'x': 0, 'w': tow, 'n': note})
@@ -261,6 +311,8 @@ def collect_research(emap, data, problems, cover, only=None):
                 problems.append('%s: not in engine-cards.json (run node tools/tow_cards.js \'%s\')' % (key, key))
             cover.append((key, y, 'rsrch', len(G['rows']), 0, 0, 'held: the site has no %d lineup year' % y))
             continue
+        if heldwhy:
+            notices.append('%s %s %s: held %s' % (key, year, sn, '; '.join(sorted(heldwhy))))
         if not out:
             continue
         # one card fed by several source labels in this document (e.g. 5.3L LC9 / LMG / Flex Fuel): name the label on each row
@@ -268,8 +320,9 @@ def collect_research(emap, data, problems, cover, only=None):
             mine = [o for o in out if eid in o['e']]
             if len({o['l'] for o in mine}) > 1:
                 for o in mine:
-                    if not o['t'].startswith(o['l']):
-                        o['t'] = ', '.join(x for x in [o['l'], o['t']] if x)
+                    lab = show_label(o['l'])
+                    if not o['t'].startswith(lab):
+                        o['t'] = ', '.join(x for x in [lab, o['t']] if x)
         label = sn
         if len(names[(key, year, sn)]) > 1:
             cabs = sorted({o['c'] for o in out if o['c']})
@@ -369,10 +422,17 @@ def cmd_report():
     print('%-34s %4s %-5s %5s %6s %4s %s' % ('', '', '', '', '', '', '(rsrch rows: the N/A column counts rows held back in review.tsv)'))
     for c in sorted(cover):
         print('%-34s %4d %-5s %5d %6d %4d %s' % c)
+    if notices:
+        print('\nHELD (rows with no engine card on the site; shown once the card exists)')
+        for n in notices:
+            print(' -', n)
     if problems:
         print('\nPROBLEMS')
+        seen = {}
         for p in problems:
-            print(' -', p)
+            seen[p] = seen.get(p, 0) + 1
+        for p, k in seen.items():
+            print(' -', p + (' (x%d)' % k if k > 1 else ''))
     return 1 if problems else 0
 
 
@@ -409,7 +469,7 @@ def cmd_show(key, year):
             print('  basis:', bl['bn'])
         for r in bl['r']:
             print('  %-22s %-14s %-16s %-4s %-30s %s' % ('|'.join(r['e']), r['c'], r['b'], r['d'], r['t'], r['w']))
-        for n in sorted({r['n'] for r in bl['r'] if r['n']}):
+        for n in sorted({x for r in bl['r'] for x in ([r['n']] if isinstance(r['n'], str) else r['n']) if x}):
             print('  note:', n)
     for p in problems:
         print('problem:', p)

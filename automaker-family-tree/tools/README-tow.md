@@ -106,3 +106,12 @@ The research AI works from `request/tow-models.csv` and `request/RESEARCH-BRIEF.
 5. Run `build`.
 
 Rows from one document (same `source_name` without its "p. NN", same URL without `#page=`) become one list. When two documents share a name (separate cab press kits), the list names the cab. When several source engine labels land on one card (2009 Avalanche 5.3L, LC9, LMG and Flex Fuel), each row names its label. Rows for a year the site's lineup doesn't have are held; `report` lists them as `held`.
+
+### More review tools (v174)
+
+- `research/sources.tsv`: `source` (a regular expression searched in `source_name`), `basis`, `note`. Use it for a sentence about a whole document, or a Differ note on every row from it.
+- `research/notes.tsv`: a `raw` starting `re:` is a regular expression for the whole notes cell. The `trim` column adds text to the row's trim line (`GCWR \1 lb`).
+- `research/review.tsv`: `action` is `drop` (left out; reason kept for the record) or `note` (the reason is shown on the card). `(none)` in a field matches a blank cell.
+- `engine-map.tsv` research line with engines `-`: hold that label (for example, a Classic-body engine on a year whose site lineup has only the new body).
+- Rows whose engine has no card that year are held, not errors; `report` lists them under HELD.
+- Twin trucks (Silverado/Sierra) make a quick check: their charts should agree row for row, so compare the two and look closely at any row that differs.

@@ -104,3 +104,15 @@ gm|GMC|Sierra 1500	2021-2021	gm-chart	5.3L EcoTec3 V8 (L82)	gm:l84	GM's chart li
 gm|GMC|Sierra 1500	2019-2022	gm-chart	6.2L EcoTec3 V8	gm:l87	
 gm|GMC|Sierra 1500	2020-2022	gm-chart	3.0L Duramax Turbo-Diesel I6	gm:lm2	
 nissan|Nissan|Titan	2004	research	Nissan Endurance 5.6-liter DOHC V8	nissan:vk56|nissan:titan56early	
+gm|Chevrolet|Silverado 1500	2007	research	4800 V8	gm:lr4	
+gm|Chevrolet|Silverado 1500	2007	research	5300 V8	gm:lm7	
+gm|Chevrolet|Silverado 1500	2007	research	6000 V8	gm:lq9	
+gm|Chevrolet|Silverado 1500	2007	research	4.8L V8	gm:ly2	
+gm|Chevrolet|Silverado 1500	2007	research	5.3L V8	gm:gen4vortec53	
+gm|Chevrolet|Silverado 1500	2007	research	6.0L V8	gm:l76	
+gm|GMC|Sierra 1500	2007	research	4800 V8	-	the site's 2007 Sierra has no Classic (GMT800) engine cards
+gm|GMC|Sierra 1500	2007	research	5300 V8	-	the site's 2007 Sierra has no Classic (GMT800) engine cards
+gm|GMC|Sierra 1500	2007	research	6000 V8	-	the site's 2007 Sierra has no Classic (GMT800) engine cards
+gm|GMC|Sierra 1500	2007	research	Vortec 6.0L V8 with 345 hp	-	the site's 2007 Sierra has no Classic (GMT800) engine cards
+gm|GMC|Sierra 1500	2026	research	TurboMax	-	the site's 2026 Sierra lineup has no 2.7L card
+gm|Chevrolet|Silverado 1500	2025-2026	research	6.2L V8	gm:l87	
