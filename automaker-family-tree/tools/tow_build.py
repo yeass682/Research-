@@ -5,6 +5,9 @@ Data lives in automaker-family-tree/data/tow/ :
   raw/*.tsv        one file per source page, copied verbatim (see README-tow.md for the format)
   pages.tsv        which vehicle key and model year each raw file belongs to
   engine-map.tsv   which site engine id(s) each source engine label means, per vehicle and year range
+  research/*.csv   rows from the outside research AI (one row per rating; format in request/RESEARCH-BRIEF.txt)
+  research/notes.tsv, review.tsv   how each research note is shown; research rows held back after review
+  engine-cards.json   each vehicle's engine cards per lineup year (node tools/tow_cards.js KEY...), used to match research engines
 
 Usage:
   python3 tools/tow_build.py sync                   # register new raw files in pages.tsv (names <prefix>-<year>.tsv, prefixes in slugs.tsv)
@@ -136,7 +139,147 @@ def map_engine(emap, key, year, label, source):
     return hits[0] if hits else None
 
 
-def collect(pages, emap):
+def flt(v):
+    v = (v or '').replace(',', '').strip()
+    if not re.match(r'^\d+(?:\.\d+)?$', v):
+        return None
+    f = float(v)
+    return int(f) if f == int(f) and '.' not in v else f
+
+
+DIESEL = re.compile(r'diesel|duramax|cummins|power\s?stroke|ecodiesel', re.I)
+
+
+def disp(label):
+    m = re.search(r'\b(\d\.\d)\s*-?\s*(?:L\b|liter|litre)', label, re.I)
+    if m:
+        return m.group(1)
+    m = re.search(r'\b([1-9])(\d)00\b', label)        # GM 'Vortec 5300' style
+    return '%s.%s' % (m.group(1), m.group(2)) if m else None
+
+
+def auto_engine(cards, label):
+    """Match a research engine label to the vehicle-year's cards by displacement and fuel, then RPO/engine code."""
+    d, dz = disp(label), bool(DIESEL.search(label))
+    if not d:
+        return [], 'no displacement in label'
+    c = [(i, t) for i, t in cards if disp(t) == d and bool(DIESEL.search(t + ' ' + i)) == dz]
+    if len(c) > 1:
+        codes = [x.lower() for x in re.findall(r'\b(L[A-Z0-9]{2})\b', label)]
+        k = [(i, t) for i, t in c if any(x in i.lower() or re.search(r'\b' + x + r'\b', t.lower()) for x in codes)]
+        if len(k) == 1:
+            c = k
+    if not c:
+        return [], 'no %sL %s card' % (d, 'diesel' if dz else 'gas')
+    if len(c) > 1:
+        return [], 'several %sL cards (%s)' % (d, ', '.join(i for i, _ in c))
+    return [c[0][0]], ''
+
+
+def bed_of(v):
+    v = (v or '').strip()
+    if re.match(r'^(?:short wheel ?base|swb)$', v, re.I):
+        return 'Short wheelbase'
+    if re.match(r'^(?:long wheel ?base|lwb)$', v, re.I):
+        return 'Long wheelbase'
+    m = re.match(r'^(\d+(?:\.\d+)?)\s*-?\s*(?:foot|feet|ft)\b', v, re.I)
+    if m:
+        return feet(m.group(1)) + ' bed'
+    m = re.match(r"^(\d+(?:\.\d+)?)'\s*(?:(\d+(?:\.\d+)?)\")?$", v)
+    return (feet(m.group(1), m.group(2) or 0) + ' bed') if m else v
+
+
+def collect_research(emap, data, problems, cover, only=None):
+    rdir = os.path.join(DATA, 'research')
+    if not os.path.isdir(rdir):
+        return
+    cpath = os.path.join(DATA, 'engine-cards.json')
+    cards = json.load(open(cpath, encoding='utf-8')) if os.path.exists(cpath) else {}
+    _, nrows = rows_of(os.path.join(rdir, 'notes.tsv')) if os.path.exists(os.path.join(rdir, 'notes.tsv')) else ({}, [])
+    notes = {r['raw']: r for r in nrows}
+    _, drops = rows_of(os.path.join(rdir, 'review.tsv')) if os.path.exists(os.path.join(rdir, 'review.tsv')) else ({}, [])
+    def dropped(r):
+        for d in drops:
+            if all(not d.get(f) or d[f] == r.get(f, '') for f in ('site_key', 'model_year', 'engine', 'cab', 'drive', 'towing_lb')) \
+                    and (not d.get('source') or d['source'] in r.get('source_name', '')):
+                return True
+        return False
+    groups, order = {}, []
+    for f in sorted(x for x in os.listdir(rdir) if x.endswith('.csv')):
+        for r in csv.DictReader(open(os.path.join(rdir, f), encoding='utf-8-sig')):
+            r = {k: (v or '').strip() for k, v in r.items()}
+            key, year = r['site_key'], r['model_year']
+            if only and (key, year) != only:
+                continue
+            sn = re.sub(r'\s+pp?\.\s*[\d\u2013-]+$', '', r['source_name'])
+            g = (key, year, sn, r['source_url'].split('#')[0])
+            if g not in groups:
+                groups[g] = {'file': f, 'url': r['source_url'], 'rows': []}
+                order.append(g)
+            groups[g]['rows'].append(r)
+    # several source documents with the same name in one year (e.g. separate cab press kits): tell them apart by cab
+    names = {}
+    for g in order:
+        names.setdefault(g[:3], []).append(g)
+    for (key, year, sn, base) in order:
+        G = groups[(key, year, sn, base)]
+        y = int(year)
+        yc = cards.get(key, {}).get(year)
+        out, bases, held = [], [], 0
+        for r in G['rows']:
+            tow = flt(r['towing_lb'])
+            if tow is None and 'no source found' in r['notes'].lower():
+                continue
+            if dropped(r):
+                held += 1
+                continue
+            n = notes.get(r['notes'])
+            if n is None:
+                problems.append('%s %s research: note not in research/notes.tsv: %r' % (key, year, r['notes'][:80]))
+                n = {'basis': '', 'note': ''}
+            if n.get('basis') and n['basis'] not in bases:
+                bases.append(n['basis'])
+            m = map_engine(emap, key, y, r['engine'], 'research')
+            if m:
+                ids = [x for x in m['engines'].split('|') if x]
+                note = ' '.join(x for x in [m.get('note', ''), n.get('note', '')] if x)
+            elif yc is None:
+                ids, note = [], n.get('note', '')
+            else:
+                ids, why = auto_engine(yc, r['engine'])
+                note = n.get('note', '')
+                if not ids:
+                    problems.append('%s %s research: %r: %s (add a research line to engine-map.tsv)' % (key, year, r['engine'], why))
+                    continue
+            ax = r.get('axle', '')
+            trim = ', '.join(x for x in [r.get('trim_or_package', '').replace('; ', ', '), (ax + ' axle') if ax else ''] if x)
+            cab = r.get('cab', '')
+            out.append({'e': ids, 'l': r['engine'], 't': trim, 'c': CABN.get(cab.lower(), cab), 'b': bed_of(r.get('bed', '')),
+                        'd': r.get('drive', ''), 'x': 0, 'w': tow, 'n': note})
+        if yc is None:
+            if key not in cards:
+                problems.append('%s: not in engine-cards.json (run node tools/tow_cards.js \'%s\')' % (key, key))
+            cover.append((key, y, 'rsrch', len(G['rows']), 0, 0, 'held: the site has no %d lineup year' % y))
+            continue
+        if not out:
+            continue
+        # one card fed by several source labels in this document (e.g. 5.3L LC9 / LMG / Flex Fuel): name the label on each row
+        for eid in {e for o in out for e in o['e']}:
+            mine = [o for o in out if eid in o['e']]
+            if len({o['l'] for o in mine}) > 1:
+                for o in mine:
+                    if not o['t'].startswith(o['l']):
+                        o['t'] = ', '.join(x for x in [o['l'], o['t']] if x)
+        label = sn
+        if len(names[(key, year, sn)]) > 1:
+            cabs = sorted({o['c'] for o in out if o['c']})
+            label = sn + (' (' + ', '.join(cabs) + ')' if cabs else '')
+        data.setdefault(key, {}).setdefault(year, []).append(
+            {'s': 'research', 'sn': label, 'sw': '', 'u': G['url'], 'ok': 'yes', 'inf': '', 'bn': ' '.join(bases), 'r': out})
+        cover.append((key, y, 'rsrch', len(G['rows']), len(out), held, G['file']))
+
+
+def collect(pages, emap, research=True, only=None):
     data, problems, cover = {}, [], []
     for p in pages:
         if p.get('skip'):
@@ -196,6 +339,8 @@ def collect(pages, emap):
         blk.append({'s': source, 'sn': sn, 'sw': sw, 'u': url, 'ok': meta.get('complete', 'yes'), 'inf': meta.get('trim mapping inferred from', ''),
                     'bn': ' '.join(x for x in [p.get('basis') or meta.get('basis', ''), ('GM\'s chart names each truck only by its model code (C = 2WD, K = 4WD).' if meta.get('model codes') else '')] if x), 'r': out})
         cover.append((key, year, source, len(rows), len(out), sum(1 for o in out if o['w'] is None), meta.get('complete', '?')))
+    if research:
+        collect_research(emap, data, problems, cover, only)
     return data, problems, cover
 
 
@@ -221,6 +366,7 @@ def cmd_report():
     pages, emap = load_index()
     data, problems, cover = collect(pages, emap)
     print('%-34s %4s %-5s %5s %6s %4s %s' % ('vehicle', 'year', 'src', 'rows', 'mapped', 'N/A', 'complete'))
+    print('%-34s %4s %-5s %5s %6s %4s %s' % ('', '', '', '', '', '', '(rsrch rows: the N/A column counts rows held back in review.tsv)'))
     for c in sorted(cover):
         print('%-34s %4d %-5s %5d %6d %4d %s' % c)
     if problems:
@@ -256,11 +402,15 @@ def cmd_build(page):
 
 def cmd_show(key, year):
     pages, emap = load_index()
-    data, problems, _ = collect([p for p in pages if p['key'] == key and p['year'] == str(year)], emap)
+    data, problems, _ = collect([p for p in pages if p['key'] == key and p['year'] == str(year)], emap, only=(key, str(year)))
     for bl in data.get(key, {}).get(str(year), []):
-        print('#', bl['s'], bl['u'])
+        print('#', bl['s'], bl['sn'], bl['u'])
+        if bl['bn']:
+            print('  basis:', bl['bn'])
         for r in bl['r']:
             print('  %-22s %-14s %-16s %-4s %-30s %s' % ('|'.join(r['e']), r['c'], r['b'], r['d'], r['t'], r['w']))
+        for n in sorted({r['n'] for r in bl['r'] if r['n']}):
+            print('  note:', n)
     for p in problems:
         print('problem:', p)
 

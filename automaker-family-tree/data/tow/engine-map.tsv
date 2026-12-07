@@ -1,5 +1,5 @@
 # Which site engine card(s) each source engine label means. years: 2021 or 2019-2021. engines: site ids (header [data-xe]) joined with |.
-# source: cars (default) or kbb. note: shown under the list whenever a row from this label is shown.
+# source: cars (default), kbb, or research (overrides the automatic match for research CSV rows). note: shown under the list whenever a row from this label is shown.
 key	years	source	label	engines	note
 gm|GMC|Sierra 1500	2021	cars	Gas V6	gm:lv3	
 gm|GMC|Sierra 1500	2021	cars	Gas I4	gm:l3b	
@@ -103,3 +103,4 @@ gm|GMC|Sierra 1500	2019-2020	gm-chart	5.3L EcoTec3 V8 (L82)	gm:l82
 gm|GMC|Sierra 1500	2021-2021	gm-chart	5.3L EcoTec3 V8 (L82)	gm:l84	GM's chart lists the L82 version of the 5.3 separately; this site has one 5.3 card for 2021, so the L82 rows are listed here too.
 gm|GMC|Sierra 1500	2019-2022	gm-chart	6.2L EcoTec3 V8	gm:l87	
 gm|GMC|Sierra 1500	2020-2022	gm-chart	3.0L Duramax Turbo-Diesel I6	gm:lm2	
+nissan|Nissan|Titan	2004	research	Nissan Endurance 5.6-liter DOHC V8	nissan:vk56|nissan:titan56early	

@@ -1,0 +1,284 @@
+{
+ "gm|Chevrolet|Avalanche 1500": {
+  "2002": [
+   [
+    "gm:lm7",
+    "5.3L LM7 Vortec V8"
+   ]
+  ],
+  "2003": [
+   [
+    "gm:lm7",
+    "5.3L LM7 Vortec V8"
+   ]
+  ],
+  "2007": [
+   [
+    "gm:gen4vortec53",
+    "5.3L Gen IV Vortec V8 · RPO-dependent"
+   ]
+  ],
+  "2009": [
+   [
+    "gm:gen4vortec53",
+    "5.3L Gen IV Vortec V8 · RPO-dependent"
+   ],
+   [
+    "gm:l76",
+    "6.0L VortecMAX V8 (half-ton)"
+   ]
+  ],
+  "2010": [
+   [
+    "gm:gen4vortec53",
+    "5.3L Gen IV Vortec V8 · RPO-dependent"
+   ]
+  ],
+  "2011": [
+   [
+    "gm:gen4vortec53",
+    "5.3L Gen IV Vortec V8 · RPO-dependent"
+   ]
+  ],
+  "2012": [
+   [
+    "gm:gen4vortec53",
+    "5.3L Gen IV Vortec V8 · RPO-dependent"
+   ]
+  ],
+  "2013": [
+   [
+    "gm:gen4vortec53",
+    "5.3L Gen IV Vortec V8 · RPO-dependent"
+   ]
+  ]
+ },
+ "gm|Chevrolet|Avalanche 2500": {
+  "2002": [
+   [
+    "gm:l18",
+    "8.1L Vortec 8100 big-block V8"
+   ]
+  ],
+  "2003": [
+   [
+    "gm:l18",
+    "8.1L Vortec 8100 big-block V8"
+   ]
+  ],
+  "2004": [
+   [
+    "gm:l18",
+    "8.1L Vortec 8100 big-block V8"
+   ]
+  ],
+  "2005": [
+   [
+    "gm:l18",
+    "8.1L Vortec 8100 big-block V8"
+   ]
+  ],
+  "2006": [
+   [
+    "gm:l18",
+    "8.1L Vortec 8100 big-block V8"
+   ]
+  ]
+ },
+ "nissan|Nissan|Titan": {
+  "2004": [
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ],
+   [
+    "nissan:titan56early",
+    "5.6L early Endurance V8 (Titan)"
+   ]
+  ],
+  "2005": [
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2006": [
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2007": [
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2008": [
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2009": [
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2010": [
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2011": [
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2012": [
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2013": [
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2014": [
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2015": [
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2016": [
+   [
+    "cummins:isv50",
+    "5.0L Cummins turbodiesel V8"
+   ],
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2017": [
+   [
+    "cummins:isv50",
+    "5.0L Cummins turbodiesel V8"
+   ],
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2018": [
+   [
+    "cummins:isv50",
+    "5.0L Cummins turbodiesel V8"
+   ],
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2019": [
+   [
+    "cummins:isv50",
+    "5.0L Cummins turbodiesel V8"
+   ],
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2020": [
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2021": [
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2022": [
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2023": [
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2024": [
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ]
+ },
+ "nissan|Nissan|Titan XD": {
+  "2016": [
+   [
+    "cummins:isv50",
+    "5.0L Cummins turbodiesel V8"
+   ],
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2017": [
+   [
+    "cummins:isv50",
+    "5.0L Cummins turbodiesel V8"
+   ],
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2018": [
+   [
+    "cummins:isv50",
+    "5.0L Cummins turbodiesel V8"
+   ],
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2019": [
+   [
+    "cummins:isv50",
+    "5.0L Cummins turbodiesel V8"
+   ],
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ],
+  "2020": [
+   [
+    "nissan:vk56",
+    "5.6L V8"
+   ]
+  ]
+ }
+}

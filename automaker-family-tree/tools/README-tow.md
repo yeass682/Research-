@@ -90,3 +90,19 @@ After the files land:
 1. Add them to `pages.tsv`.
 2. Run `report`. Every new label shows up under PROBLEMS.
 3. Map each one in `engine-map.tsv`, then run `report` again and run `build`.
+
+## Research CSVs (outside research AI)
+
+The research AI works from `request/tow-models.csv` and `request/RESEARCH-BRIEF.txt` and returns one CSV per batch, one row per rating:
+`site_key,model_year,engine,cab,bed,drive,axle,trim_or_package,towing_lb,source_name,source_url,notes`.
+
+1. **Spot-check first.** Open a few random rows' sources and compare the figures (v173 checked Nissan's 2008 towing guide, the 2016 Titan manual and the 2008 Avalanche manual). Large PDFs come back from WebFetch as a saved file: run `pdftotext -layout` on it in its own scratch folder.
+2. Copy the CSV unchanged to `data/tow/research/batch-NN-<name>.csv`.
+3. Cache the vehicles' engine cards: `node tools/tow_cards.js 'nissan|Nissan|Titan' ...` (writes `data/tow/engine-cards.json`).
+4. Run `report`. Then fix each PROBLEM:
+   - **Note not in `notes.tsv`:** add a line to `research/notes.tsv` (`raw  basis  note`). `raw` is the CSV note exactly. `basis` is one plain sentence about what the figures are, shown once under the source's list. `note` is shown on the cards whose rows carry it. Start it with `Sources differ:` to show it as **Differ:**.
+   - **Engine not matched:** engines are matched to the year's cards by displacement (`5.3L`, `5.6-liter`, GM `5300`) and fuel (diesel or not), then by RPO code (`LC9`, `L76`). If that finds none or several, add an `engine-map.tsv` line with source `research` and the CSV's engine text as `label`.
+   - **A row shouldn't be shown** (a source's typo, an engine the site has no card for that year): add it to `research/review.tsv` with the reason.
+5. Run `build`.
+
+Rows from one document (same `source_name` without its "p. NN", same URL without `#page=`) become one list. When two documents share a name (separate cab press kits), the list names the cab. When several source engine labels land on one card (2009 Avalanche 5.3L, LC9, LMG and Flex Fuel), each row names its label. Rows for a year the site's lineup doesn't have are held; `report` lists them as `held`.
