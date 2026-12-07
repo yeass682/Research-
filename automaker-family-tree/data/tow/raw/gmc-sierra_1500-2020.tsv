@@ -1,0 +1,38 @@
+# source: cars.com
+# url: https://www.cars.com/research/gmc-sierra_1500-2020/
+# page_year: 2020
+# complete: yes
+title	engine	drivetrain	payload	towing
+2WD Reg Cab 140"	Gas V6	Rear Wheel Drive	2,431 lbs	10,000 lbs
+2WD Double Cab 147"	Gas V6	Rear Wheel Drive	2,182 lbs	9,800 lbs
+4WD Reg Cab 140"	Gas V6	Four Wheel Drive	2,318 lbs	9,800 lbs
+2WD Crew Cab 147"	Gas V6	Rear Wheel Drive	2,178 lbs	9,800 lbs
+2WD Crew Cab 157"	Gas V6	Rear Wheel Drive	2,106 lbs	9,700 lbs
+4WD Double Cab 147"	Gas V6	Four Wheel Drive	2,165 lbs	9,600 lbs
+2WD Double Cab 147" SLE	Gas I4	Rear Wheel Drive	2,182 lbs	11,300 lbs
+4WD Crew Cab 147"	Gas V6	Four Wheel Drive	2,165 lbs	9,600 lbs
+4WD Crew Cab 157"	Gas V6	Four Wheel Drive	2,113 lbs	9,500 lbs
+2WD Crew Cab 147" SLE	Gas I4	Rear Wheel Drive	2,178 lbs	11,300 lbs
+2WD Double Cab 147" Elevation	Gas I4	Rear Wheel Drive	2,182 lbs	11,300 lbs
+2WD Crew Cab 157" SLE	Gas I4	Rear Wheel Drive	2,106 lbs	11,300 lbs
+4WD Double Cab 147" SLE	Gas I4	Four Wheel Drive	2,165 lbs	11,100 lbs
+2WD Crew Cab 147" Elevation	Gas I4	Rear Wheel Drive	2,178 lbs	11,300 lbs
+2WD Crew Cab 157" Elevation	Gas I4	Rear Wheel Drive	2,106 lbs	11,300 lbs
+4WD Crew Cab 147" SLE	Gas I4	Four Wheel Drive	2,165 lbs	11,100 lbs
+4WD Double Cab 147" Elevation	Gas I4	Four Wheel Drive	2,165 lbs	11,100 lbs
+4WD Crew Cab 157" SLE	Gas I4	Four Wheel Drive	2,113 lbs	11,000 lbs
+2WD Double Cab 147" SLT	Gas V8	Rear Wheel Drive	2,182 lbs	11,300 lbs
+4WD Crew Cab 147" Elevation	Gas I4	Four Wheel Drive	2,165 lbs	11,100 lbs
+4WD Crew Cab 157" Elevation	Gas I4	Four Wheel Drive	2,113 lbs	11,100 lbs
+2WD Crew Cab 147" SLT	Gas V8	Rear Wheel Drive	2,278 lbs	11,300 lbs
+2WD Crew Cab 157" SLT	Gas V8	Rear Wheel Drive	2,206 lbs	11,300 lbs
+4WD Double Cab 147" SLT	Gas V8	Four Wheel Drive	2,165 lbs	12,100 lbs
+4WD Crew Cab 147" SLT	Gas V8	Four Wheel Drive	2,265 lbs	12,000 lbs
+4WD Crew Cab 157" SLT	Gas V8	Four Wheel Drive	2,213 lbs	12,000 lbs
+4WD Double Cab 147" AT4	Gas V8	Four Wheel Drive	2,065 lbs	9,300 lbs
+4WD Crew Cab 147" AT4	Gas V8	Four Wheel Drive	2,165 lbs	9,800 lbs
+4WD Crew Cab 157" AT4	Gas V8	Four Wheel Drive	2,113 lbs	9,200 lbs
+2WD Crew Cab 147" Denali	Gas V8	Rear Wheel Drive	2,278 lbs	N/A
+2WD Crew Cab 157" Denali	Gas V8	Rear Wheel Drive	2,206 lbs	N/A
+4WD Crew Cab 147" Denali	Gas V8	Four Wheel Drive	2,265 lbs	N/A
+4WD Crew Cab 157" Denali	Gas V8	Four Wheel Drive	2,213 lbs	N/A

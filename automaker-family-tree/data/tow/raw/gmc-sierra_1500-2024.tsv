@@ -1,0 +1,36 @@
+# source: cars.com
+# url: https://www.cars.com/research/gmc-sierra_1500-2024/
+# page_year: 2024
+# complete: yes
+title	engine	drivetrain	payload	towing
+2WD Reg Cab 126" Pro	Turbocharged Gas I4	Rear Wheel Drive	2,410 lbs	9,100 lbs
+2WD Reg Cab 140" Pro	Turbocharged Gas I4	Rear Wheel Drive	2,441 lbs	9,900 lbs
+2WD Double Cab 147" Pro	Turbocharged Gas I4	Rear Wheel Drive	2,204 lbs	9,700 lbs
+4WD Reg Cab 126" Pro	Turbocharged Gas I4	Four Wheel Drive	2,291 lbs	8,800 lbs
+4WD Reg Cab 140" Pro	Turbocharged Gas I4	Four Wheel Drive	2,299 lbs	9,700 lbs
+2WD Crew Cab 147" Pro	Turbocharged Gas I4	Rear Wheel Drive	2,187 lbs	9,700 lbs
+4WD Double Cab 147" Pro	Turbocharged Gas I4	Four Wheel Drive	2,181 lbs	9,400 lbs
+4WD Crew Cab 147" Pro	Turbocharged Gas I4	Four Wheel Drive	2,172 lbs	9,400 lbs
+4WD Crew Cab 157" Pro	Turbocharged Gas I4	Four Wheel Drive	2,115 lbs	9,400 lbs
+2WD Double Cab 147" SLE	Turbocharged Gas I4	Rear Wheel Drive	2,204 lbs	13,300 lbs
+2WD Double Cab 147" Elevation	Turbocharged Gas I4	Rear Wheel Drive	2,204 lbs	13,300 lbs
+2WD Crew Cab 147" SLE	Turbocharged Gas I4	Rear Wheel Drive	2,187 lbs	13,100 lbs
+4WD Double Cab 147" SLE	Turbocharged Gas I4	Four Wheel Drive	2,181 lbs	13,100 lbs
+4WD Double Cab 147" Elevation w/3VL	Turbocharged Gas I4	Four Wheel Drive	2,181 lbs	8,900 lbs
+2WD Crew Cab 147" Elevation	Turbocharged Gas I4	Rear Wheel Drive	2,187 lbs	13,100 lbs
+4WD Double Cab 147" Elevation w/3SB	Turbocharged Gas I4	Four Wheel Drive	2,181 lbs	13,100 lbs
+2WD Crew Cab 147" SLT	Gas V8	Rear Wheel Drive	2,287 lbs	13,100 lbs
+4WD Crew Cab 147" SLE	Turbocharged Gas I4	Four Wheel Drive	2,172 lbs	12,900 lbs
+4WD Crew Cab 157" SLE	Turbocharged Gas I4	Four Wheel Drive	2,115 lbs	12,500 lbs
+4WD Crew Cab 147" Elevation w/3VL	Turbocharged Gas I4	Four Wheel Drive	2,172 lbs	8,900 lbs
+4WD Crew Cab 147" Elevation w/3SB	Turbocharged Gas I4	Four Wheel Drive	2,172 lbs	12,900 lbs
+4WD Crew Cab 157" Elevation	Turbocharged Gas I4	Four Wheel Drive	2,115 lbs	12,500 lbs
+4WD Crew Cab 147" SLT	Gas V8	Four Wheel Drive	2,272 lbs	13,100 lbs
+4WD Crew Cab 157" SLT	Gas V8	Four Wheel Drive	2,215 lbs	13,000 lbs
+4WD Crew Cab 147" AT4	Turbocharged Diesel I6	Four Wheel Drive	2,372 lbs	9,000 lbs
+4WD Crew Cab 157" AT4	Turbocharged Diesel I6	Four Wheel Drive	2,315 lbs	8,900 lbs
+2WD Crew Cab 147" Denali	Gas V8	Rear Wheel Drive	2,287 lbs	9,400 lbs
+4WD Crew Cab 147" Denali	Gas V8	Four Wheel Drive	2,272 lbs	9,200 lbs
+4WD Crew Cab 157" Denali	Gas V8	Four Wheel Drive	2,215 lbs	9,000 lbs
+4WD Crew Cab 147" AT4X	Turbocharged Diesel I6	Four Wheel Drive	2,472 lbs	8,800 lbs
+4WD Crew Cab 147" Denali Ultimate	Gas V8	Four Wheel Drive	2,272 lbs	8,900 lbs
