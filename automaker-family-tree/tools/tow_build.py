@@ -7,6 +7,7 @@ Data lives in automaker-family-tree/data/tow/ :
   engine-map.tsv   which site engine id(s) each source engine label means, per vehicle and year range
 
 Usage:
+  python3 tools/tow_build.py sync                   # register new raw files in pages.tsv (names <prefix>-<year>.tsv, prefixes in slugs.tsv)
   python3 tools/tow_build.py report                 # coverage worklist + unmapped engine labels, no changes
   python3 tools/tow_build.py build [page.html]      # inject data + UI into the page (idempotent)
   python3 tools/tow_build.py show KEY YEAR          # print the parsed rows for one vehicle-year
@@ -110,6 +111,9 @@ def parse_title(title, drivetrain=''):
     return out
 
 
+CABN = {'regular cab': 'Regular cab', 'double cab': 'Double cab', 'crew cab': 'Crew cab', 'extended cab': 'Extended cab'}
+
+
 def load_index():
     _, pages = rows_of(os.path.join(DATA, 'pages.tsv'))
     _, emap = rows_of(os.path.join(DATA, 'engine-map.tsv'))
@@ -135,28 +139,44 @@ def map_engine(emap, key, year, label, source):
 def collect(pages, emap):
     data, problems, cover = {}, [], []
     for p in pages:
+        if p.get('skip'):
+            cover.append((p['key'], int(p['year']), 'skip', 0, 0, 0, 'left out: ' + p['skip'][:60]))
+            continue
         path = os.path.join(DATA, 'raw', p['file'])
         if not os.path.exists(path):
             problems.append('missing file ' + p['file'])
             continue
         meta, rows = rows_of(path)
-        key, year, source = p['key'], int(p['year']), meta.get('source', 'cars.com').replace('.com', '')
+        key, year = p['key'], int(p['year'])
+        source = meta.get('source', 'cars.com').lower().replace('.com', '').strip()
         url = meta.get('url', '')
         if meta.get('page_year') and meta['page_year'][:4] != str(year):
             problems.append('%s: page_year %s != %d' % (p['file'], meta['page_year'], year))
+        if not any(num(r.get('towing', '')) for r in rows):
+            # the page lists no tow figure at all: leave it out so the older one-line summary keeps showing
+            cover.append((key, year, source, len(rows), 0, len(rows), 'no tow figures, skipped'))
+            continue
         out = []
         unm = set()
         for r in rows:
             label = r.get('engine', '')
             tow = num(r.get('towing', ''))
-            if source == 'kbb':
+            if 'cab' in r:   # engine-specific table: engine cab bed drive [axle] [trim] towing
+                r = {k: ('' if v in ('-', 'N/A') else v) for k, v in r.items()}
+                bm = re.match(r'(\d+(?:\.\d+)?)\s*(?:feet|ft)', r.get('bed', '') or '')
+                bed = feet(bm.group(1)) + ' bed' if bm else (r.get('bed', '') or '').lower()
+                ax = r.get('axle', '')
+                cfg = {'cab': CABN.get(r['cab'].lower(), r['cab']), 'bed': bed, 'wb': '', 'drive': r.get('drive', ''), 'chassis': False,
+                       'trim': ', '.join(x for x in [r.get('trim', ''), (ax + ' axle') if ax else ''] if x)}
+            elif source == 'kbb':
                 bm = re.match(r'(\d+(?:\.\d+)?)\s*(?:feet|ft)', r.get('bed_length', '') or '')
                 trim = re.sub(r'\s*(?:Pickup|Chassis)\b.*$', '', r.get('trim_guess', '')).strip()
                 cfg = {'cab': p.get('cab', ''), 'bed': feet(bm.group(1)) + ' bed' if bm else '', 'wb': '',
                        'drive': r.get('drivetrain', ''), 'chassis': False, 'trim': trim}
             else:
                 cfg = parse_title(r.get('title', ''), r.get('drivetrain', ''))
-            if label in ('', '-') and tow is None:
+                cfg['trim'] = cfg['trim'] or 'Base trim'
+            if label in ('', '-', 'N/A') and tow is None:
                 continue
             m = map_engine(emap, key, year, label, source)
             if not m:
@@ -168,9 +188,30 @@ def collect(pages, emap):
         for u in sorted(unm):
             problems.append('%s %d %s: unmapped engine label %r' % (key, year, source, u))
         blk = data.setdefault(key, {}).setdefault(str(year), [])
-        blk.append({'s': source, 'u': url, 'ok': meta.get('complete', 'yes'), 'inf': meta.get('trim mapping inferred from', ''), 'r': out})
+        sn = meta.get('source name') or {'cars': 'Cars.com', 'kbb': 'KBB'}.get(source, meta.get('source', source))
+        sw = meta.get('table') or {'cars': 'trim table', 'kbb': 'spec table'}.get(source, 'towing table')
+        blk.append({'s': source, 'sn': sn, 'sw': sw, 'u': url, 'ok': meta.get('complete', 'yes'), 'inf': meta.get('trim mapping inferred from', ''),
+                    'bn': p.get('basis') or meta.get('basis', ''), 'r': out})
         cover.append((key, year, source, len(rows), len(out), sum(1 for o in out if o['w'] is None), meta.get('complete', '?')))
     return data, problems, cover
+
+
+def cmd_sync():
+    _, slugs = rows_of(os.path.join(DATA, 'slugs.tsv'))
+    pre = {r['prefix']: r['key'] for r in slugs}
+    have = {r['file'] for r in rows_of(os.path.join(DATA, 'pages.tsv'))[1]}
+    add = []
+    for f in sorted(os.listdir(os.path.join(DATA, 'raw'))):
+        m = re.match(r'(.+)-(\d{4})\.tsv$', f)
+        if f in have or not m:
+            continue
+        if m.group(1) not in pre:
+            print('no prefix in slugs.tsv for', f)
+            continue
+        add.append('%s\t%s\t%s\t\t\t\n' % (f, pre[m.group(1)], m.group(2)))
+    with open(os.path.join(DATA, 'pages.tsv'), 'a', encoding='utf-8') as fh:
+        fh.writelines(add)
+    print('%d raw file(s) registered' % len(add))
 
 
 def cmd_report():
@@ -225,7 +266,9 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if not a or a[0] == 'report':
         sys.exit(cmd_report())
-    if a[0] == 'build':
+    if a[0] == 'sync':
+        cmd_sync()
+    elif a[0] == 'build':
         cmd_build(a[1] if len(a) > 1 else PAGE)
     elif a[0] == 'show':
         cmd_show(a[1], int(a[2]))

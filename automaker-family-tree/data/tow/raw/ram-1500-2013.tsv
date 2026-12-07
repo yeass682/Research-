@@ -1,0 +1,71 @@
+# source: cars.com
+# url: https://www.cars.com/research/ram-1500-2013/
+# page_year: 2013
+# complete: yes
+title	engine	drivetrain	payload	towing
+2WD Reg Cab 120.5" Express	Gas V8	Rear Wheel Drive	1,296 lbs	N/A
+2WD Reg Cab 120.5" Tradesman	Gas/Ethanol V8	Rear Wheel Drive	1,341 lbs	N/A
+2WD Reg Cab 140.5" Tradesman	Gas/Ethanol V8	Rear Wheel Drive	1,751 lbs	N/A
+4WD Reg Cab 120.5" Express	Gas V8	Four Wheel Drive	1,430 lbs	N/A
+4WD Reg Cab 120.5" Tradesman	Gas/Ethanol V8	Four Wheel Drive	1,441 lbs	N/A
+4WD Reg Cab 140.5" Tradesman	Gas/Ethanol V8	Four Wheel Drive	1,552 lbs	N/A
+2WD Quad Cab 140.5" Express	Gas V8	Rear Wheel Drive	1,619 lbs	N/A
+2WD Quad Cab 140.5" Tradesman	Gas/Ethanol V8	Rear Wheel Drive	1,693 lbs	N/A
+2WD Reg Cab 120.5" SLT	Gas V6	Rear Wheel Drive	1,500 lbs	N/A
+2WD Reg Cab 140.5" SLT	Gas V6	Rear Wheel Drive	1,895 lbs	N/A
+2WD Reg Cab 120.5" HFE	Gas V6	Rear Wheel Drive	1,438 lbs	N/A
+2WD Crew Cab 140.5" Tradesman	Gas/Ethanol V8	Rear Wheel Drive	-5,101 lbs	N/A
+2WD Crew Cab 140.5" Express	Gas V8	Rear Wheel Drive	-5,101 lbs	N/A
+2WD Crew Cab 149" Tradesman	Gas/Ethanol V8	Rear Wheel Drive	-5,101 lbs	N/A
+4WD Quad Cab 140.5" Tradesman	Gas/Ethanol V8	Four Wheel Drive	1,574 lbs	N/A
+4WD Quad Cab 140.5" Express	Gas V8	Four Wheel Drive	1,487 lbs	N/A
+4WD Reg Cab 120.5" SLT	Gas V6	Four Wheel Drive	1,559 lbs	N/A
+2WD Quad Cab 140.5" Outdoorsman	Gas V6	Rear Wheel Drive	1,585 lbs	N/A
+2WD Quad Cab 140.5" SLT	Gas V6	Rear Wheel Drive	1,772 lbs	N/A
+2WD Quad Cab 140.5" Big Horn	Gas V8	Rear Wheel Drive	1,585 lbs	N/A
+2WD Quad Cab 140.5" Lone Star	Gas V8	Rear Wheel Drive	1,585 lbs	N/A
+4WD Reg Cab 140.5" SLT	Gas V6	Four Wheel Drive	1,908 lbs	N/A
+2WD Reg Cab 120.5" R/T	Gas V8	Rear Wheel Drive	1,374 lbs	N/A
+4WD Crew Cab 140.5" Express	Gas V8	Four Wheel Drive	1,492 lbs	N/A
+4WD Crew Cab 140.5" Tradesman	Gas/Ethanol V8	Four Wheel Drive	1,492 lbs	N/A
+4WD Crew Cab 149" Tradesman	Gas/Ethanol V8	Four Wheel Drive	1,492 lbs	N/A
+2WD Crew Cab 140.5" Outdoorsman	Gas V6	Rear Wheel Drive	-5,235 lbs	N/A
+2WD Crew Cab 140.5" SLT	Gas V6	Rear Wheel Drive	1,465 lbs	N/A
+2WD Crew Cab 140.5" Big Horn	Gas V8	Rear Wheel Drive	-5,235 lbs	N/A
+2WD Crew Cab 140.5" Lone Star	Gas V8	Rear Wheel Drive	-5,235 lbs	N/A
+2WD Crew Cab 149" Outdoorsman	Gas V8	Rear Wheel Drive	-5,176 lbs	N/A
+2WD Crew Cab 149" Big Horn	Gas V8	Rear Wheel Drive	-5,176 lbs	N/A
+2WD Crew Cab 149" Lone Star	Gas V8	Rear Wheel Drive	-5,176 lbs	N/A
+4WD Quad Cab 140.5" Outdoorsman	Gas V6	Four Wheel Drive	1,453 lbs	N/A
+4WD Quad Cab 140.5" SLT	Gas V6	Four Wheel Drive	1,654 lbs	N/A
+4WD Quad Cab 140.5" Big Horn	Gas V8	Four Wheel Drive	1,453 lbs	N/A
+4WD Quad Cab 140.5" Lone Star	Gas V8	Four Wheel Drive	1,453 lbs	N/A
+4WD Reg Cab 120.5" Sport	Gas V8	Four Wheel Drive	1,333 lbs	N/A
+2WD Quad Cab 140.5" Sport	Gas V8	Rear Wheel Drive	1,521 lbs	N/A
+4WD Crew Cab 140.5" Outdoorsman	Gas V6	Four Wheel Drive	1,358 lbs	N/A
+4WD Crew Cab 140.5" SLT	Gas V6	Four Wheel Drive	1,358 lbs	N/A
+4WD Crew Cab 140.5" Big Horn	Gas V8	Four Wheel Drive	1,358 lbs	N/A
+4WD Crew Cab 140.5" Lone Star	Gas V8	Four Wheel Drive	1,358 lbs	N/A
+4WD Crew Cab 149" Outdoorsman	Gas V8	Four Wheel Drive	1,399 lbs	N/A
+4WD Crew Cab 149" SLT	Gas V6	Four Wheel Drive	1,615 lbs	N/A
+4WD Crew Cab 149" Big Horn	Gas V8	Four Wheel Drive	1,399 lbs	N/A
+4WD Crew Cab 149" Lone Star	Gas V8	Four Wheel Drive	1,399 lbs	N/A
+2WD Crew Cab 140.5" Sport	Gas V8	Rear Wheel Drive	-5,301 lbs	N/A
+2WD Crew Cab 149" Sport	Gas V8	Rear Wheel Drive	-5,242 lbs	N/A
+2WD Quad Cab 140.5" Laramie	Gas V8	Rear Wheel Drive	1,433 lbs	N/A
+4WD Quad Cab 140.5" Sport	Gas V8	Four Wheel Drive	1,389 lbs	N/A
+2WD Crew Cab 140.5" Laramie	Gas V8	Rear Wheel Drive	-5,389 lbs	N/A
+2WD Crew Cab 149" Laramie	Gas V8	Rear Wheel Drive	-5,330 lbs	N/A
+4WD Crew Cab 140.5" Sport	Gas V8	Four Wheel Drive	1,292 lbs	N/A
+4WD Quad Cab 140.5" Laramie	Gas V8	Four Wheel Drive	1,301 lbs	N/A
+4WD Crew Cab 149" Sport	Gas V8	Four Wheel Drive	1,333 lbs	N/A
+4WD Crew Cab 140.5" Laramie	Gas V8	Four Wheel Drive	1,204 lbs	N/A
+4WD Crew Cab 149" Laramie	Gas V8	Four Wheel Drive	1,245 lbs	N/A
+2WD Crew Cab 140.5" Laramie Limited Edition	Gas V8	Rear Wheel Drive	-5,573 lbs	N/A
+2WD Crew Cab 140.5" Laramie Longhorn Edition	Gas V8	Rear Wheel Drive	-5,573 lbs	N/A
+2WD Crew Cab 149" Laramie Limited Edition	Gas V8	Rear Wheel Drive	-5,514 lbs	N/A
+2WD Crew Cab 149" Laramie Longhorn Edition	Gas V8	Rear Wheel Drive	-5,514 lbs	N/A
+4WD Crew Cab 140.5" Laramie Longhorn Edition	Gas V8	Four Wheel Drive	1,020 lbs	N/A
+4WD Crew Cab 140.5" Laramie Limited Edition	Gas V8	Four Wheel Drive	1,020 lbs	N/A
+4WD Crew Cab 149" Laramie Longhorn Edition	Gas V8	Four Wheel Drive	1,061 lbs	N/A
+4WD Crew Cab 149" Laramie Limited Edition	Gas V8	Four Wheel Drive	1,061 lbs	N/A

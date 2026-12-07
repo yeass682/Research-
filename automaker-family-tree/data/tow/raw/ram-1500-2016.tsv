@@ -1,0 +1,82 @@
+# source: cars.com
+# url: https://www.cars.com/research/ram-1500-2016/
+# page_year: 2016
+# complete: yes
+title	engine	drivetrain	payload	towing
+2WD Reg Cab 120.5" Tradesman	Regular Gasoline V-6	Rear Wheel Drive	1,510 lbs	4,970 lbs
+2WD Reg Cab 120.5" Express	Regular Gasoline V-6	Rear Wheel Drive	1,512 lbs	4,970 lbs
+2WD Reg Cab 140.5" Tradesman	Regular Gasoline V-6	Rear Wheel Drive	1,898 lbs	4,840 lbs
+2WD Quad Cab 140.5" Express	Regular Gasoline V-6	Rear Wheel Drive	1,932 lbs	4,670 lbs
+2WD Quad Cab 140.5" Tradesman	Regular Gasoline V-6	Rear Wheel Drive	1,932 lbs	4,670 lbs
+4WD Reg Cab 120.5" Express	Regular Gasoline V-6	Four Wheel Drive	1,585 lbs	4,820 lbs
+4WD Reg Cab 120.5" Tradesman	Regular Gasoline V-6	Four Wheel Drive	1,583 lbs	4,820 lbs
+4WD Reg Cab 140.5" Tradesman	Regular Gasoline V-6	Four Wheel Drive	1,714 lbs	4,650 lbs
+2WD Reg Cab 120.5" HFE	Regular Gasoline V-6	Rear Wheel Drive	1,435 lbs	4,970 lbs
+2WD Reg Cab 120.5" Big Horn	Regular Gasoline V-6	Rear Wheel Drive	1,443 lbs	4,960 lbs
+2WD Reg Cab 120.5" SLT	Regular Gasoline V-6	Rear Wheel Drive	1,497 lbs	4,960 lbs
+2WD Reg Cab 120.5" Lone Star	Regular Gasoline V-6	Rear Wheel Drive	1,443 lbs	4,960 lbs
+2WD Reg Cab 140.5" Big Horn	Regular Gasoline V-6	Rear Wheel Drive	1,823 lbs	4,820 lbs
+2WD Reg Cab 140.5" SLT	Regular Gasoline V-6	Rear Wheel Drive	1,877 lbs	4,820 lbs
+2WD Reg Cab 140.5" Lone Star	Regular Gasoline V-6	Rear Wheel Drive	1,823 lbs	4,820 lbs
+2WD Crew Cab 140.5" Tradesman	Regular Gasoline V-6	Rear Wheel Drive	1,862 lbs	4,600 lbs
+2WD Crew Cab 140.5" Express	Regular Gasoline V-6	Rear Wheel Drive	1,853 lbs	4,600 lbs
+2WD Crew Cab 149" Tradesman	Regular Gasoline V-8	Rear Wheel Drive	1,598 lbs	6,760 lbs
+4WD Quad Cab 140.5" Tradesman	Regular Gasoline V-6	Four Wheel Drive	1,749 lbs	4,490 lbs
+4WD Quad Cab 140.5" Express	Regular Gasoline V-6	Four Wheel Drive	1,749 lbs	4,490 lbs
+2WD Quad Cab 140.5" Outdoorsman *Ltd Avail*	Regular Gasoline V-6	Rear Wheel Drive	1,732 lbs	4,630 lbs
+2WD Quad Cab 140.5" Big Horn	Regular Gasoline V-6	Rear Wheel Drive	1,794 lbs	4,630 lbs
+2WD Quad Cab 140.5" Lone Star	Regular Gasoline V-6	Rear Wheel Drive	1,794 lbs	4,630 lbs
+2WD Quad Cab 140.5" SLT	Regular Gasoline V-6	Rear Wheel Drive	1,881 lbs	4,630 lbs
+4WD Reg Cab 120.5" Big Horn	Regular Gasoline V-6	Four Wheel Drive	1,501 lbs	4,800 lbs
+4WD Reg Cab 120.5" SLT	Regular Gasoline V-6	Four Wheel Drive	1,557 lbs	4,800 lbs
+4WD Reg Cab 120.5" Lone Star	Regular Gasoline V-6	Four Wheel Drive	1,501 lbs	4,800 lbs
+2WD Reg Cab 120.5" Sport	Regular Gasoline V-8	Rear Wheel Drive	1,357 lbs	5,030 lbs
+4WD Reg Cab 140.5" Big Horn	Regular Gasoline V-6	Four Wheel Drive	1,630 lbs	4,630 lbs
+4WD Reg Cab 140.5" SLT	Regular Gasoline V-6	Four Wheel Drive	1,686 lbs	4,630 lbs
+4WD Reg Cab 140.5" Lone Star	Regular Gasoline V-6	Four Wheel Drive	1,630 lbs	4,630 lbs
+4WD Crew Cab 140.5" Express	Regular Gasoline V-6	Four Wheel Drive	1,660 lbs	4,410 lbs
+4WD Crew Cab 140.5" Tradesman	Regular Gasoline V-6	Four Wheel Drive	1,669 lbs	4,410 lbs
+4WD Crew Cab 149" Tradesman	Regular Gasoline V-8	Four Wheel Drive	1,413 lbs	N/A
+2WD Crew Cab 140.5" Big Horn	Regular Gasoline V-6	Rear Wheel Drive	1,733 lbs	4,570 lbs
+2WD Crew Cab 140.5" Lone Star	Regular Gasoline V-6	Rear Wheel Drive	1,733 lbs	4,570 lbs
+2WD Crew Cab 140.5" SLT	Regular Gasoline V-6	Rear Wheel Drive	1,826 lbs	4,570 lbs
+2WD Quad Cab 140.5" HFE Tradesman	Intercooled Turbo Diesel V-6	Rear Wheel Drive	1,505 lbs	7,940 lbs
+2WD Quad Cab 140.5" HFE Express	Intercooled Turbo Diesel V-6	Rear Wheel Drive	1,505 lbs	7,940 lbs
+4WD Quad Cab 140.5" Outdoorsman	Regular Gasoline V-6	Four Wheel Drive	1,479 lbs	7,200 lbs
+4WD Quad Cab 140.5" Big Horn	Regular Gasoline V-6	Four Wheel Drive	1,613 lbs	4,450 lbs
+4WD Quad Cab 140.5" Lone Star	Regular Gasoline V-6	Four Wheel Drive	1,613 lbs	4,450 lbs
+4WD Quad Cab 140.5" SLT	Regular Gasoline V-6	Four Wheel Drive	1,702 lbs	4,450 lbs
+2WD Crew Cab 149" Big Horn	Regular Gasoline V-8	Rear Wheel Drive	1,540 lbs	8,170 lbs
+2WD Crew Cab 149" Lone Star	Regular Gasoline V-8	Rear Wheel Drive	1,540 lbs	8,170 lbs
+2WD Crew Cab 149" SLT	Regular Gasoline V-8	Rear Wheel Drive	1,647 lbs	8,170 lbs
+2WD Quad Cab 140.5" Sport	Regular Gasoline V-8	Rear Wheel Drive	1,667 lbs	8,190 lbs
+4WD Reg Cab 120.5" Sport	Regular Gasoline V-8	Four Wheel Drive	1,298 lbs	8,370 lbs
+2WD Quad Cab 140.5" Laramie	Regular Gasoline V-6	Rear Wheel Drive	1,727 lbs	4,470 lbs
+4WD Crew Cab 140.5" Outdoorsman	Regular Gasoline V-6	Four Wheel Drive	1,400 lbs	4,150 lbs
+4WD Crew Cab 140.5" Big Horn	Regular Gasoline V-6	Four Wheel Drive	1,543 lbs	4,150 lbs
+4WD Crew Cab 140.5" Lone Star	Regular Gasoline V-6	Four Wheel Drive	1,543 lbs	4,150 lbs
+4WD Crew Cab 140.5" SLT	Regular Gasoline V-6	Four Wheel Drive	1,636 lbs	4,150 lbs
+2WD Crew Cab 140.5" Sport	Regular Gasoline V-8	Rear Wheel Drive	1,580 lbs	8,100 lbs
+2WD Crew Cab 149" Sport	Regular Gasoline V-8	Rear Wheel Drive	1,490 lbs	8,060 lbs
+2WD Crew Cab 140.5" Laramie	Regular Gasoline V-6	Rear Wheel Drive	1,668 lbs	4,410 lbs
+4WD Crew Cab 149" Outdoorsman	Regular Gasoline V-8	Four Wheel Drive	1,119 lbs	10,180 lbs
+4WD Crew Cab 149" Big Horn	Regular Gasoline V-8	Four Wheel Drive	1,348 lbs	7,980 lbs
+4WD Crew Cab 149" Lone Star	Regular Gasoline V-8	Four Wheel Drive	1,348 lbs	7,980 lbs
+4WD Crew Cab 149" SLT	Regular Gasoline V-8	Four Wheel Drive	1,455 lbs	7,980 lbs
+4WD Quad Cab 140.5" Sport	Regular Gasoline V-8	Four Wheel Drive	1,477 lbs	8,000 lbs
+4WD Quad Cab 140.5" Laramie	Regular Gasoline V-6	Four Wheel Drive	1,531 lbs	4,270 lbs
+2WD Crew Cab 140.5" Rebel	Regular Gasoline V-8	Rear Wheel Drive	1,378 lbs	8,000 lbs
+2WD Crew Cab 149" Laramie	Regular Gasoline V-8	Rear Wheel Drive	1,490 lbs	8,030 lbs
+4WD Crew Cab 140.5" Sport	Regular Gasoline V-8	Four Wheel Drive	1,396 lbs	7,920 lbs
+4WD Crew Cab 140.5" Laramie	Regular Gasoline V-6	Four Wheel Drive	1,473 lbs	4,210 lbs
+4WD Crew Cab 140.5" Rebel	Regular Gasoline V-6	Four Wheel Drive	1,412 lbs	7,140 lbs
+4WD Crew Cab 149" Sport	Regular Gasoline V-8	Four Wheel Drive	1,362 lbs	7,890 lbs
+4WD Crew Cab 149" Laramie	Regular Gasoline V-8	Four Wheel Drive	1,283 lbs	7,830 lbs
+2WD Crew Cab 140.5" Longhorn Limited	Regular Gasoline V-8	Rear Wheel Drive	1,566 lbs	8,180 lbs
+2WD Crew Cab 140.5" Longhorn	Regular Gasoline V-8	Rear Wheel Drive	1,652 lbs	8,180 lbs
+2WD Crew Cab 149" Longhorn Limited	Regular Gasoline V-8	Rear Wheel Drive	1,299 lbs	7,910 lbs
+2WD Crew Cab 149" Longhorn	Regular Gasoline V-8	Rear Wheel Drive	1,385 lbs	7,910 lbs
+4WD Crew Cab 140.5" Longhorn Limited	Regular Gasoline V-8	Four Wheel Drive	1,152 lbs	7,760 lbs
+4WD Crew Cab 140.5" Longhorn	Regular Gasoline V-8	Four Wheel Drive	1,238 lbs	7,760 lbs
+4WD Crew Cab 149" Longhorn	Regular Gasoline V-8	Four Wheel Drive	1,198 lbs	7,720 lbs
+4WD Crew Cab 149" Longhorn Limited	Regular Gasoline V-8	Four Wheel Drive	1,112 lbs	7,720 lbs

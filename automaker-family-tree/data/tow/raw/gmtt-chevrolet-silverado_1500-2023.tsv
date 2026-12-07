@@ -1,0 +1,17 @@
+# source: cars-article
+# source name: Cars.com article
+# table: towing table
+# url: https://cars.com/articles/breaking-down-the-2023-chevrolet-silverado-1500s-towing-capacities-466262/
+# page_year: 2023
+# complete: no
+# basis: Max trailer weight per Cars.com article (prose, GM SAE J2807 ratings); only configurations named in the text.
+engine	cab	bed	drive	axle	trim	towing
+2.7L Turbo 4-cyl	Regular Cab	Long Bed	2WD	-	WT	9,500 lbs
+2.7L Turbo 4-cyl	Regular Cab	Long Bed	4WD	-	WT	9,300 lbs
+3.0L Duramax Turbo-Diesel I6	Crew Cab	Short Bed	2WD	-	-	13,300 lbs
+3.0L Duramax Turbo-Diesel I6	Double Cab	Standard Bed	2WD	-	-	13,300 lbs
+5.3L V8	Double Cab	Standard Bed	2WD	-	-	11,300 lbs
+5.3L V8	Crew Cab	Short Bed	2WD	-	-	11,300 lbs
+6.2L V8	Double Cab	Standard Bed	4WD	-	RST	13,300 lbs
+6.2L V8	Crew Cab	-	4WD	-	RST	13,200 lbs
+6.2L V8	Crew Cab	Short Bed	4WD	-	ZR2	8,800 lbs

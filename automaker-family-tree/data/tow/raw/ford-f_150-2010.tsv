@@ -1,0 +1,64 @@
+# source: cars.com
+# url: https://www.cars.com/research/ford-f_150-2010/
+# page_year: 2010
+# complete: yes
+title	engine	drivetrain	payload	towing
+2WD Reg Cab 126" XL	Gas V8	Rear Wheel Drive	1,757 lbs	N/A
+2WD Reg Cab 145" XL	Gas V8	Rear Wheel Drive	1,927 lbs	N/A
+2WD Reg Cab 145" XL w/Mid-Box Prep	Gas V8	Rear Wheel Drive	1,927 lbs	N/A
+2WD Reg Cab 126" STX	Gas V8	Rear Wheel Drive	1,757 lbs	N/A
+2WD SuperCab 145" XL	Gas V8	Rear Wheel Drive	1,652 lbs	N/A
+2WD SuperCab 163" XL w/Mid-Box Prep	Gas/Ethanol V8	Rear Wheel Drive	2,715 lbs	N/A
+2WD SuperCab 163" XL w/HD Payload Pkg	Gas/Ethanol V8	Rear Wheel Drive	2,715 lbs	N/A
+2WD Reg Cab 126" XLT	Gas V8	Rear Wheel Drive	1,757 lbs	N/A
+4WD Reg Cab 126" XL	Gas V8	Four Wheel Drive	1,849 lbs	N/A
+2WD Reg Cab 145" XLT w/Mid-Box Prep	Gas V8	Rear Wheel Drive	1,927 lbs	N/A
+2WD Reg Cab 145" XLT	Gas V8	Rear Wheel Drive	1,927 lbs	N/A
+4WD Reg Cab 145" XL	Gas V8	Four Wheel Drive	1,903 lbs	N/A
+4WD Reg Cab 145" XL w/Mid-Box Prep	Gas V8	Four Wheel Drive	1,903 lbs	N/A
+2WD SuperCab 145" STX	Gas V8	Rear Wheel Drive	1,652 lbs	N/A
+4WD Reg Cab 126" STX	Gas V8	Four Wheel Drive	1,849 lbs	N/A
+4WD SuperCab 145" XL	Gas V8	Four Wheel Drive	1,505 lbs	N/A
+2WD SuperCrew 145" XL	Gas V8	Rear Wheel Drive	1,663 lbs	N/A
+4WD SuperCab 163" XL w/HD Payload Pkg	Gas/Ethanol V8	Four Wheel Drive	2,411 lbs	N/A
+4WD SuperCab 163" XL w/Mid-Box Prep	Gas/Ethanol V8	Four Wheel Drive	2,411 lbs	N/A
+4WD Reg Cab 126" XLT	Gas V8	Four Wheel Drive	1,849 lbs	N/A
+2WD SuperCrew 157" XL	Gas V8	Rear Wheel Drive	1,830 lbs	N/A
+4WD Reg Cab 145" XLT w/Mid-Box Prep	Gas V8	Four Wheel Drive	1,903 lbs	N/A
+4WD Reg Cab 145" XLT	Gas V8	Four Wheel Drive	1,903 lbs	N/A
+2WD SuperCab 145" XLT	Gas V8	Rear Wheel Drive	1,652 lbs	N/A
+2WD SuperCab 163" XLT w/Mid-Box Prep	Gas/Ethanol V8	Rear Wheel Drive	2,715 lbs	N/A
+2WD SuperCab 163" XLT w/HD Payload Pkg	Gas/Ethanol V8	Rear Wheel Drive	2,715 lbs	N/A
+4WD SuperCab 145" STX	Gas V8	Four Wheel Drive	1,505 lbs	N/A
+2WD SuperCab 145" FX2 Sport	Gas V8	Rear Wheel Drive	1,652 lbs	N/A
+2WD SuperCrew 145" XLT	Gas V8	Rear Wheel Drive	1,663 lbs	N/A
+2WD SuperCrew 157" XLT	Gas V8	Rear Wheel Drive	1,830 lbs	N/A
+4WD SuperCab 145" XLT	Gas V8	Four Wheel Drive	1,505 lbs	N/A
+4WD SuperCab 163" XLT w/Mid-Box Prep	Gas/Ethanol V8	Four Wheel Drive	2,411 lbs	N/A
+4WD SuperCab 163" XLT w/HD Payload Pkg	Gas/Ethanol V8	Four Wheel Drive	2,411 lbs	N/A
+4WD SuperCrew 145" XL	Gas V8	Four Wheel Drive	1,678 lbs	N/A
+4WD SuperCrew 157" XL	Gas V8	Four Wheel Drive	1,539 lbs	N/A
+2WD SuperCab 145" Lariat	Gas/Ethanol V8	Rear Wheel Drive	1,652 lbs	N/A
+2WD SuperCrew 145" FX2 Sport	Gas V8	Rear Wheel Drive	1,663 lbs	N/A
+2WD SuperCrew 157" FX2 Sport	Gas V8	Rear Wheel Drive	1,830 lbs	N/A
+4WD SuperCrew 145" XLT	Gas V8	Four Wheel Drive	1,678 lbs	N/A
+4WD SuperCrew 157" XLT	Gas V8	Four Wheel Drive	1,539 lbs	N/A
+4WD SuperCab 145" FX4	Gas/Ethanol V8	Four Wheel Drive	1,505 lbs	N/A
+2WD SuperCrew 145" Lariat	Gas/Ethanol V8	Rear Wheel Drive	1,663 lbs	N/A
+2WD SuperCrew 157" Lariat	Gas/Ethanol V8	Rear Wheel Drive	1,830 lbs	N/A
+4WD SuperCab 145" Lariat	Gas/Ethanol V8	Four Wheel Drive	1,505 lbs	N/A
+4WD SuperCab 133" SVT Raptor	Gas/Ethanol V8	Four Wheel Drive	1,042 lbs	N/A
+4WD SuperCrew 145" FX4	Gas/Ethanol V8	Four Wheel Drive	1,678 lbs	N/A
+4WD SuperCrew 157" FX4	Gas/Ethanol V8	Four Wheel Drive	1,539 lbs	N/A
+4WD SuperCrew 145" Lariat	Gas/Ethanol V8	Four Wheel Drive	1,678 lbs	N/A
+4WD SuperCrew 157" Lariat	Gas/Ethanol V8	Four Wheel Drive	1,539 lbs	N/A
+2WD SuperCrew 145" King Ranch	Gas/Ethanol V8	Rear Wheel Drive	1,663 lbs	N/A
+2WD SuperCrew 157" King Ranch	Gas/Ethanol V8	Rear Wheel Drive	1,830 lbs	N/A
+2WD SuperCrew 145" Platinum	Gas/Ethanol V8	Rear Wheel Drive	1,663 lbs	N/A
+2WD SuperCrew 157" Platinum	Gas/Ethanol V8	Rear Wheel Drive	1,830 lbs	N/A
+2WD SuperCrew 145" Harley-Davidson	Gas/Ethanol V8	Rear Wheel Drive	1,158 lbs	N/A
+4WD SuperCrew 145" King Ranch	Gas/Ethanol V8	Four Wheel Drive	1,678 lbs	N/A
+4WD SuperCrew 157" King Ranch	Gas/Ethanol V8	Four Wheel Drive	1,539 lbs	N/A
+4WD SuperCrew 145" Platinum	Gas/Ethanol V8	Four Wheel Drive	1,678 lbs	N/A
+4WD SuperCrew 157" Platinum	Gas/Ethanol V8	Four Wheel Drive	1,539 lbs	N/A
+AWD SuperCrew 145" Harley-Davidson	Gas/Ethanol V8	All Wheel Drive	1,196 lbs	N/A

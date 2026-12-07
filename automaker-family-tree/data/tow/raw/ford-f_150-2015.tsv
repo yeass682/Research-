@@ -1,0 +1,61 @@
+# source: cars.com
+# url: https://www.cars.com/research/ford-f_150-2015/
+# page_year: 2015
+# complete: yes
+title	engine	drivetrain	payload	towing
+2WD Reg Cab 122.5" XL	Regular Gasoline V-6	Rear Wheel Drive	1,960 lbs	5,000 lbs
+2WD Reg Cab 141" XL	Regular Gasoline V-6	Rear Wheel Drive	1,946 lbs	5,000 lbs
+2WD Reg Cab 141" XL w/HD Payload Pkg	Regular Gasoline V-8	Rear Wheel Drive	3,390 lbs	5,000 lbs
+2WD SuperCab 145" XL	Regular Gasoline V-6	Rear Wheel Drive	1,729 lbs	5,000 lbs
+4WD Reg Cab 122.5" XL	Regular Gasoline V-6	Four Wheel Drive	1,741 lbs	7,500 lbs
+4WD Reg Cab 141" XL	Regular Gasoline V-6	Four Wheel Drive	1,715 lbs	7,400 lbs
+4WD Reg Cab 141" XL w/HD Payload Pkg	Regular Gasoline V-8	Four Wheel Drive	3,159 lbs	7,400 lbs
+2WD SuperCab 163" XL w/HD Payload Pkg	Regular Gasoline V-8	Rear Wheel Drive	3,005 lbs	7,600 lbs
+2WD SuperCab 163" XL	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,961 lbs	7,600 lbs
+2WD Reg Cab 122.5" XLT	Regular Gasoline V-6	Rear Wheel Drive	1,960 lbs	5,000 lbs
+2WD Reg Cab 141" XLT	Regular Gasoline V-6	Rear Wheel Drive	1,946 lbs	5,000 lbs
+2WD Reg Cab 141" XLT w/HD Payload Pkg	Regular Gasoline V-8	Rear Wheel Drive	3,690 lbs	5,000 lbs
+2WD SuperCrew 145" XL	Regular Gasoline V-6	Rear Wheel Drive	1,679 lbs	5,000 lbs
+4WD SuperCab 145" XL	Regular Gasoline V-6	Four Wheel Drive	1,713 lbs	7,200 lbs
+2WD SuperCrew 157" XL w/HD Payload Pkg	Regular Gasoline V-8	Rear Wheel Drive	2,942 lbs	7,600 lbs
+2WD SuperCrew 157" XL	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,748 lbs	7,600 lbs
+2WD SuperCab 145" XLT	Regular Gasoline V-6	Rear Wheel Drive	1,729 lbs	5,000 lbs
+4WD Reg Cab 122.5" XLT	Regular Gasoline V-6	Four Wheel Drive	1,741 lbs	7,500 lbs
+4WD Reg Cab 141" XLT	Regular Gasoline V-6	Four Wheel Drive	1,715 lbs	7,400 lbs
+4WD Reg Cab 141" XLT w/HD Payload Pkg	Regular Gasoline V-8	Four Wheel Drive	3,459 lbs	7,400 lbs
+2WD SuperCab 163" XLT w/HD Payload Pkg	Regular Gasoline V-8	Rear Wheel Drive	3,305 lbs	7,600 lbs
+2WD SuperCab 163" XLT	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,961 lbs	7,600 lbs
+4WD SuperCab 163" XL w/HD Payload Pkg	Regular Gasoline V-8	Four Wheel Drive	2,657 lbs	9,000 lbs
+4WD SuperCab 163" XL	Regular Gasoline V-8	Four Wheel Drive	2,113 lbs	9,000 lbs
+4WD SuperCrew 145" XL	Regular Gasoline V-6	Four Wheel Drive	1,654 lbs	7,100 lbs
+2WD SuperCrew 145" XLT	Regular Gasoline V-6	Rear Wheel Drive	1,679 lbs	5,000 lbs
+4WD SuperCab 145" XLT	Regular Gasoline V-6	Four Wheel Drive	1,713 lbs	7,200 lbs
+2WD SuperCrew 157" XLT	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,748 lbs	7,600 lbs
+2WD SuperCrew 157" XLT w/HD Payload Pkg	Regular Gasoline V-8	Rear Wheel Drive	3,242 lbs	7,600 lbs
+4WD SuperCrew 157" XL w/HD Payload Pkg	Regular Gasoline V-8	Four Wheel Drive	2,614 lbs	8,900 lbs
+4WD SuperCrew 157" XL	Regular Gasoline V-8	Four Wheel Drive	2,120 lbs	8,900 lbs
+2WD SuperCab 145" Lariat	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,787 lbs	7,600 lbs
+4WD SuperCab 163" XLT	Regular Gasoline V-8	Four Wheel Drive	2,113 lbs	9,000 lbs
+4WD SuperCab 163" XLT w/HD Payload Pkg	Regular Gasoline V-8	Four Wheel Drive	2,957 lbs	9,000 lbs
+2WD SuperCab 163" Lariat w/HD Payload Pkg	Regular Gasoline V-8	Rear Wheel Drive	3,305 lbs	7,600 lbs
+2WD SuperCab 163" Lariat	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,961 lbs	7,600 lbs
+4WD SuperCrew 145" XLT	Regular Gasoline V-6	Four Wheel Drive	1,654 lbs	7,100 lbs
+2WD SuperCrew 145" Lariat	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,687 lbs	7,600 lbs
+4WD SuperCrew 157" XLT w/HD Payload Pkg	Regular Gasoline V-8	Four Wheel Drive	2,914 lbs	8,900 lbs
+4WD SuperCrew 157" XLT	Regular Gasoline V-8	Four Wheel Drive	2,120 lbs	8,900 lbs
+2WD SuperCrew 157" Lariat w/HD Payload Pkg	Regular Gasoline V-8	Rear Wheel Drive	3,242 lbs	7,600 lbs
+2WD SuperCrew 157" Lariat	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,748 lbs	7,600 lbs
+4WD SuperCab 145" Lariat	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	1,797 lbs	7,600 lbs
+4WD SuperCab 163" Lariat w/HD Payload Pkg	Regular Gasoline V-8	Four Wheel Drive	2,957 lbs	9,000 lbs
+4WD SuperCab 163" Lariat	Regular Gasoline V-8	Four Wheel Drive	2,113 lbs	9,000 lbs
+4WD SuperCrew 145" Lariat	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	1,694 lbs	7,600 lbs
+4WD SuperCrew 157" Lariat	Regular Gasoline V-8	Four Wheel Drive	2,120 lbs	8,900 lbs
+4WD SuperCrew 157" Lariat w/HD Payload Pkg	Regular Gasoline V-8	Four Wheel Drive	2,914 lbs	8,900 lbs
+2WD SuperCrew 145" King Ranch	Regular Gasoline V-8	Rear Wheel Drive	2,178 lbs	9,100 lbs
+2WD SuperCrew 157" King Ranch	Regular Gasoline V-8	Rear Wheel Drive	2,286 lbs	9,100 lbs
+2WD SuperCrew 145" Platinum	Regular Gasoline V-8	Rear Wheel Drive	2,178 lbs	9,100 lbs
+2WD SuperCrew 157" Platinum	Regular Gasoline V-8	Rear Wheel Drive	2,286 lbs	9,100 lbs
+4WD SuperCrew 145" King Ranch	Regular Gasoline V-8	Four Wheel Drive	2,129 lbs	9,000 lbs
+4WD SuperCrew 157" King Ranch	Regular Gasoline V-8	Four Wheel Drive	2,120 lbs	8,900 lbs
+4WD SuperCrew 145" Platinum	Regular Gasoline V-8	Four Wheel Drive	2,129 lbs	9,000 lbs
+4WD SuperCrew 157" Platinum	Regular Gasoline V-8	Four Wheel Drive	2,120 lbs	8,900 lbs

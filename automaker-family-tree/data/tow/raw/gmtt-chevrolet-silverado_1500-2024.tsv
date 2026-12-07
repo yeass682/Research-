@@ -1,0 +1,15 @@
+# source: cars-article
+# source name: Cars.com article
+# table: towing table
+# url: https://www.cars.com/articles/2024-chevrolet-silverado-1500-renames-engine-option-adds-minor-revisions-464138/
+# page_year: 2024
+# complete: no
+# basis: Max tow by engine and drive as stated in one sentence of the Cars.com 2024 Silverado 1500 revisions article.
+engine	cab	bed	drive	axle	trim	towing
+2.7L Turbo 4-cyl	-	-	2WD	-	-	9,500 lbs
+2.7L Turbo 4-cyl	-	-	4WD	-	-	9,300 lbs
+5.3L V8	-	-	2WD	-	-	11,300 lbs
+5.3L V8	-	-	4WD	-	-	11,000 lbs
+6.2L V8	-	-	4WD	-	-	13,300 lbs
+3.0L Duramax Turbo-Diesel I6	-	-	2WD	-	-	13,300 lbs
+3.0L Duramax Turbo-Diesel I6	-	-	4WD	-	-	13,000 lbs

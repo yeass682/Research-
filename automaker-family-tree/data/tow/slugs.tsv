@@ -1,0 +1,9 @@
+# Raw-file name prefix -> site vehicle key. 'python3 tools/tow_build.py sync' registers every raw file named <prefix>-<year>.tsv in pages.tsv.
+prefix	key
+gmc-sierra_1500	gm|GMC|Sierra 1500
+chevrolet-silverado_1500	gm|Chevrolet|Silverado 1500
+ford-f_150	ford|Ford|F-150
+ram-1500	stellantis|Ram|1500
+dodge-ram_1500	stellantis|Ram|1500
+gmtt-gmc-sierra_1500	gm|GMC|Sierra 1500
+gmtt-chevrolet-silverado_1500	gm|Chevrolet|Silverado 1500

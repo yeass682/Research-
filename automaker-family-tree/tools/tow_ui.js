@@ -31,21 +31,22 @@
  const CABO=['Regular cab','Extended cab','SuperCab','Double cab','Quad Cab','King Cab','Access Cab','XtraCab','Crew cab','SuperCrew','CrewMax','Mega Cab',''];
  const DRO=['2WD','RWD','FWD','4WD','AWD',''];
  function yrs(t){const m=String(t).match(/(\d{4})(?:\s*[–-]\s*(\d{4}|now))?/);if(!m)return null;return [+m[1],m[2]?(m[2]==='now'?9999:+m[2]):+m[1]];}
- function groups(rows){const g=new Map();rows.forEach(r=>{const k=[r.c,r.b,r.d,r.x,r.w].join('|');if(!g.has(k))g.set(k,{c:r.c,b:r.b,d:r.d,x:r.x,w:r.w,t:[]});const t=r.t||'Base trim';if(!g.get(k).t.includes(t))g.get(k).t.push(t);});
+ function groups(rows){const g=new Map();rows.forEach(r=>{const k=[r.c,r.b,r.d,r.x,r.w].join('|');if(!g.has(k))g.set(k,{c:r.c,b:r.b,d:r.d,x:r.x,w:r.w,t:[]});const t=r.t||'';if(!g.get(k).t.includes(t))g.get(k).t.push(t);});
   return [...g.values()].sort((a,b)=>(CABO.indexOf(a.c)-CABO.indexOf(b.c))||String(a.b).localeCompare(String(b.b),'en',{numeric:true})||(DRO.indexOf(a.d)-DRO.indexOf(b.d))||((b.w||0)-(a.w||0)));}
  function li(g){const cfg=[g.c||'',g.b||'',g.d||''].filter(Boolean).join(' · ')+(g.x?' · chassis cab':'');
-  return '<li><span class="k">'+E(cfg||'Configuration not stated')+'<small>'+E(g.t.join(', '))+'</small></span><span class="v'+(g.w==null?' na':'')+'">'+(g.w==null?'not listed':LB(g.w))+'</span></li>';}
+  return '<li><span class="k">'+E(cfg||'Configuration not stated')+(g.t.filter(Boolean).length?'<small>'+E(g.t.filter(Boolean).join(', '))+'</small>':'')+'</span><span class="v'+(g.w==null?' na':'')+'">'+(g.w==null?'not listed':LB(g.w))+'</span></li>';}
  function blockHTML(y,blocks,eid){let h='',any=false;const notes=new Set();
   blocks.forEach(bl=>{const rows=bl.r.filter(r=>r.e.includes(eid));if(!rows.length)return;any=true;rows.forEach(r=>{if(r.n)notes.add(r.n);});
    const gs=groups(rows);const ws=rows.map(r=>r.w).filter(w=>w!=null);const lo=Math.min(...ws),hi=Math.max(...ws);
-   const src=bl.s==='kbb'?'KBB':'Cars.com';const what=bl.s==='kbb'?'spec table':'trim table';
+   const src=bl.sn||(bl.s==='kbb'?'KBB':'Cars.com');const what=bl.sw||(bl.s==='kbb'?'spec table':'trim table');
    h+=(h?'<div class="tc-sub">'+src+' '+what+'</div>':'');
    h+='<p class="tc-rng">'+(ws.length?'<b>'+(lo===hi?LB(lo):lo.toLocaleString('en-US')+'–'+LB(hi))+'</b> across '+gs.length+' configuration'+(gs.length===1?'':'s'):'No tow figure listed')+
-     ' · <a href="'+E(bl.u)+'" target="_blank" rel="noopener">'+src+' '+y+' '+what+'</a></p>';
+     ' · <a href="'+E(bl.u)+'" target="_blank" rel="noopener">'+(bl.s==='cars'||bl.s==='kbb'?src+' '+y+' '+what:src)+'</a></p>';
    const head=gs.slice(0,8),rest=gs.slice(8);
    h+='<ul>'+head.map(li).join('')+'</ul>';
    if(rest.length)h+='<details class="tc-more"><summary>Show '+rest.length+' more configuration'+(rest.length===1?'':'s')+'</summary><ul>'+rest.map(li).join('')+'</ul></details>';
-   if(bl.ok==='no')h+='<p class="tc-note">The copy of this table that was read stopped before its last rows.</p>';
+   if(bl.ok==='no')h+='<p class="tc-note">'+(bl.s==='cars'||bl.s==='kbb'?'The copy of this table that was read stopped before its last rows.':'The source gives figures only for the configurations it names; others aren\'t listed.')+'</p>';
+   if(bl.bn)h+='<p class="tc-note">'+E(bl.bn)+'</p>';
    if(bl.inf)h+='<p class="tc-note">KBB prints no column headers; trims are matched to columns from '+E(bl.inf)+'.</p>';});
   notes.forEach(n=>{const df=/^Sources differ:\s*/.test(n);h+='<p class="tc-note"><b>'+(df?'Differ:':'Note:')+'</b> '+E(n.replace(/^Sources differ:\s*/,''))+'</p>';});
   return any?'<h5>Towing by configuration · '+y+'</h5>'+h:'';}
@@ -62,7 +63,7 @@
      old.remove();}
     d.querySelectorAll(':scope>.tb-other').forEach(x=>x.remove());
     let html=blockHTML(y,blocks,eid);
-    if(!html){const srcs=[...new Set(blocks.map(b=>b.s==='kbb'?'KBB':'Cars.com'))].join(' or ');html='<h5>Towing by configuration · '+y+'</h5><p class="tc-note">'+srcs+' lists no '+y+' configuration with this engine.</p>';}
+    if(!html){const srcs=[...new Set(blocks.map(b=>b.sn||(b.s==='kbb'?'KBB':'Cars.com')))].join(' or ');html='<h5>Towing by configuration · '+y+'</h5><p class="tc-note">'+srcs+' lists no '+y+' configuration with this engine.</p>';}
     const el=document.createElement('div');el.className='tb tc';el.dataset.y=y;el.dataset.tc=String(y);el.innerHTML=html;
     const tr=targetRow(d,y);if(tr)tr.after(el);else d.append(el);if(keep)el.after(keep);
    }else{d.querySelectorAll(':scope>.tb.tc,:scope>.tb-other').forEach(x=>x.remove());const tb=d.querySelector(':scope>.tb:not(.tc):not(.tb-other)');if(!tb||tb.dataset.moved===String(y))return;const tr=targetRow(d,y);if(tr){tr.after(tb);}tb.dataset.moved=String(y);}
