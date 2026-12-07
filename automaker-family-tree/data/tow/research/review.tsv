@@ -20,3 +20,6 @@ gm|GMC|Sierra 1500	re:^200[0-6]$	re:6000					re:Denali|C3			map gm:lq9	Sierra De
 	2006	5300 V8					Hybrid			map gm:lm7	2004-07 Silverado/Sierra Hybrid: Vortec 5300 with a starter-generator
 gm|Chevrolet|Silverado 1500	2005	4800 V8 (Auto)	Regular Cab	Long Box	4WD	4.10				note	Sources differ: for the 4.8L automatic regular cab long box 4WD with the 4.10 axle, the 2005 Chevrolet manual prints 7,800 lb and the GMC manual 7,900 lb. Each truck shows its own manual's figure.
 gm|GMC|Sierra 1500	2005	4800 V8 (Auto)	Regular Cab	Long Box	4WD	4.10				note	Sources differ: for the 4.8L automatic regular cab long box 4WD with the 4.10 axle, the 2005 Chevrolet manual prints 7,800 lb and the GMC manual 7,900 lb. Each truck shows its own manual's figure.
+gm|GMC|Sierra 1500	2016	EcoTec3 5.3L V-8	Regular Cab	Long	2WD	3.42		9000		set 9800	The 2016 GMC guide prints 9800 (checked on the rendered page); the research read 9000
+gm|GMC|Sierra 1500	2017	EcoTec3 5.3L V-8	Regular Cab	Long	2WD	3.42		8800		drop	Unconfirmed: 1,000 lb below the 2017 Chevrolet guide and the 2016 GMC guide (9800); the GMC source couldn't be fetched
+gm|GMC|Sierra 1500	2017	EcoTec3 5.3L V-8	Regular Cab	Long	4WD	3.42		8500		drop	Unconfirmed: 1,000 lb below the 2017 Chevrolet guide and the 2016 GMC guide (9500); the GMC source couldn't be fetched

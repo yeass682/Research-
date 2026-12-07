@@ -64,3 +64,15 @@ PDF text axle column order garbled in GMC mirror		The GMC manual copy's text scr
 re:Chevrolet and GMC manuals differ for 4\.10 4800 V8 Auto			
 Automatic			automatic
 CK15753			GM model CK15753
+Factory ball-hitch chart	GMC trailering-guide chart for the Sierra 1500 (automatic transmission), by cab, box, drive and axle ratio, with Max Trailering Package and Denali rows.		
+re:Weight-distributing hitch and sway control required above (\d)(\d{3}) lb		Trailers over \1,\2 lb need a weight-distributing hitch and sway control.	
+SAE J2807	Ratings follow SAE J2807.		
+Chart footnote requires 8-speed automatic			needs the 8-speed automatic
+Max conventional hitch trailering	GMC brochure specifications: maximum conventional-hitch trailer weight by cab, box, drive, axle ratio and package.		
+Requires 20-inch wheels and tires			needs 20-inch wheels
+Fleet guide configuration maximum only	GM fleet guide: one maximum conventional trailer weight per cab, box and drive, with the engine and package it requires. Axle ratios aren't given.		
+Automatic transmission explicitly listed			automatic
+Manual transmission explicitly listed			manual transmission
+US retail availability unverified		The manual also lists the 4.3L with a manual transmission; U.S. sale of that version isn't confirmed.	
+cab/bed not specified in chart		This chart doesn't give cab or box.	
+re:(?:automatic transmission|Unusual published figure retained|verify against original chart|factory specifications|short bed only per cab availability|Conventional rating from chart footnote 6|Separate AT4 rating listed in footnote|axle not given|not full engine matrix|PDF pages? \d+(?:[–-]\d+)?|Page 9-10|Duplicate identical conventional entry in manual consolidated|manufacturer supplement mirror|screenshot unavailable, extracted table checked|Conventional only|3\.42 as printed in 2011 manual|2012 lists 3\.08 for 6500 lb)			

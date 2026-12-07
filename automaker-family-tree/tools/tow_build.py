@@ -191,9 +191,9 @@ def show_label(l):
 
 def bed_of(v):
     v = (v or '').strip()
-    m = re.match(r'^(Short|Standard|Long) (Box|Bed)$', v, re.I)
+    m = re.match(r'^(Short|Standard|Long)(?: (Box|Bed))?$', v, re.I)
     if m:
-        return m.group(1).capitalize() + ' ' + m.group(2).lower()
+        return m.group(1).capitalize() + ' ' + (m.group(2) or 'box').lower()
     if re.match(r'^(?:short wheel ?base|swb)$', v, re.I):
         return 'Short wheelbase'
     if re.match(r'^(?:long wheel ?base|lwb)$', v, re.I):
@@ -300,9 +300,11 @@ def collect_research(emap, data, problems, cover, only=None):
                 continue
             rv = reviewed(r)
             act = (rv or {}).get('action', '') or 'drop'
-            if rv and act != 'note' and not act.startswith('map '):
+            if rv and act != 'note' and not act.startswith(('map ', 'set ')):
                 held += 1
                 continue
+            if rv and act.startswith('set '):     # review.tsv corrects a misread figure (checked against the source)
+                tow = flt(act[4:])
             sx = next((x for rx, x in srcs if rx.search(r['source_name'])), {})
             if sx.get('basis') and sx['basis'] not in bases:
                 bases.append(sx['basis'])
