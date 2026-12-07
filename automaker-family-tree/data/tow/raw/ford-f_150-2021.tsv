@@ -1,0 +1,49 @@
+# source: cars.com
+# url: https://www.cars.com/research/ford-f_150-2021/
+# page_year: 2021
+# complete: yes
+title	engine	drivetrain	payload	towing
+XL 2WD Reg Cab 6.5' Box	Regular Gasoline V-6	Rear Wheel Drive	1,989 lbs	5,000 lbs
+XL 2WD Reg Cab 8' Box	Regular Gasoline V-6	Rear Wheel Drive	1,978 lbs	5,000 lbs
+XL 2WD SuperCab 6.5' Box	Regular Gasoline V-6	Rear Wheel Drive	1,905 lbs	5,000 lbs
+XL 4WD Reg Cab 6.5' Box	Regular Gasoline V-6	Four Wheel Drive	1,775 lbs	5,100 lbs
+XL 4WD Reg Cab 8' Box	Regular Gasoline V-6	Four Wheel Drive	1,962 lbs	8,200 lbs
+XL 2WD SuperCab 8' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,926 lbs	7,600 lbs
+XLT 2WD Reg Cab 6.5' Box	Regular Gasoline V-6	Rear Wheel Drive	1,989 lbs	5,000 lbs
+XLT 2WD Reg Cab 8' Box	Regular Gasoline V-6	Rear Wheel Drive	1,978 lbs	5,000 lbs
+XL 4WD SuperCab 6.5' Box	Regular Gasoline V-6	Four Wheel Drive	1,882 lbs	8,100 lbs
+XL 2WD SuperCrew 5.5' Box	Regular Gasoline V-6	Rear Wheel Drive	1,785 lbs	5,100 lbs
+XL 2WD SuperCrew 6.5' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,834 lbs	7,800 lbs
+XLT 2WD SuperCab 6.5' Box	Regular Gasoline V-6	Rear Wheel Drive	1,905 lbs	5,000 lbs
+XLT 4WD Reg Cab 6.5' Box	Regular Gasoline V-6	Four Wheel Drive	1,775 lbs	5,100 lbs
+XLT 4WD Reg Cab 8' Box	Regular Gasoline V-6	Four Wheel Drive	1,962 lbs	8,200 lbs
+XL 4WD SuperCab 8' Box	Regular Gasoline V-8	Four Wheel Drive	2,209 lbs	9,400 lbs
+XLT 2WD SuperCab 8' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,926 lbs	7,600 lbs
+XL 4WD SuperCrew 5.5' Box	Regular Gasoline V-6	Four Wheel Drive	1,765 lbs	8,200 lbs
+XLT 2WD SuperCrew 5.5' Box	Regular Gasoline V-6	Rear Wheel Drive	1,785 lbs	5,100 lbs
+XLT 4WD SuperCab 6.5' Box	Regular Gasoline V-6	Four Wheel Drive	1,882 lbs	8,100 lbs
+XLT 2WD SuperCrew 6.5' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,834 lbs	7,800 lbs
+XL 4WD SuperCrew 6.5' Box	Regular Gasoline V-8	Four Wheel Drive	2,136 lbs	9,300 lbs
+XLT 4WD SuperCrew 5.5' Box	Regular Gasoline V-6	Four Wheel Drive	1,765 lbs	8,200 lbs
+XLT 4WD SuperCab 8' Box	Regular Gasoline V-8	Four Wheel Drive	2,209 lbs	9,400 lbs
+LARIAT 2WD SuperCab 6.5' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,856 lbs	7,700 lbs
+LARIAT 2WD SuperCab 8' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,926 lbs	7,600 lbs
+XLT 4WD SuperCrew 6.5' Box	Regular Gasoline V-8	Four Wheel Drive	2,136 lbs	9,300 lbs
+LARIAT 2WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,816 lbs	7,700 lbs
+LARIAT 2WD SuperCrew 6.5' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,834 lbs	7,800 lbs
+LARIAT 4WD SuperCab 6.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	1,745 lbs	7,600 lbs
+Tremor 4WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	2,102 lbs	10,900 lbs
+LARIAT 4WD SuperCab 8' Box	Regular Gasoline V-8	Four Wheel Drive	2,209 lbs	9,400 lbs
+LARIAT 4WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	1,762 lbs	7,700 lbs
+LARIAT 4WD SuperCrew 6.5' Box	Regular Gasoline V-8	Four Wheel Drive	2,136 lbs	9,300 lbs
+King Ranch 2WD SuperCrew 5.5' Box	Regular Gasoline V-8	Rear Wheel Drive	2,139 lbs	9,700 lbs
+King Ranch 2WD SuperCrew 6.5' Box	Regular Gasoline V-8	Rear Wheel Drive	2,238 lbs	9,600 lbs
+Platinum 2WD SuperCrew 5.5' Box	Regular Gasoline V-8	Rear Wheel Drive	2,139 lbs	9,700 lbs
+Platinum 2WD SuperCrew 6.5' Box	Regular Gasoline V-8	Rear Wheel Drive	2,238 lbs	9,600 lbs
+King Ranch 4WD SuperCrew 5.5' Box	Regular Gasoline V-8	Four Wheel Drive	2,138 lbs	9,400 lbs
+King Ranch 4WD SuperCrew 6.5' Box	Regular Gasoline V-8	Four Wheel Drive	2,136 lbs	9,300 lbs
+Platinum 4WD SuperCrew 5.5' Box	Regular Gasoline V-8	Four Wheel Drive	2,138 lbs	9,400 lbs
+Platinum 4WD SuperCrew 6.5' Box	Regular Gasoline V-8	Four Wheel Drive	2,136 lbs	9,300 lbs
+Raptor 4WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	N/A	8,200 lbs
+Limited 2WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	2,054 lbs	11,200 lbs
+Limited 4WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	2,102 lbs	11,300 lbs

@@ -1,0 +1,36 @@
+# source: cars.com
+# url: https://www.cars.com/research/chevrolet-silverado_1500-2010/
+# page_year: 2010
+# complete: yes
+title	engine	drivetrain	payload	towing
+2WD Reg Cab 119.0" Work Truck	Gas V6	Rear Wheel Drive	1,956 lbs	9,200 lbs
+2WD Reg Cab 133.0" Work Truck	Gas V6	Rear Wheel Drive	1,818 lbs	10,000 lbs
+4WD Reg Cab 119.0" Work Truck	Gas V6	Four Wheel Drive	1,705 lbs	8,900 lbs
+4WD Reg Cab 133.0" Work Truck	Gas V6	Four Wheel Drive	1,565 lbs	9,800 lbs
+2WD Ext Cab 143.5" Work Truck	Gas V6	Rear Wheel Drive	1,475 lbs	9,700 lbs
+2WD Reg Cab 119.0" LT	Gas/Ethanol V8	Rear Wheel Drive	1,956 lbs	9,200 lbs
+2WD Reg Cab 133.0" LT	Gas/Ethanol V8	Rear Wheel Drive	1,818 lbs	10,000 lbs
+2WD Ext Cab 157.5" Work Truck	Gas/Ethanol V8	Rear Wheel Drive	1,636 lbs	9,500 lbs
+2WD Ext Cab 143.5" LS	Gas/Ethanol V8	Rear Wheel Drive	1,875 lbs	4,700 lbs
+2WD Ext Cab 143.5" LT	Gas/Ethanol V8	Rear Wheel Drive	1,475 lbs	10,700 lbs
+2WD Crew Cab 143.5" Work Truck	Gas/Ethanol V8	Rear Wheel Drive	1,690 lbs	10,600 lbs
+4WD Ext Cab 143.5" Work Truck	Gas/Ethanol V8	Four Wheel Drive	1,714 lbs	10,400 lbs
+4WD Reg Cab 119.0" LT	Gas/Ethanol V8	Four Wheel Drive	1,705 lbs	8,900 lbs
+4WD Reg Cab 133.0" LT	Gas/Ethanol V8	Four Wheel Drive	1,965 lbs	8,900 lbs
+2WD Ext Cab 157.5" LT	Gas/Ethanol V8	Rear Wheel Drive	1,636 lbs	9,500 lbs
+2WD Crew Cab 143.5" LS	Gas/Ethanol V8	Rear Wheel Drive	1,690 lbs	10,600 lbs
+4WD Ext Cab 157.5" Work Truck	Gas/Ethanol V8	Four Wheel Drive	1,491 lbs	9,300 lbs
+4WD Ext Cab 143.5" LS	Gas/Ethanol V8	Four Wheel Drive	1,714 lbs	5,500 lbs
+2WD Crew Cab 143.5" LT	Gas/Ethanol V8	Rear Wheel Drive	1,690 lbs	10,600 lbs
+4WD Ext Cab 143.5" LT	Gas/Ethanol V8	Four Wheel Drive	1,714 lbs	10,400 lbs
+4WD Crew Cab 143.5" Work Truck	Gas/Ethanol V8	Four Wheel Drive	1,655 lbs	10,400 lbs
+2WD Crew Cab 143.5" Xtra Fuel Economy	Gas/Ethanol V8	Rear Wheel Drive	1,590 lbs	5,700 lbs
+4WD Ext Cab 157.5" LT	Gas/Ethanol V8	Four Wheel Drive	1,491 lbs	9,300 lbs
+4WD Crew Cab 143.5" LS	Gas/Ethanol V8	Four Wheel Drive	1,655 lbs	5,500 lbs
+4WD Crew Cab 143.5" LT	Gas/Ethanol V8	Four Wheel Drive	1,655 lbs	10,400 lbs
+2WD Ext Cab 143.5" LTZ	Gas/Ethanol V8	Rear Wheel Drive	1,875 lbs	10,700 lbs
+2WD Ext Cab 157.5" LTZ	Gas/Ethanol V8	Rear Wheel Drive	1,636 lbs	9,500 lbs
+4WD Ext Cab 143.5" LTZ	Gas/Ethanol V8	Four Wheel Drive	1,714 lbs	10,400 lbs
+2WD Crew Cab 143.5" LTZ	Gas/Ethanol V8	Rear Wheel Drive	1,690 lbs	10,600 lbs
+4WD Ext Cab 157.5" LTZ	Gas/Ethanol V8	Four Wheel Drive	1,491 lbs	9,300 lbs
+4WD Crew Cab 143.5" LTZ	Gas/Ethanol V8	Four Wheel Drive	1,655 lbs	10,400 lbs

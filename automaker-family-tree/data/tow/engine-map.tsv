@@ -1,0 +1,21 @@
+# Which site engine card(s) each source engine label means. years: 2021 or 2019-2021. engines: site ids (header [data-xe]) joined with |.
+# source: cars (default) or kbb. note: shown under the list whenever a row from this label is shown.
+key	years	source	label	engines	note
+gm|GMC|Sierra 1500	2021	cars	Gas V6	gm:lv3	
+gm|GMC|Sierra 1500	2021	cars	Gas I4	gm:l3b	
+gm|GMC|Sierra 1500	2021	cars	Gas V8	gm:l84|gm:l87	Cars.com labels this engine only 'Gas V8' and does not say whether a trim has the 5.3 L or the 6.2 L, so the row is shown under both.
+gm|GMC|Sierra 1500	2021	cars	Diesel I6	gm:lm2	
+gm|GMC|Sierra 1500	2021	kbb	V8, EcoTec3, 5.3 Liter	gm:l84	Sources differ: KBB lists the base Sierra crew cab with the 5.3 L V8 (9,400 lb), while Cars.com lists the base trim with the V6 (9,400 lb for the 4WD crew cab).
+gm|GMC|Sierra 1500	2021	kbb	V8, EcoTec3, DFM, 5.3 Liter	gm:l84	
+gm|GMC|Sierra 1500	2021	kbb	4-Cyl, Turbo, 2.7 Liter	gm:l3b	
+gm|GMC|Sierra 1500	2021	kbb	6-Cyl, Turbo Diesel, 3.0 Liter	gm:lm2	
+gm|Chevrolet|Silverado 1500	2021	cars	Gas V6	gm:lv3	
+gm|Chevrolet|Silverado 1500	2021	cars	Turbocharged Gas I4	gm:l3b	
+gm|Chevrolet|Silverado 1500	2021	cars	Gas V8	gm:l84|gm:l82|gm:l87	Cars.com labels this engine only 'Gas V8' and does not say whether a trim has the 5.3 L or the 6.2 L, so the row is shown under both.
+ford|Ford|F-150	2021	cars	Regular Gasoline V-6	ford:cyclone33	
+ford|Ford|F-150	2021	cars	Twin Turbo Regular Gasoline V-6	ford:eb27|ford:eb35	Cars.com labels both EcoBoost V6s 'Twin Turbo Regular Gasoline V-6' and does not say which one each trim has, so the row is shown under both.
+ford|Ford|F-150	2021	cars	Regular Gasoline V-8	ford:coyote	
+stellantis|Ram|1500	2021	cars	Gas/Electric V-6	stellantis:ram36etorque	
+stellantis|Ram|1500	2021	cars	Intercooled Turbo Diesel V-6	stellantis:eco30gen3	
+stellantis|Ram|1500	2021	cars	Regular Gasoline V-8	stellantis:hemi57|stellantis:ram57etorque	Cars.com labels this engine only 'Regular Gasoline V-8' and does not say whether it has eTorque, so the row is shown under both 5.7 HEMI cards.
+stellantis|Ram|1500	2021	cars	Intercooled Supercharger Premium Gasoline V-8	stellantis:hell	

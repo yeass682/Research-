@@ -1,0 +1,7 @@
+# Which vehicle (site key gid|brand|model) and model year each raw file belongs to. cab = cab name for KBB pages (one cab per page).
+file	key	year	cab
+gmc-sierra_1500-2021.tsv	gm|GMC|Sierra 1500	2021	
+kbb-gmc-sierra-1500-crew-cab-2021.tsv	gm|GMC|Sierra 1500	2021	Crew cab
+chevrolet-silverado_1500-2021.tsv	gm|Chevrolet|Silverado 1500	2021	
+ford-f_150-2021.tsv	ford|Ford|F-150	2021	
+ram-1500-2021.tsv	stellantis|Ram|1500	2021	
