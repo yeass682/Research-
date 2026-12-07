@@ -1,0 +1,49 @@
+# source: cars.com
+# url: https://www.cars.com/research/ford-f_150-2018/
+# page_year: 2018
+# complete: yes
+title	engine	drivetrain	payload	towing
+XL 2WD Reg Cab 6.5' Box	Regular Gasoline V-6	Rear Wheel Drive	2,031 lbs	5,000 lbs
+XL 2WD Reg Cab 8' Box	Regular Gasoline V-6	Rear Wheel Drive	1,993 lbs	5,000 lbs
+XL 2WD SuperCab 6.5' Box	Regular Gasoline V-6	Rear Wheel Drive	1,885 lbs	5,000 lbs
+XL 4WD Reg Cab 6.5' Box	Regular Gasoline V-6	Four Wheel Drive	1,790 lbs	5,000 lbs
+XL 4WD Reg Cab 8' Box	Regular Gasoline V-6	Four Wheel Drive	1,972 lbs	5,000 lbs
+XL 2WD SuperCab 8' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,856 lbs	5,000 lbs
+XLT 2WD Reg Cab 6.5' Box	Regular Gasoline V-6	Rear Wheel Drive	2,031 lbs	5,000 lbs
+XLT 2WD Reg Cab 8' Box	Regular Gasoline V-6	Rear Wheel Drive	1,993 lbs	5,000 lbs
+XL 2WD SuperCrew 5.5' Box	Regular Gasoline V-6	Rear Wheel Drive	1,751 lbs	5,000 lbs
+XL 4WD SuperCab 6.5' Box	Regular Gasoline V-6	Four Wheel Drive	1,832 lbs	5,000 lbs
+XL 2WD SuperCrew 6.5' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,873 lbs	5,000 lbs
+XLT 2WD SuperCab 6.5' Box	Regular Gasoline V-6	Rear Wheel Drive	1,885 lbs	5,000 lbs
+XLT 4WD Reg Cab 6.5' Box	Regular Gasoline V-6	Four Wheel Drive	1,790 lbs	5,000 lbs
+XLT 4WD Reg Cab 8' Box	Regular Gasoline V-6	Four Wheel Drive	1,972 lbs	5,000 lbs
+XL 4WD SuperCab 8' Box	Regular Gasoline V-8	Four Wheel Drive	2,071 lbs	7,000 lbs
+XLT 2WD SuperCab 8' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,856 lbs	5,000 lbs
+XL 4WD SuperCrew 5.5' Box	Regular Gasoline V-6	Four Wheel Drive	1,731 lbs	5,000 lbs
+XLT 2WD SuperCrew 5.5' Box	Regular Gasoline V-6	Rear Wheel Drive	1,751 lbs	5,000 lbs
+XLT 4WD SuperCab 6.5' Box	Regular Gasoline V-6	Four Wheel Drive	1,832 lbs	5,000 lbs
+XLT 2WD SuperCrew 6.5' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,873 lbs	5,000 lbs
+XL 4WD SuperCrew 6.5' Box	Regular Gasoline V-8	Four Wheel Drive	2,138 lbs	7,000 lbs
+LARIAT 2WD SuperCab 6.5' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,905 lbs	5,000 lbs
+LARIAT 2WD SuperCab 8' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,856 lbs	5,000 lbs
+XLT 4WD SuperCab 8' Box	Regular Gasoline V-8	Four Wheel Drive	2,071 lbs	7,000 lbs
+XLT 4WD SuperCrew 5.5' Box	Regular Gasoline V-6	Four Wheel Drive	1,731 lbs	5,000 lbs
+LARIAT 2WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,758 lbs	5,000 lbs
+LARIAT 2WD SuperCrew 6.5' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,873 lbs	5,000 lbs
+XLT 4WD SuperCrew 6.5' Box	Regular Gasoline V-8	Four Wheel Drive	2,138 lbs	7,000 lbs
+LARIAT 4WD SuperCab 6.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	1,695 lbs	5,000 lbs
+LARIAT 4WD SuperCab 8' Box	Regular Gasoline V-8	Four Wheel Drive	2,071 lbs	7,000 lbs
+LARIAT 4WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	1,742 lbs	5,000 lbs
+LARIAT 4WD SuperCrew 6.5' Box	Regular Gasoline V-8	Four Wheel Drive	2,138 lbs	7,000 lbs
+Raptor 4WD SuperCab 5.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	N/A	6,000 lbs
+King Ranch 2WD SuperCrew 5.5' Box	Regular Gasoline V-8	Rear Wheel Drive	2,212 lbs	7,000 lbs
+King Ranch 2WD SuperCrew 6.5' Box	Regular Gasoline V-8	Rear Wheel Drive	2,311 lbs	7,000 lbs
+Raptor 4WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	N/A	8,000 lbs
+Platinum 2WD SuperCrew 5.5' Box	Regular Gasoline V-8	Rear Wheel Drive	2,212 lbs	7,000 lbs
+Platinum 2WD SuperCrew 6.5' Box	Regular Gasoline V-8	Rear Wheel Drive	2,311 lbs	7,000 lbs
+King Ranch 4WD SuperCrew 5.5' Box	Regular Gasoline V-8	Four Wheel Drive	2,133 lbs	7,000 lbs
+King Ranch 4WD SuperCrew 6.5' Box	Regular Gasoline V-8	Four Wheel Drive	2,138 lbs	7,000 lbs
+Platinum 4WD SuperCrew 5.5' Box	Regular Gasoline V-8	Four Wheel Drive	2,133 lbs	7,000 lbs
+Platinum 4WD SuperCrew 6.5' Box	Regular Gasoline V-8	Four Wheel Drive	2,138 lbs	7,000 lbs
+Limited 2WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,747 lbs	7,000 lbs
+Limited 4WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	1,485 lbs	7,000 lbs

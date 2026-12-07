@@ -1,0 +1,39 @@
+# source: cars.com
+# url: https://www.cars.com/research/ram-1500-2023/
+# page_year: 2023
+# complete: yes
+title	engine	drivetrain	payload	towing
+Tradesman 4x2 Quad Cab 6'4" Box	Gas/Electric V-6	Rear Wheel Drive	2,335 lbs	7,740 lbs
+HFE 4x2 Quad Cab 6'4" Box	Gas/Electric V-6	Rear Wheel Drive	1,239 lbs	6,760 lbs
+Tradesman 4x2 Crew Cab 5'7" Box	Gas/Electric V-6	Rear Wheel Drive	2,025 lbs	6,490 lbs
+Tradesman 4x4 Quad Cab 6'4" Box	Gas/Electric V-6	Four Wheel Drive	1,837 lbs	6,530 lbs
+Big Horn 4x2 Quad Cab 6'4" Box	Gas/Electric V-6	Rear Wheel Drive	2,021 lbs	6,750 lbs
+Lone Star 4x2 Quad Cab 6'4" Box	Gas/Electric V-6	Rear Wheel Drive	2,021 lbs	6,750 lbs
+Tradesman 4x2 Crew Cab 6'4" Box	Gas/Electric V-8	Rear Wheel Drive	1,717 lbs	8,230 lbs
+Tradesman 4x4 Crew Cab 5'7" Box	Gas/Electric V-6	Four Wheel Drive	1,846 lbs	6,370 lbs
+Big Horn 4x2 Crew Cab 5'7" Box	Gas/Electric V-6	Rear Wheel Drive	2,004 lbs	6,640 lbs
+Lone Star 4x2 Crew Cab 5'7" Box	Gas/Electric V-6	Rear Wheel Drive	2,004 lbs	6,640 lbs
+Big Horn 4x4 Quad Cab 6'4" Box	Gas/Electric V-6	Four Wheel Drive	1,809 lbs	6,540 lbs
+Lone Star 4x4 Quad Cab 6'4" Box	Gas/Electric V-6	Four Wheel Drive	1,809 lbs	6,540 lbs
+Tradesman 4x4 Crew Cab 6'4" Box	Gas/Electric V-8	Four Wheel Drive	1,748 lbs	7,810 lbs
+Big Horn 4x2 Crew Cab 6'4" Box	Gas/Electric V-8	Rear Wheel Drive	1,687 lbs	8,320 lbs
+Lone Star 4x2 Crew Cab 6'4" Box	Gas/Electric V-8	Rear Wheel Drive	1,687 lbs	8,320 lbs
+Big Horn 4x4 Crew Cab 5'7" Box	Gas/Electric V-6	Four Wheel Drive	1,815 lbs	6,450 lbs
+Lone Star 4x4 Crew Cab 5'7" Box	Gas/Electric V-6	Four Wheel Drive	1,815 lbs	6,450 lbs
+Big Horn 4x4 Crew Cab 6'4" Box	Gas/Electric V-8	Four Wheel Drive	1,691 lbs	8,130 lbs
+Lone Star 4x4 Crew Cab 6'4" Box	Gas/Electric V-8	Four Wheel Drive	1,691 lbs	8,130 lbs
+Laramie 4x2 Crew Cab 5'7" Box	Gas/Electric V-6	Rear Wheel Drive	1,891 lbs	6,530 lbs
+Rebel 4x2 Crew Cab 5'7" Box	Gas/Electric V-6	Rear Wheel Drive	1,799 lbs	7,430 lbs
+Laramie 4x2 Crew Cab 6'4" Box	Gas/Electric V-8	Rear Wheel Drive	1,600 lbs	8,230 lbs
+Laramie 4x4 Crew Cab 5'7" Box	Gas/Electric V-6	Four Wheel Drive	1,716 lbs	6,350 lbs
+Rebel 4x4 Crew Cab 5'7" Box	Gas/Electric V-6	Four Wheel Drive	1,580 lbs	7,210 lbs
+Longhorn 4x2 Crew Cab 5'7" Box	Gas/Electric V-6	Rear Wheel Drive	1,701 lbs	6,340 lbs
+Laramie 4x4 Crew Cab 6'4" Box	Gas/Electric V-8	Four Wheel Drive	1,614 lbs	8,050 lbs
+Longhorn 4x2 Crew Cab 6'4" Box	Gas/Electric V-8	Rear Wheel Drive	1,431 lbs	8,060 lbs
+Longhorn 4x4 Crew Cab 5'7" Box	Gas/Electric V-6	Four Wheel Drive	1,548 lbs	6,180 lbs
+Limited 4x2 Crew Cab 5'7" Box	Regular Gasoline V-8	Rear Wheel Drive	1,558 lbs	8,190 lbs
+Limited 4x2 Crew Cab 6'4" Box	Gas/Electric V-8	Rear Wheel Drive	1,389 lbs	8,020 lbs
+Longhorn 4x4 Crew Cab 6'4" Box	Gas/Electric V-8	Four Wheel Drive	1,434 lbs	7,870 lbs
+Limited 4x4 Crew Cab 5'7" Box	Gas/Electric V-8	Four Wheel Drive	1,493 lbs	7,930 lbs
+Limited 4x4 Crew Cab 6'4" Box	Gas/Electric V-8	Four Wheel Drive	1,459 lbs	7,890 lbs
+TRX 4x4 Crew Cab 5'7" Box	Intercooled Supercharger Premium Gasoline V-8	Four Wheel Drive	1,361 lbs	8,100 lbs

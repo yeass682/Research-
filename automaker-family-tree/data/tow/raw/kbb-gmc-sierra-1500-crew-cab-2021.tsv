@@ -1,0 +1,19 @@
+# source: kbb
+# url: https://www.kbb.com/gmc/sierra-1500-crew-cab/2021/specs/
+# page_year: 2021
+# complete: yes
+# trim mapping inferred from photo carousel order (12 images, "Sierra 1500 Crew Cab <trim>"; same order as FAQ trim list); page does not label table columns. Bed-length cells agree with the mapped trim names in all 12 columns.
+# payload from overview "Payload" row; drivetrain from Mechanical table; bed_length from Dimensions table
+col	trim_guess	engine	drivetrain	bed_length	towing	payload
+1	Pickup 4D 6 1/2 ft	V8, EcoTec3, 5.3 Liter	4WD	6.5 feet	9,400 lbs	2,020 pounds
+2	SLE Pickup 4D 5 3/4 ft	4-Cyl, Turbo, 2.7 Liter	4WD	5.75 feet	10,900 lbs	2,040 pounds
+3	Pickup 4D 5 3/4 ft	V8, EcoTec3, 5.3 Liter	4WD	5.75 feet	9,400 lbs	2,010 pounds
+4	Elevation Pickup 4D 6 1/2 ft	4-Cyl, Turbo, 2.7 Liter	4WD	6.5 feet	10,900 lbs	2,000 pounds
+5	Elevation Pickup 4D 5 3/4 ft	4-Cyl, Turbo, 2.7 Liter	4WD	5.75 feet	10,900 lbs	2,040 pounds
+6	SLE Pickup 4D 6 1/2 ft	4-Cyl, Turbo, 2.7 Liter	4WD	6.5 feet	10,900 lbs	2,000 pounds
+7	SLT Pickup 4D 5 3/4 ft	V8, EcoTec3, DFM, 5.3 Liter	4WD	5.75 feet	11,700 lbs	2,030 pounds
+8	AT4 Pickup 4D 6 1/2 ft	6-Cyl, Turbo Diesel, 3.0 Liter	4WD	6.5 feet	9,100 lbs	1,770 pounds
+9	AT4 Pickup 4D 5 3/4 ft	V8, EcoTec3, DFM, 5.3 Liter	4WD	5.75 feet	9,200 lbs	2,030 pounds
+10	SLT Pickup 4D 6 1/2 ft	V8, EcoTec3, DFM, 5.3 Liter	4WD	6.5 feet	11,800 lbs	1,980 pounds
+11	Denali Pickup 4D 5 3/4 ft	V8, EcoTec3, DFM, 5.3 Liter	4WD	5.75 feet	9,200 lbs	2,030 pounds
+12	Denali Pickup 4D 6 1/2 ft	V8, EcoTec3, DFM, 5.3 Liter	4WD	6.5 feet	9,100 lbs	1,980 pounds

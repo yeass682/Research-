@@ -1,0 +1,39 @@
+# source: cars.com
+# url: https://www.cars.com/research/dodge-ram_1500-2010/
+# page_year: 2010
+# complete: yes
+title	engine	drivetrain	payload	towing
+2WD Reg Cab 120.5" ST	Gas V6	Rear Wheel Drive	1,506 lbs	N/A
+2WD Reg Cab 140.5" ST	Gas V6	Rear Wheel Drive	1,923 lbs	N/A
+2WD Quad Cab 140.5" ST	Gas V6	Rear Wheel Drive	1,809 lbs	N/A
+2WD Reg Cab 120.5" R/T	Gas V8	Rear Wheel Drive	1,327 lbs	N/A
+2WD Reg Cab 120.5" SLT	Gas/Ethanol V8	Rear Wheel Drive	1,368 lbs	N/A
+2WD Reg Cab 120.5" TRX	Gas/Ethanol V8	Rear Wheel Drive	1,325 lbs	N/A
+4WD Reg Cab 120.5" ST	Gas/Ethanol V8	Four Wheel Drive	1,475 lbs	N/A
+2WD Reg Cab 140.5" TRX	Gas/Ethanol V8	Rear Wheel Drive	1,743 lbs	N/A
+2WD Reg Cab 140.5" SLT	Gas/Ethanol V8	Rear Wheel Drive	1,786 lbs	N/A
+4WD Reg Cab 140.5" ST	Gas/Ethanol V8	Four Wheel Drive	1,570 lbs	N/A
+4WD Reg Cab 120.5" SLT	Gas/Ethanol V8	Four Wheel Drive	1,550 lbs	N/A
+4WD Reg Cab 120.5" TRX	Gas/Ethanol V8	Four Wheel Drive	1,519 lbs	N/A
+4WD Reg Cab 120.5" Sport	Gas V8	Four Wheel Drive	1,428 lbs	N/A
+2WD Crew Cab 140.5" ST	Gas/Ethanol V8	Rear Wheel Drive	1,715 lbs	N/A
+4WD Reg Cab 140.5" SLT	Gas/Ethanol V8	Four Wheel Drive	1,579 lbs	N/A
+4WD Reg Cab 140.5" TRX	Gas/Ethanol V8	Four Wheel Drive	1,536 lbs	N/A
+2WD Quad Cab 140.5" SLT	Gas/Ethanol V8	Rear Wheel Drive	1,652 lbs	N/A
+2WD Quad Cab 140.5" Sport	Gas V8	Rear Wheel Drive	1,572 lbs	N/A
+2WD Quad Cab 140.5" TRX	Gas/Ethanol V8	Rear Wheel Drive	1,609 lbs	N/A
+4WD Quad Cab 140.5" ST	Gas/Ethanol V8	Four Wheel Drive	1,519 lbs	N/A
+2WD Crew Cab 140.5" SLT	Gas/Ethanol V8	Rear Wheel Drive	1,712 lbs	N/A
+2WD Crew Cab 140.5" Sport	Gas V8	Rear Wheel Drive	1,627 lbs	N/A
+2WD Crew Cab 140.5" TRX	Gas/Ethanol V8	Rear Wheel Drive	1,683 lbs	N/A
+4WD Crew Cab 140.5" ST	Gas/Ethanol V8	Four Wheel Drive	1,496 lbs	N/A
+4WD Quad Cab 140.5" SLT	Gas/Ethanol V8	Four Wheel Drive	1,452 lbs	N/A
+4WD Quad Cab 140.5" Sport	Gas V8	Four Wheel Drive	1,326 lbs	N/A
+4WD Quad Cab 140.5" TRX	Gas/Ethanol V8	Four Wheel Drive	1,410 lbs	N/A
+4WD Crew Cab 140.5" SLT	Gas/Ethanol V8	Four Wheel Drive	1,492 lbs	N/A
+4WD Crew Cab 140.5" Sport	Gas V8	Four Wheel Drive	1,407 lbs	N/A
+4WD Crew Cab 140.5" TRX	Gas/Ethanol V8	Four Wheel Drive	1,463 lbs	N/A
+2WD Quad Cab 140.5" Laramie	Gas V8	Rear Wheel Drive	1,438 lbs	N/A
+2WD Crew Cab 140.5" Laramie	Gas V8	Rear Wheel Drive	1,469 lbs	N/A
+4WD Quad Cab 140.5" Laramie	Gas V8	Four Wheel Drive	1,211 lbs	N/A
+4WD Crew Cab 140.5" Laramie	Gas V8	Four Wheel Drive	1,265 lbs	N/A

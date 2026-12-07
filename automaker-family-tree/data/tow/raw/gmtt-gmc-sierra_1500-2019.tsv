@@ -1,0 +1,51 @@
+# source: gm-chart
+# source name: GM trailering chart (Canada)
+# table: towing table
+# url: https://d3959jhrahzb4k.cloudfront.net/wp-content/uploads/2020/12/29175113/2019-GMC-New-1500-Pickup-Trailering-Chart.pdf
+# page_year: 2019
+# model codes: the chart names each truck only by GM model code; C = 2WD, K = 4WD
+# complete: yes
+# basis: 2019 GMC All-New Sierra/Denali 1500 Trailering Specs (Canada), published April 10, 2020; automatic transmission, ball hitch, max trailer weight lbs, standard-equipped vehicle; cab column holds GM model code as printed (T=GMC, C=2WD, K=4WD); 3.42/3.73 rows other than base need Max Trailering Package (NHT); AT4 rows from footnotes.
+engine	cab	bed	drive	axle	trim	towing
+4.3L EcoTec3 V6	TC10543	-	2WD	3.42	-	7,700 lbs
+2.7L Turbo	TC10543	-	2WD	3.42	-	6,900 lbs
+5.3L EcoTec3 V8 (L82)	TC10543	-	2WD	3.42	-	9,800 lbs
+5.3L EcoTec3 V8 (L84)	TC10543	-	2WD	3.23	-	9,600 lbs
+5.3L EcoTec3 V8 (L84)	TC10543	-	2WD	3.42	-	11,400 lbs
+4.3L EcoTec3 V6	TK10543	-	4WD	3.42	-	7,500 lbs
+2.7L Turbo	TK10543	-	4WD	3.42	-	6,600 lbs
+5.3L EcoTec3 V8 (L82)	TK10543	-	4WD	3.42	-	9,600 lbs
+5.3L EcoTec3 V8 (L84)	TK10543	-	4WD	3.23	-	9,400 lbs
+6.2L EcoTec3 V8	TK10543	-	4WD	3.23	-	9,300 lbs
+5.3L EcoTec3 V8 (L84)	TK10543	-	4WD	3.42	-	11,200 lbs
+6.2L EcoTec3 V8	TK10543	-	4WD	3.42	-	12,100 lbs
+4.3L EcoTec3 V6	TC10743	-	2WD	3.42	-	7,600 lbs
+2.7L Turbo	TC10743	-	2WD	3.42	-	6,800 lbs
+5.3L EcoTec3 V8 (L82)	TC10743	-	2WD	3.42	-	9,800 lbs
+5.3L EcoTec3 V8 (L84)	TC10743	-	2WD	3.23	-	9,600 lbs
+5.3L EcoTec3 V8 (L84)	TC10743	-	2WD	3.42	-	11,300 lbs
+4.3L EcoTec3 V6	TK10743	-	4WD	3.42	-	7,400 lbs
+2.7L Turbo	TK10743	-	4WD	3.42	-	6,500 lbs
+5.3L EcoTec3 V8 (L82)	TK10743	-	4WD	3.42	-	9,600 lbs
+5.3L EcoTec3 V8 (L84)	TK10743	-	4WD	3.23	-	9,400 lbs
+6.2L EcoTec3 V8	TK10743	-	4WD	3.23	-	9,100 lbs
+5.3L EcoTec3 V8 (L84)	TK10743	-	4WD	3.42	-	11,100 lbs
+6.2L EcoTec3 V8	TK10743	-	4WD	3.42	-	12,000 lbs
+5.3L EcoTec3 V8 (L84)	TK10743	-	4WD	3.23	AT4	9,300 lbs
+6.2L EcoTec3 V8	TK10743	-	4WD	3.23	AT4	9,200 lbs
+4.3L EcoTec3 V6	TC10753	-	2WD	3.42	-	7,700 lbs
+2.7L Turbo	TC10753	-	2WD	3.42	-	6,900 lbs
+5.3L EcoTec3 V8 (L82)	TC10753	-	2WD	3.42	-	9,900 lbs
+5.3L EcoTec3 V8 (L84)	TC10753	-	2WD	3.23	-	9,700 lbs
+5.3L EcoTec3 V8 (L84)	TC10753	-	2WD	3.42	-	11,300 lbs
+4.3L EcoTec3 V6	TK10753	-	4WD	3.42	-	7,500 lbs
+2.7L Turbo	TK10753	-	4WD	3.42	-	6,600 lbs
+5.3L EcoTec3 V8 (L82)	TK10753	-	4WD	3.42	-	9,700 lbs
+5.3L EcoTec3 V8 (L84)	TK10753	-	4WD	3.23	-	9,400 lbs
+6.2L EcoTec3 V8	TK10753	-	4WD	3.23	-	9,300 lbs
+5.3L EcoTec3 V8 (L84)	TK10753	-	4WD	3.42	-	11,200 lbs
+6.2L EcoTec3 V8	TK10753	-	4WD	3.42	-	12,200 lbs
+4.3L EcoTec3 V6	TC10903	-	2WD	3.42	-	7,900 lbs
+5.3L EcoTec3 V8 (L82)	TC10903	-	2WD	3.42	-	10,000 lbs
+4.3L EcoTec3 V6	TK10903	-	4WD	3.42	-	7,700 lbs
+5.3L EcoTec3 V8 (L82)	TK10903	-	4WD	3.42	-	9,800 lbs

@@ -1,0 +1,35 @@
+# source: cars.com
+# url: https://www.cars.com/research/gmc-sierra_1500-2014/
+# page_year: 2014
+# complete: yes
+title	engine	drivetrain	payload	towing
+2WD Reg Cab 119.0"	Gas/Ethanol V6	Rear Wheel Drive	N/A	9,300 lbs
+2WD Reg Cab 133.0"	Gas/Ethanol V6	Rear Wheel Drive	N/A	10,200 lbs
+4WD Reg Cab 119.0"	Gas/Ethanol V6	Four Wheel Drive	N/A	9,100 lbs
+2WD Double Cab 143.5"	Gas/Ethanol V6	Rear Wheel Drive	N/A	9,900 lbs
+4WD Reg Cab 133.0"	Gas/Ethanol V6	Four Wheel Drive	N/A	9,900 lbs
+2WD Reg Cab 119.0" SLE	Gas/Ethanol V6	Rear Wheel Drive	N/A	9,300 lbs
+2WD Reg Cab 133.0" SLE	Gas/Ethanol V6	Rear Wheel Drive	N/A	10,200 lbs
+4WD Double Cab 143.5"	Gas/Ethanol V6	Four Wheel Drive	N/A	9,600 lbs
+2WD Crew Cab 143.5"	Gas/Ethanol V6	Rear Wheel Drive	N/A	9,800 lbs
+2WD Crew Cab 153.0"	Gas/Ethanol V6	Rear Wheel Drive	N/A	9,700 lbs
+2WD Double Cab 143.5" SLE	Gas/Ethanol V6	Rear Wheel Drive	N/A	11,500 lbs
+4WD Reg Cab 119.0" SLE	Gas/Ethanol V6	Four Wheel Drive	N/A	9,100 lbs
+4WD Reg Cab 133.0" SLE	Gas/Ethanol V6	Four Wheel Drive	N/A	9,900 lbs
+4WD Crew Cab 143.5"	Gas/Ethanol V6	Four Wheel Drive	N/A	9,600 lbs
+4WD Crew Cab 153.0"	Gas/Ethanol V6	Four Wheel Drive	N/A	9,500 lbs
+2WD Crew Cab 143.5" SLE	Gas/Ethanol V6	Rear Wheel Drive	N/A	11,400 lbs
+2WD Crew Cab 153.0" SLE	Gas/Ethanol V6	Rear Wheel Drive	N/A	11,300 lbs
+4WD Double Cab 143.5" SLE	Gas/Ethanol V6	Four Wheel Drive	N/A	11,200 lbs
+2WD Double Cab 143.5" SLT	Gas/Ethanol V8	Rear Wheel Drive	N/A	11,500 lbs
+4WD Crew Cab 143.5" SLE	Gas/Ethanol V6	Four Wheel Drive	N/A	11,200 lbs
+2WD Crew Cab 143.5" SLT	Gas/Ethanol V8	Rear Wheel Drive	N/A	11,400 lbs
+4WD Crew Cab 153.0" SLE	Gas/Ethanol V6	Four Wheel Drive	N/A	11,100 lbs
+2WD Crew Cab 153.0" SLT	Gas/Ethanol V8	Rear Wheel Drive	N/A	11,300 lbs
+4WD Double Cab 143.5" SLT	Gas/Ethanol V8	Four Wheel Drive	N/A	11,200 lbs
+4WD Crew Cab 143.5" SLT	Gas/Ethanol V8	Four Wheel Drive	N/A	11,200 lbs
+4WD Crew Cab 153.0" SLT	Gas/Ethanol V8	Four Wheel Drive	N/A	11,100 lbs
+2WD Crew Cab 143.5" Denali	Gas/Ethanol V8	Rear Wheel Drive	N/A	9,800 lbs
+2WD Crew Cab 153.0" Denali	Gas/Ethanol V8	Rear Wheel Drive	N/A	9,700 lbs
+4WD Crew Cab 143.5" Denali	Gas/Ethanol V8	Four Wheel Drive	N/A	9,600 lbs
+4WD Crew Cab 153.0" Denali	Gas/Ethanol V8	Four Wheel Drive	N/A	9,500 lbs

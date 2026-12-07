@@ -1,0 +1,32 @@
+# source: cars.com
+# url: https://www.cars.com/research/gmc-sierra_1500-2021/
+# page_year: 2021
+# complete: yes
+title	engine	drivetrain	payload	towing
+2WD Reg Cab 140"	Gas V6	Rear Wheel Drive	2,431 lbs	9,900 lbs
+2WD Double Cab 147"	Gas V6	Rear Wheel Drive	2,201 lbs	9,700 lbs
+4WD Reg Cab 140"	Gas V6	Four Wheel Drive	2,318 lbs	9,700 lbs
+2WD Crew Cab 147"	Gas V6	Rear Wheel Drive	2,198 lbs	9,700 lbs
+4WD Double Cab 147"	Gas V6	Four Wheel Drive	2,185 lbs	9,400 lbs
+4WD Crew Cab 147"	Gas V6	Four Wheel Drive	2,185 lbs	9,400 lbs
+4WD Crew Cab 157"	Gas V6	Four Wheel Drive	2,133 lbs	9,400 lbs
+2WD Double Cab 147" SLE	Gas I4	Rear Wheel Drive	2,201 lbs	11,200 lbs
+2WD Double Cab 147" Elevation	Gas I4	Rear Wheel Drive	2,201 lbs	11,200 lbs
+2WD Crew Cab 147" SLE	Gas I4	Rear Wheel Drive	2,198 lbs	11,200 lbs
+4WD Double Cab 147" Elevation w/3VL	Gas I4	Four Wheel Drive	2,185 lbs	11,000 lbs
+4WD Double Cab 147" SLE	Gas I4	Four Wheel Drive	2,185 lbs	11,000 lbs
+2WD Crew Cab 147" Elevation	Gas I4	Rear Wheel Drive	2,198 lbs	11,200 lbs
+4WD Double Cab 147" Elevation w/3SB	Gas I4	Four Wheel Drive	2,185 lbs	11,000 lbs
+4WD Crew Cab 147" SLE	Gas I4	Four Wheel Drive	2,185 lbs	10,900 lbs
+4WD Crew Cab 147" Elevation w/3VL	Gas I4	Four Wheel Drive	2,185 lbs	10,900 lbs
+4WD Crew Cab 157" SLE	Gas I4	Four Wheel Drive	2,133 lbs	10,900 lbs
+2WD Crew Cab 147" SLT	Gas V8	Rear Wheel Drive	2,298 lbs	11,200 lbs
+4WD Crew Cab 147" Elevation w/3SB	Gas I4	Four Wheel Drive	2,185 lbs	10,900 lbs
+4WD Crew Cab 157" Elevation	Gas I4	Four Wheel Drive	2,133 lbs	10,900 lbs
+4WD Crew Cab 147" SLT	Gas V8	Four Wheel Drive	2,285 lbs	11,700 lbs
+4WD Crew Cab 157" SLT	Gas V8	Four Wheel Drive	2,233 lbs	11,800 lbs
+4WD Crew Cab 147" AT4	Gas V8	Four Wheel Drive	2,185 lbs	9,200 lbs
+2WD Crew Cab 147" Denali	Gas V8	Rear Wheel Drive	2,298 lbs	N/A
+4WD Crew Cab 157" AT4	Diesel I6	Four Wheel Drive	2,233 lbs	9,000 lbs
+4WD Crew Cab 147" Denali	Gas V8	Four Wheel Drive	2,285 lbs	N/A
+4WD Crew Cab 157" Denali	Gas V8	Four Wheel Drive	2,233 lbs	N/A

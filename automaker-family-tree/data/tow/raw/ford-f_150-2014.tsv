@@ -1,0 +1,74 @@
+# source: cars.com
+# url: https://www.cars.com/research/ford-f_150-2014/
+# page_year: 2014
+# complete: yes
+title	engine	drivetrain	payload	towing
+2WD Reg Cab 126" XL	Regular Unleaded V-6	Rear Wheel Drive	1,765 lbs	5,500 lbs
+2WD Reg Cab 145" XL	Regular Unleaded V-6	Rear Wheel Drive	1,986 lbs	5,600 lbs
+2WD Reg Cab 145" XL w/HD Payload Pkg	Regular Unleaded V-8	Rear Wheel Drive	3,354 lbs	5,600 lbs
+2WD Reg Cab 126" STX	Regular Unleaded V-6	Rear Wheel Drive	1,765 lbs	5,500 lbs
+2WD SuperCab 145" XL	Regular Unleaded V-6	Rear Wheel Drive	1,657 lbs	6,400 lbs
+4WD Reg Cab 126" XL	Regular Unleaded V-6	Four Wheel Drive	1,725 lbs	6,300 lbs
+4WD Reg Cab 145" XL w/HD Payload Pkg	Regular Unleaded V-8	Four Wheel Drive	3,125 lbs	6,500 lbs
+4WD Reg Cab 145" XL	Regular Unleaded V-6	Four Wheel Drive	1,957 lbs	6,500 lbs
+2WD SuperCab 163" XL w/HD Payload Pkg	Regular Unleaded V-8	Rear Wheel Drive	2,806 lbs	7,900 lbs
+2WD SuperCab 163" XL	Regular Unleaded V-8	Rear Wheel Drive	1,988 lbs	7,900 lbs
+2WD Reg Cab 126" XLT	Regular Unleaded V-6	Rear Wheel Drive	1,765 lbs	5,500 lbs
+2WD Reg Cab 145" XLT	Regular Unleaded V-6	Rear Wheel Drive	1,986 lbs	5,600 lbs
+2WD Reg Cab 145" XLT w/HD Payload Pkg	Regular Unleaded V-8	Rear Wheel Drive	3,354 lbs	5,600 lbs
+2WD SuperCab 145" STX	Regular Unleaded V-6	Rear Wheel Drive	1,657 lbs	6,400 lbs
+4WD Reg Cab 126" STX	Regular Unleaded V-6	Four Wheel Drive	1,725 lbs	6,300 lbs
+4WD SuperCab 145" XL	Regular Unleaded V-6	Four Wheel Drive	1,567 lbs	6,100 lbs
+2WD SuperCrew 145" XL	Regular Unleaded V-6	Rear Wheel Drive	1,672 lbs	6,300 lbs
+2WD SuperCab 145" XLT	Regular Unleaded V-6	Rear Wheel Drive	1,657 lbs	6,400 lbs
+4WD SuperCab 163" XL	Regular Unleaded V-8	Four Wheel Drive	1,830 lbs	7,600 lbs
+4WD SuperCab 163" XL w/HD Payload Pkg	Regular Unleaded V-8	Four Wheel Drive	2,498 lbs	7,600 lbs
+4WD Reg Cab 126" XLT	Regular Unleaded V-6	Four Wheel Drive	1,725 lbs	6,300 lbs
+2WD SuperCrew 157" XL w/HD Payload Pkg	Regular Unleaded V-8	Rear Wheel Drive	2,789 lbs	7,900 lbs
+2WD SuperCrew 157" XL	Regular Unleaded V-8	Rear Wheel Drive	1,755 lbs	7,900 lbs
+2WD SuperCrew 145" STX	Regular Unleaded V-6	Rear Wheel Drive	1,672 lbs	6,300 lbs
+4WD Reg Cab 145" XLT	Regular Unleaded V-6	Four Wheel Drive	1,957 lbs	6,500 lbs
+4WD Reg Cab 145" XLT w/HD Payload Pkg	Regular Unleaded V-8	Four Wheel Drive	3,125 lbs	6,500 lbs
+2WD SuperCab 163" XLT	Regular Unleaded V-8	Rear Wheel Drive	1,988 lbs	7,900 lbs
+2WD SuperCab 163" XLT w/HD Payload Pkg	Regular Unleaded V-8	Rear Wheel Drive	2,806 lbs	7,900 lbs
+2WD Reg Cab 126" FX2 Tremor	Twin Turbo Regular Unleaded V-6	Rear Wheel Drive	1,897 lbs	8,000 lbs
+4WD SuperCab 145" STX	Regular Unleaded V-6	Four Wheel Drive	1,567 lbs	6,100 lbs
+2WD SuperCrew 145" XLT	Regular Unleaded V-6	Rear Wheel Drive	1,672 lbs	6,300 lbs
+2WD SuperCab 145" FX2	Regular Unleaded V-8	Rear Wheel Drive	1,931 lbs	8,100 lbs
+4WD SuperCab 145" XLT	Regular Unleaded V-6	Four Wheel Drive	1,567 lbs	6,100 lbs
+2WD SuperCrew 157" XLT	Regular Unleaded V-8	Rear Wheel Drive	1,755 lbs	7,900 lbs
+2WD SuperCrew 157" XLT w/HD Payload Pkg	Regular Unleaded V-8	Rear Wheel Drive	2,789 lbs	7,900 lbs
+4WD SuperCrew 145" XL	Regular Unleaded V-8	Four Wheel Drive	1,764 lbs	7,700 lbs
+4WD SuperCrew 157" XL w/HD Payload Pkg	Regular Unleaded V-8	Four Wheel Drive	2,463 lbs	7,500 lbs
+4WD SuperCrew 157" XL	Regular Unleaded V-8	Four Wheel Drive	1,634 lbs	7,500 lbs
+2WD SuperCab 145" Lariat	Regular Unleaded V-8	Rear Wheel Drive	1,931 lbs	8,100 lbs
+4WD SuperCab 163" XLT w/HD Payload Pkg	Regular Unleaded V-8	Four Wheel Drive	2,498 lbs	7,600 lbs
+4WD SuperCab 163" XLT	Regular Unleaded V-8	Four Wheel Drive	1,830 lbs	7,600 lbs
+4WD SuperCrew 145" STX	Regular Unleaded V-8	Four Wheel Drive	1,764 lbs	7,700 lbs
+2WD SuperCrew 145" FX2	Regular Unleaded V-8	Rear Wheel Drive	1,846 lbs	8,000 lbs
+4WD Reg Cab 126" FX4 Tremor	Twin Turbo Regular Unleaded V-6	Four Wheel Drive	1,807 lbs	7,700 lbs
+4WD SuperCrew 145" XLT	Regular Unleaded V-8	Four Wheel Drive	1,764 lbs	7,700 lbs
+2WD SuperCrew 145" Lariat	Regular Unleaded V-8	Rear Wheel Drive	1,846 lbs	8,000 lbs
+4WD SuperCrew 157" XLT w/HD Payload Pkg	Regular Unleaded V-8	Four Wheel Drive	2,463 lbs	7,500 lbs
+4WD SuperCrew 157" XLT	Regular Unleaded V-8	Four Wheel Drive	1,634 lbs	7,500 lbs
+2WD SuperCrew 157" Lariat w/HD Payload Pkg	Regular Unleaded V-8	Rear Wheel Drive	2,789 lbs	7,900 lbs
+2WD SuperCrew 157" Lariat	Regular Unleaded V-8	Rear Wheel Drive	1,755 lbs	7,900 lbs
+4WD SuperCab 145" FX4	Regular Unleaded V-8	Four Wheel Drive	1,889 lbs	7,800 lbs
+4WD SuperCab 145" Lariat	Regular Unleaded V-8	Four Wheel Drive	1,889 lbs	7,800 lbs
+4WD SuperCrew 145" FX4	Regular Unleaded V-8	Four Wheel Drive	1,764 lbs	7,700 lbs
+4WD SuperCrew 157" FX4	Regular Unleaded V-8	Four Wheel Drive	1,634 lbs	7,500 lbs
+4WD SuperCrew 145" Lariat	Regular Unleaded V-8	Four Wheel Drive	1,764 lbs	7,700 lbs
+4WD SuperCrew 157" Lariat w/HD Payload Pkg	Regular Unleaded V-8	Four Wheel Drive	2,463 lbs	7,500 lbs
+4WD SuperCrew 157" Lariat	Regular Unleaded V-8	Four Wheel Drive	1,634 lbs	7,500 lbs
+2WD SuperCrew 145" King Ranch	Regular Unleaded V-8	Rear Wheel Drive	1,846 lbs	8,000 lbs
+4WD SuperCab 133" SVT Raptor	Regular Unleaded V-8	Four Wheel Drive	1,046 lbs	6,000 lbs
+2WD SuperCrew 157" King Ranch	Regular Unleaded V-8	Rear Wheel Drive	1,755 lbs	7,900 lbs
+4WD SuperCrew 145" SVT Raptor	Regular Unleaded V-8	Four Wheel Drive	1,337 lbs	8,000 lbs
+2WD SuperCrew 145" Platinum	Regular Unleaded V-8	Rear Wheel Drive	1,846 lbs	8,000 lbs
+2WD SuperCrew 157" Platinum	Regular Unleaded V-8	Rear Wheel Drive	1,755 lbs	7,900 lbs
+4WD SuperCrew 145" King Ranch	Regular Unleaded V-8	Four Wheel Drive	1,764 lbs	7,700 lbs
+4WD SuperCrew 157" King Ranch	Regular Unleaded V-8	Four Wheel Drive	1,634 lbs	7,500 lbs
+2WD SuperCrew 145" Limited	Twin Turbo Regular Unleaded V-6	Rear Wheel Drive	1,542 lbs	7,500 lbs
+4WD SuperCrew 145" Platinum	Regular Unleaded V-8	Four Wheel Drive	1,764 lbs	7,700 lbs
+4WD SuperCrew 157" Platinum	Regular Unleaded V-8	Four Wheel Drive	1,634 lbs	7,500 lbs
+4WD SuperCrew 145" Limited	Twin Turbo Regular Unleaded V-6	Four Wheel Drive	1,365 lbs	7,300 lbs

@@ -1,0 +1,105 @@
+# Which site engine card(s) each source engine label means. years: 2021 or 2019-2021. engines: site ids (header [data-xe]) joined with |.
+# source: cars (default) or kbb. note: shown under the list whenever a row from this label is shown.
+key	years	source	label	engines	note
+gm|GMC|Sierra 1500	2021	cars	Gas V6	gm:lv3	
+gm|GMC|Sierra 1500	2021	cars	Gas I4	gm:l3b	
+gm|GMC|Sierra 1500	2021	cars	Gas V8	gm:l84|gm:l87	Cars.com labels this engine only 'Gas V8' and does not say whether a trim has the 5.3 L or the 6.2 L, so the row is shown under both.
+gm|GMC|Sierra 1500	2021	cars	Diesel I6	gm:lm2	
+gm|GMC|Sierra 1500	2021	kbb	V8, EcoTec3, 5.3 Liter	gm:l84	Sources differ: KBB lists the base Sierra crew cab with the 5.3 L V8 (9,400 lb), while Cars.com lists the base trim with the V6 (9,400 lb for the 4WD crew cab).
+gm|GMC|Sierra 1500	2021	kbb	V8, EcoTec3, DFM, 5.3 Liter	gm:l84	
+gm|GMC|Sierra 1500	2021	kbb	4-Cyl, Turbo, 2.7 Liter	gm:l3b	
+gm|GMC|Sierra 1500	2021	kbb	6-Cyl, Turbo Diesel, 3.0 Liter	gm:lm2	
+gm|Chevrolet|Silverado 1500	2021	cars	Gas V6	gm:lv3	
+gm|Chevrolet|Silverado 1500	2021	cars	Turbocharged Gas I4	gm:l3b	
+gm|Chevrolet|Silverado 1500	2021	cars	Gas V8	gm:l84|gm:l82|gm:l87	Cars.com labels this engine only 'Gas V8' and does not say whether a trim has the 5.3 L or the 6.2 L, so the row is shown under both.
+ford|Ford|F-150	2021	cars	Regular Gasoline V-6	ford:cyclone33	
+ford|Ford|F-150	2021	cars	Twin Turbo Regular Gasoline V-6	ford:eb27|ford:eb35	Cars.com labels both EcoBoost V6s 'Twin Turbo Regular Gasoline V-6' and does not say which one each trim has, so the row is shown under both.
+ford|Ford|F-150	2021	cars	Regular Gasoline V-8	ford:coyote	
+stellantis|Ram|1500	2021	cars	Gas/Electric V-6	stellantis:ram36etorque	
+stellantis|Ram|1500	2021	cars	Intercooled Turbo Diesel V-6	stellantis:eco30gen3	
+stellantis|Ram|1500	2019-2023	cars	Regular Gasoline V-8	stellantis:hemi57|stellantis:ram57etorque	Cars.com labels this engine only 'Regular Gasoline V-8' and does not say whether it has eTorque, so the row is shown under both 5.7 HEMI cards.
+stellantis|Ram|1500	2021-2021	cars	Intercooled Supercharger Premium Gasoline V-8	stellantis:hell	
+gm|GMC|Sierra 1500	2010-2013	cars	Gas V6	gm:vortec43	
+gm|GMC|Sierra 1500	2010-2013	cars	Gas/Ethanol V8	gm:ly2|gm:gen4vortec53|gm:l92	Cars.com gives this engine only as 'Gas/Ethanol V8' and doesn't say which of the 4.8 L, 5.3 L or 6.2 L V8s a trim has, so the row is listed under each of them.
+gm|GMC|Sierra 1500	2010-2013	cars	Gas V8	gm:ly2|gm:gen4vortec53|gm:l92	Cars.com gives this engine only as 'Gas V8' and doesn't say which of the 4.8 L, 5.3 L or 6.2 L V8s a trim has, so the row is listed under each of them.
+gm|GMC|Sierra 1500	2014-2018	cars	Gas/Ethanol V6	gm:lv3	
+gm|GMC|Sierra 1500	2014-2018	cars	Gas V6	gm:lv3	
+gm|GMC|Sierra 1500	2014-2018	cars	Gas/Ethanol V8	gm:l83|gm:l86	Cars.com gives this engine only as 'Gas/Ethanol V8' and doesn't say which V8, the 5.3 L or the 6.2 L, a trim has, so the row is listed under each of them.
+gm|GMC|Sierra 1500	2014-2018	cars	Gas V8	gm:l83|gm:l86	Cars.com gives this engine only as 'Gas V8' and doesn't say which V8, the 5.3 L or the 6.2 L, a trim has, so the row is listed under each of them.
+gm|GMC|Sierra 1500	2019-2020	cars	Gas V6	gm:lv3	
+gm|GMC|Sierra 1500	2019-2020	cars	Gas I4	gm:l3b	
+gm|GMC|Sierra 1500	2019-2020	cars	Turbocharged Gas I4	gm:l3b	
+gm|GMC|Sierra 1500	2019-2020	cars	Gas V8	gm:l84|gm:l82|gm:l87	Cars.com gives this engine only as 'Gas V8' and doesn't say which V8, the 5.3 L or the 6.2 L, a trim has, so the row is listed under each of them.
+gm|GMC|Sierra 1500	2022-2026	cars	Turbocharged Gas I4	gm:l3b	
+gm|GMC|Sierra 1500	2022-2026	cars	Gas V8	gm:l84|gm:l87	Cars.com gives this engine only as 'Gas V8' and doesn't say which V8, the 5.3 L or the 6.2 L, a trim has, so the row is listed under each of them.
+gm|GMC|Sierra 1500	2022-2022	cars	Turbocharged Diesel I6	gm:lm2	
+gm|GMC|Sierra 1500	2023-2026	cars	Turbocharged Diesel I6	gm:lz0	
+gm|Chevrolet|Silverado 1500	2010-2013	cars	Gas V6	gm:vortec43	
+gm|Chevrolet|Silverado 1500	2010-2013	cars	Gas/Ethanol V8	gm:ly2|gm:gen4vortec53|gm:l92	Cars.com gives this engine only as 'Gas/Ethanol V8' and doesn't say which of the 4.8 L, 5.3 L or 6.2 L V8s a trim has, so the row is listed under each of them.
+gm|Chevrolet|Silverado 1500	2010-2013	cars	Gas V8	gm:ly2|gm:gen4vortec53|gm:l92	Cars.com gives this engine only as 'Gas V8' and doesn't say which of the 4.8 L, 5.3 L or 6.2 L V8s a trim has, so the row is listed under each of them.
+gm|Chevrolet|Silverado 1500	2014-2018	cars	Gas/Ethanol V6	gm:lv3	
+gm|Chevrolet|Silverado 1500	2014-2018	cars	Gas V6	gm:lv3	
+gm|Chevrolet|Silverado 1500	2014-2018	cars	Gas/Ethanol V8	gm:l83|gm:l86	Cars.com gives this engine only as 'Gas/Ethanol V8' and doesn't say which V8, the 5.3 L or the 6.2 L, a trim has, so the row is listed under each of them.
+gm|Chevrolet|Silverado 1500	2014-2018	cars	Gas V8	gm:l83|gm:l86	Cars.com gives this engine only as 'Gas V8' and doesn't say which V8, the 5.3 L or the 6.2 L, a trim has, so the row is listed under each of them.
+gm|Chevrolet|Silverado 1500	2019-2020	cars	Gas V6	gm:lv3	
+gm|Chevrolet|Silverado 1500	2019-2020	cars	Gas I4	gm:l3b	
+gm|Chevrolet|Silverado 1500	2019-2020	cars	Turbocharged Gas I4	gm:l3b	
+gm|Chevrolet|Silverado 1500	2019-2020	cars	Gas V8	gm:l84|gm:l82|gm:l87	Cars.com gives this engine only as 'Gas V8' and doesn't say which V8, the 5.3 L or the 6.2 L, a trim has, so the row is listed under each of them.
+gm|Chevrolet|Silverado 1500	2022-2026	cars	Turbocharged Gas I4	gm:l3b	
+gm|Chevrolet|Silverado 1500	2022-2026	cars	Gas V8	gm:l84|gm:l87	Cars.com gives this engine only as 'Gas V8' and doesn't say which V8, the 5.3 L or the 6.2 L, a trim has, so the row is listed under each of them.
+gm|Chevrolet|Silverado 1500	2022-2022	cars	Turbocharged Diesel I6	gm:lm2	
+gm|Chevrolet|Silverado 1500	2023-2026	cars	Turbocharged Diesel I6	gm:lz0	
+ford|Ford|F-150	2018-2020	cars	Regular Gasoline V-6	ford:cyclone33	
+ford|Ford|F-150	2022-2023	cars	Regular Gasoline V-6	ford:cyclone33	
+ford|Ford|F-150	2018-2020	cars	Twin Turbo Regular Gasoline V-6	ford:eb27|ford:eb35	Cars.com gives this engine only as 'Twin Turbo Regular Gasoline V-6' and doesn't say which EcoBoost V6, the 2.7 L or the 3.5 L, a trim has, so the row is listed under each of them.
+ford|Ford|F-150	2022-2026	cars	Twin Turbo Regular Gasoline V-6	ford:eb27|ford:eb35	Cars.com gives this engine only as 'Twin Turbo Regular Gasoline V-6' and doesn't say which EcoBoost V6, the 2.7 L or the 3.5 L, a trim has, so the row is listed under each of them.
+ford|Ford|F-150	2018-2020	cars	Regular Gasoline V-8	ford:coyote	
+ford|Ford|F-150	2022-2026	cars	Regular Gasoline V-8	ford:coyote	
+ford|Ford|F-150	2022-2026	cars	Twin Turbo Gas/Electric V-6	ford:pb	
+ford|Ford|F-150	2014	cars	Regular Unleaded V-6	ford:cyclone37	
+ford|Ford|F-150	2014	cars	Twin Turbo Regular Unleaded V-6	ford:eb35	
+ford|Ford|F-150	2014	cars	Regular Unleaded V-8	ford:coyote|ford:boss62	Cars.com gives this engine only as 'Regular Unleaded V-8' and doesn't say which V8, the 5.0 L or the 6.2 L, a trim has, so the row is listed under each of them.
+ford|Ford|F-150	2015-2017	cars	Regular Gasoline V-6	ford:cyclone35na	
+ford|Ford|F-150	2015-2017	cars	Twin Turbo Regular Gasoline V-6	ford:eb27|ford:eb35	Cars.com gives this engine only as 'Twin Turbo Regular Gasoline V-6' and doesn't say which EcoBoost V6, the 2.7 L or the 3.5 L, a trim has, so the row is listed under each of them.
+ford|Ford|F-150	2015-2017	cars	Regular Gasoline V-8	ford:coyote	
+stellantis|Ram|1500	2014	cars	Regular Unleaded V-6	stellantis:pent	
+stellantis|Ram|1500	2014	cars	Regular Unleaded V-8	stellantis:hemi57	
+stellantis|Ram|1500	2014	cars	Intercooled Turbo Diesel V-6	stellantis:eco30gen2	
+stellantis|Ram|1500	2015-2018	cars	Regular Gasoline V-6	stellantis:pent	
+stellantis|Ram|1500	2015-2018	cars	Regular Gasoline V-8	stellantis:hemi57	
+stellantis|Ram|1500	2015-2019	cars	Intercooled Turbo Diesel V-6	stellantis:eco30gen2	
+stellantis|Ram|1500	2020-2023	cars	Intercooled Turbo Diesel V-6	stellantis:eco30gen3	
+stellantis|Ram|1500	2019-2026	cars	Gas/Electric V-6	stellantis:ram36etorque	
+stellantis|Ram|1500	2019-2026	cars	Gas/Electric V-8	stellantis:ram57etorque	
+stellantis|Ram|1500	2022-2024	cars	Intercooled Supercharger Premium Gasoline V-8	stellantis:hell	
+stellantis|Ram|1500	2025-2026	cars	Twin Turbo Regular Gasoline I-6	stellantis:ramhurrso	
+stellantis|Ram|1500	2025-2026	cars	Twin Turbo Premium Gasoline I-6	stellantis:ramhurrho	
+gm|Chevrolet|Silverado 1500	2023-2024	cars-article	2.7L Turbo 4-cyl	gm:l3b	
+gm|Chevrolet|Silverado 1500	2023-2024	cars-article	5.3L V8	gm:l84	
+gm|Chevrolet|Silverado 1500	2023-2024	cars-article	6.2L V8	gm:l87	
+gm|Chevrolet|Silverado 1500	2023-2024	cars-article	3.0L Duramax Turbo-Diesel I6	gm:lz0	
+gm|Chevrolet|Silverado 1500	2019-2021	chevrolet-guide	4.3L V6	gm:lv3	
+gm|Chevrolet|Silverado 1500	2019-2021	chevrolet-guide	2.7L Turbo	gm:l3b	
+gm|Chevrolet|Silverado 1500	2019-2021	chevrolet-guide	6.2L V8	gm:l87	
+gm|Chevrolet|Silverado 1500	2020-2020	chevrolet-guide	Duramax 3.0L Turbo-Diesel	gm:lm2	
+gm|Chevrolet|Silverado 1500	2021-2021	chevrolet-guide	Duramax 3.0L I-6	gm:lm2	
+gm|Chevrolet|Silverado 1500	2019-2020	chevrolet-guide	5.3L V8	gm:l82|gm:l84	GM's guide names this 5.3 only by its transmission, not its engine code (L82 or L84), so the row is listed under both 5.3 cards.
+gm|Chevrolet|Silverado 1500	2019-2020	chevrolet-guide	5.3L V8 (with 6-speed)	gm:l82|gm:l84	GM's guide names this 5.3 only by its transmission, not its engine code (L82 or L84), so the row is listed under both 5.3 cards.
+gm|Chevrolet|Silverado 1500	2019-2020	chevrolet-guide	5.3L V8 (with 8-speed)	gm:l82|gm:l84	GM's guide names this 5.3 only by its transmission, not its engine code (L82 or L84), so the row is listed under both 5.3 cards.
+gm|Chevrolet|Silverado 1500	2019-2020	chevrolet-guide	5.3L V8 (with 10-speed)	gm:l82|gm:l84	GM's guide names this 5.3 only by its transmission, not its engine code (L82 or L84), so the row is listed under both 5.3 cards.
+gm|Chevrolet|Silverado 1500	2021-2021	chevrolet-guide	5.3L V8 (L82) with 6-speed	gm:l82	
+gm|Chevrolet|Silverado 1500	2021-2021	chevrolet-guide	5.3L V8 (L82/YK9) with 6-speed	gm:l82	
+gm|Chevrolet|Silverado 1500	2021-2021	chevrolet-guide	5.3L V8 (L84) with 8-speed	gm:l84	
+gm|Chevrolet|Silverado 1500	2021-2021	chevrolet-guide	5.3L V8 (L84/YK9) with 8-speed	gm:l84	
+gm|Chevrolet|Silverado 1500	2021-2021	chevrolet-guide	5.3L V8 (L84) with 10-speed	gm:l84	
+gm|Chevrolet|Silverado 1500	2022-2022	chevrolet-brochure	2.7L Turbo	gm:l3b	
+gm|Chevrolet|Silverado 1500	2022-2022	chevrolet-brochure	5.3L V8	gm:l84	
+gm|Chevrolet|Silverado 1500	2022-2022	chevrolet-brochure	6.2L V8	gm:l87	
+gm|Chevrolet|Silverado 1500	2022-2022	chevrolet-brochure	Duramax 3.0L I-6	gm:lm2	
+gm|GMC|Sierra 1500	2019-2021	gm-chart	4.3L EcoTec3 V6	gm:lv3	
+gm|GMC|Sierra 1500	2019-2022	gm-chart	2.7L Turbo	gm:l3b	
+gm|GMC|Sierra 1500	2019-2022	gm-chart	5.3L EcoTec3 V8 (L84)	gm:l84	
+gm|GMC|Sierra 1500	2019-2020	gm-chart	5.3L EcoTec3 V8 (L82)	gm:l82	
+gm|GMC|Sierra 1500	2021-2021	gm-chart	5.3L EcoTec3 V8 (L82)	gm:l84	GM's chart lists the L82 version of the 5.3 separately; this site has one 5.3 card for 2021, so the L82 rows are listed here too.
+gm|GMC|Sierra 1500	2019-2022	gm-chart	6.2L EcoTec3 V8	gm:l87	
+gm|GMC|Sierra 1500	2020-2022	gm-chart	3.0L Duramax Turbo-Diesel I6	gm:lm2	

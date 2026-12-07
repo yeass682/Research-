@@ -1,0 +1,33 @@
+# source: cars.com
+# url: https://www.cars.com/research/gmc-sierra_1500-2017/
+# page_year: 2017
+# complete: yes
+title	engine	drivetrain	payload	towing
+2WD Reg Cab 119.0"	Gas/Ethanol V6	Rear Wheel Drive	1,990 lbs	8,900 lbs
+2WD Reg Cab 133.0"	Gas/Ethanol V6	Rear Wheel Drive	2,005 lbs	9,800 lbs
+4WD Reg Cab 119.0"	Gas/Ethanol V6	Four Wheel Drive	1,914 lbs	8,600 lbs
+2WD Double Cab 143.5"	Gas/Ethanol V6	Rear Wheel Drive	1,920 lbs	9,400 lbs
+4WD Reg Cab 133.0"	Gas/Ethanol V6	Four Wheel Drive	1,952 lbs	9,500 lbs
+2WD Reg Cab 119.0" SLE	Gas/Ethanol V6	Rear Wheel Drive	N/A	8,900 lbs
+2WD Reg Cab 133.0" SLE	Gas/Ethanol V6	Rear Wheel Drive	N/A	9,800 lbs
+4WD Double Cab 143.5"	Gas/Ethanol V6	Four Wheel Drive	1,868 lbs	9,200 lbs
+2WD Crew Cab 143.5"	Gas/Ethanol V6	Rear Wheel Drive	1,864 lbs	9,400 lbs
+2WD Double Cab 143.5" SLE	Gas/Ethanol V6	Rear Wheel Drive	N/A	11,100 lbs
+2WD Crew Cab 153.0"	N/A	Rear Wheel Drive	N/A	N/A
+4WD Reg Cab 119.0" SLE	Gas/Ethanol V6	Four Wheel Drive	N/A	8,600 lbs
+4WD Reg Cab 133.0" SLE	Gas/Ethanol V6	Four Wheel Drive	N/A	9,500 lbs
+4WD Crew Cab 143.5"	Gas/Ethanol V6	Four Wheel Drive	1,800 lbs	9,100 lbs
+2WD Crew Cab 143.5" SLE	Gas/Ethanol V6	Rear Wheel Drive	N/A	11,100 lbs
+4WD Crew Cab 153.0"	Gas V8	Four Wheel Drive	1,739 lbs	9,100 lbs
+4WD Double Cab 143.5" SLE	Gas/Ethanol V6	Four Wheel Drive	N/A	10,900 lbs
+2WD Crew Cab 153.0" SLE	N/A	Rear Wheel Drive	N/A	N/A
+2WD Double Cab 143.5" SLT	Gas V8	Rear Wheel Drive	N/A	12,000 lbs
+4WD Crew Cab 143.5" SLE	Gas/Ethanol V6	Four Wheel Drive	N/A	10,800 lbs
+2WD Crew Cab 143.5" SLT	Gas V8	Rear Wheel Drive	N/A	12,000 lbs
+4WD Double Cab 143.5" SLT	Gas V8	Four Wheel Drive	N/A	11,800 lbs
+4WD Crew Cab 153.0" SLE	Gas V8	Four Wheel Drive	N/A	10,800 lbs
+4WD Crew Cab 143.5" SLT	Gas V8	Four Wheel Drive	N/A	11,700 lbs
+4WD Crew Cab 153.0" SLT	Gas V8	Four Wheel Drive	N/A	11,700 lbs
+2WD Crew Cab 143.5" Denali	Gas V8	Rear Wheel Drive	N/A	9,400 lbs
+4WD Crew Cab 143.5" Denali	Gas V8	Four Wheel Drive	N/A	9,100 lbs
+4WD Crew Cab 153.0" Denali	Gas V8	Four Wheel Drive	N/A	9,100 lbs
