@@ -1,10 +1,10 @@
 priority,category,brand,model,site_first_year,site_last_year,already_have_years,site_key
 1,Full-size pickup,Chevrolet,Avalanche 1500,2002,2013,2002-2013,gm|Chevrolet|Avalanche 1500
 1,Full-size pickup,Chevrolet,C/K 1500,1988,2027,,gm|Chevrolet|C/K 1500
-1,Full-size pickup,Chevrolet,Silverado 1500,1988,2027,2007-2010;2013-2026,gm|Chevrolet|Silverado 1500
+1,Full-size pickup,Chevrolet,Silverado 1500,1988,2027,1999-2010;2013-2026,gm|Chevrolet|Silverado 1500
 1,Full-size pickup,Dodge,Ram 1500,1994,2009,,stellantis|Dodge|Ram 1500
 1,Full-size pickup,Ford,F-150,1990,2026,2014-2026,ford|Ford|F-150
-1,Full-size pickup,GMC,Sierra 1500,1999,2027,2007-2010;2013;2015;2018-2022;2026,gm|GMC|Sierra 1500
+1,Full-size pickup,GMC,Sierra 1500,1999,2027,1999-2010;2013;2015;2018-2022;2026,gm|GMC|Sierra 1500
 1,Full-size pickup,Nissan,Titan,2004,2024,2004-2015;2017-2024,nissan|Nissan|Titan
 1,Full-size pickup,Nissan,Titan XD,2016,2020,2016-2020,nissan|Nissan|Titan XD
 1,Full-size pickup,Ram,1500,2010,2027,2014-2026,stellantis|Ram|1500

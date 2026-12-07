@@ -115,3 +115,12 @@ Rows from one document (same `source_name` without its "p. NN", same URL without
 - `engine-map.tsv` research line with engines `-`: hold that label (for example, a Classic-body engine on a year whose site lineup has only the new body).
 - Rows whose engine has no card that year are held, not errors; `report` lists them under HELD.
 - Twin trucks (Silverado/Sierra) make a quick check: their charts should agree row for row, so compare the two and look closely at any row that differs.
+
+### More review tools (v175)
+
+- `notes.tsv` clause matching: if the whole notes cell has no row, it is split into clauses (at `; ` and at sentence ends, not after "p."/"pp.") and each clause is looked up on its own. Clauses with no row are listed under PROBLEMS as "note clause not in research/notes.tsv". A row with all columns blank ignores that clause.
+- `review.tsv` fields take `re:` (a regular expression search) as well as exact values, `(none)` and blank. The `source` field is a substring of `source_name`.
+- `review.tsv` action `map <ids>` assigns the row's engine card(s) (`gm:lq4`, `gm:lm7|gm:ho5300`); `map -` holds it. Use it for engines the label alone can't place (1500HD 6.0L = LQ4, SS / Denali / C3 6.0L = LQ9).
+- A note about one configuration (a Differ between the twins, say) belongs in a `review.tsv` `note` row matched on that configuration, not in `notes.tsv`: a `notes.tsv` note applies to every row whose cell carries the clause, and the research AI often repeats a clause across a whole page.
+- One manual split across two hosts (or page anchors) is merged into one block when the source name and cab sets match.
+- `tools/tow_cards.js` records the lineup years the site shows through the twin truck (`_twin` in `engine-cards.json`). Those cards have no sources drop-down, so their research rows are held with that reason (Sierra 2000, 2004, 2006, 2027).
