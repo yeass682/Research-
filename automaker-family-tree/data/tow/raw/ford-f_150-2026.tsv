@@ -1,0 +1,34 @@
+# source: cars.com
+# url: https://www.cars.com/research/ford-f_150-2026/
+# page_year: 2026
+# complete: yes
+title	engine	drivetrain	payload	towing
+XL 2WD Reg Cab 8' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,823 lbs	7,400 lbs
+XL 2WD Reg Cab 6.5' Box	Regular Gasoline V-8	Rear Wheel Drive	1,840 lbs	9,000 lbs
+XL 2WD SuperCab 6.5' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,724 lbs	7,500 lbs
+XL 4WD Reg Cab 8' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	1,770 lbs	7,500 lbs
+XL 2WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,739 lbs	7,600 lbs
+XL 4WD Reg Cab 6.5' Box	Regular Gasoline V-8	Four Wheel Drive	1,776 lbs	9,400 lbs
+STX 2WD SuperCab 6.5' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,724 lbs	7,500 lbs
+XL 4WD SuperCab 6.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	1,644 lbs	7,400 lbs
+XLT 2WD SuperCab 6.5' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,724 lbs	7,500 lbs
+STX 2WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,739 lbs	7,600 lbs
+XL 4WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	1,697 lbs	7,500 lbs
+XLT 2WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,739 lbs	7,600 lbs
+STX 4WD SuperCab 6.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	1,644 lbs	7,400 lbs
+XLT 4WD SuperCab 6.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	1,644 lbs	7,400 lbs
+XL 4WD SuperCrew 6.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	2,017 lbs	10,900 lbs
+STX 4WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	1,697 lbs	7,500 lbs
+XLT 4WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	1,697 lbs	7,500 lbs
+XLT 4WD SuperCrew 6.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	2,017 lbs	10,900 lbs
+LARIAT 2WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	1,916 lbs	10,600 lbs
+LARIAT 4WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	1,964 lbs	10,500 lbs
+LARIAT 4WD SuperCrew 6.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	2,017 lbs	10,900 lbs
+Tremor 4WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	1,790 lbs	10,600 lbs
+King Ranch 2WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	2,216 lbs	13,300 lbs
+Platinum 2WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Rear Wheel Drive	2,216 lbs	13,300 lbs
+King Ranch 4WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	1,964 lbs	13,100 lbs
+King Ranch 4WD SuperCrew 6.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	2,017 lbs	13,500 lbs
+Platinum 4WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	1,964 lbs	13,100 lbs
+Platinum 4WD SuperCrew 6.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	2,017 lbs	13,500 lbs
+Raptor 4WD SuperCrew 5.5' Box	Twin Turbo Regular Gasoline V-6	Four Wheel Drive	1,487 lbs	8,200 lbs

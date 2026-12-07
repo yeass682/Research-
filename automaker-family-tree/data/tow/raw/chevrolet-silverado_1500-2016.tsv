@@ -1,0 +1,59 @@
+# source: cars.com
+# url: https://www.cars.com/research/chevrolet-silverado_1500-2016/
+# page_year: 2016
+# complete: yes
+title	engine	drivetrain	payload	towing
+2WD Reg Cab 119.0" Work Truck	Gas/Ethanol V6	Rear Wheel Drive	N/A	8,900 lbs
+2WD Reg Cab 133.0" Work Truck	Gas/Ethanol V6	Rear Wheel Drive	N/A	9,800 lbs
+2WD Reg Cab 119.0" LS	Gas/Ethanol V6	Rear Wheel Drive	N/A	8,900 lbs
+2WD Reg Cab 133.0" LS	Gas/Ethanol V6	Rear Wheel Drive	N/A	9,800 lbs
+4WD Reg Cab 119.0" Work Truck	Gas/Ethanol V6	Four Wheel Drive	N/A	8,600 lbs
+2WD Double Cab 143.5" Work Truck	Gas/Ethanol V6	Rear Wheel Drive	N/A	11,100 lbs
+4WD Reg Cab 133.0" Work Truck	Gas/Ethanol V6	Four Wheel Drive	N/A	9,500 lbs
+2WD Double Cab 143.5" LS	Gas/Ethanol V6	Rear Wheel Drive	N/A	11,100 lbs
+2WD Double Cab 143.5" Custom	Gas/Ethanol V6	Rear Wheel Drive	N/A	11,100 lbs
+4WD Reg Cab 119.0" LS	Gas/Ethanol V6	Four Wheel Drive	N/A	8,600 lbs
+2WD Reg Cab 119.0" LT w/1LT	Gas/Ethanol V6	Rear Wheel Drive	N/A	8,900 lbs
+2WD Reg Cab 133.0" LT w/1LT	Gas/Ethanol V6	Rear Wheel Drive	N/A	9,800 lbs
+4WD Reg Cab 133.0" LS	Gas/Ethanol V6	Four Wheel Drive	N/A	9,500 lbs
+4WD Double Cab 143.5" Work Truck	Gas/Ethanol V6	Four Wheel Drive	N/A	10,900 lbs
+2WD Crew Cab 143.5" Work Truck	Gas/Ethanol V6	Rear Wheel Drive	N/A	11,100 lbs
+2WD Double Cab 143.5" LT w/1LT	Gas/Ethanol V6	Rear Wheel Drive	N/A	11,100 lbs
+4WD Reg Cab 119.0" LT w/1LT	Gas/Ethanol V6	Four Wheel Drive	N/A	8,600 lbs
+4WD Double Cab 143.5" LS	Gas/Ethanol V6	Four Wheel Drive	N/A	10,900 lbs
+4WD Double Cab 143.5" Custom	Gas/Ethanol V6	Four Wheel Drive	N/A	10,900 lbs
+2WD Crew Cab 153.0" Work Truck	Gas V8	Rear Wheel Drive	N/A	11,000 lbs
+4WD Reg Cab 133.0" LT w/1LT	Gas/Ethanol V6	Four Wheel Drive	N/A	9,500 lbs
+2WD Crew Cab 143.5" Custom *Ltd Avail*	Gas/Ethanol V6	Rear Wheel Drive	N/A	11,100 lbs
+2WD Crew Cab 143.5" LS	Gas/Ethanol V6	Rear Wheel Drive	N/A	11,100 lbs
+2WD Crew Cab 143.5" LT w/1LT	Gas/Ethanol V6	Rear Wheel Drive	N/A	11,100 lbs
+2WD Crew Cab 153.0" Custom *Ltd Avail*	Gas V8	Rear Wheel Drive	N/A	9,300 lbs
+4WD Reg Cab 119.0" LT w/2LT	Gas/Ethanol V6	Four Wheel Drive	N/A	8,600 lbs
+4WD Crew Cab 143.5" Work Truck	Gas/Ethanol V6	Four Wheel Drive	N/A	10,800 lbs
+2WD Crew Cab 153.0" LS	Gas V8	Rear Wheel Drive	N/A	11,000 lbs
+4WD Reg Cab 133.0" LT w/2LT	Gas/Ethanol V6	Four Wheel Drive	N/A	9,500 lbs
+4WD Double Cab 143.5" LT w/1LT	Gas/Ethanol V6	Four Wheel Drive	N/A	10,900 lbs
+2WD Crew Cab 153.0" LT w/1LT	Gas V8	Rear Wheel Drive	N/A	11,000 lbs
+4WD Crew Cab 153.0" Work Truck	Gas V8	Four Wheel Drive	N/A	10,800 lbs
+4WD Crew Cab 143.5" Custom *Ltd Avail*	Gas/Ethanol V6	Four Wheel Drive	N/A	10,800 lbs
+4WD Crew Cab 143.5" LS	Gas/Ethanol V6	Four Wheel Drive	N/A	10,800 lbs
+4WD Double Cab 143.5" LT w/2LT	Gas/Ethanol V6	Four Wheel Drive	N/A	10,900 lbs
+2WD Double Cab 143.5" LTZ w/1LZ	Gas V8	Rear Wheel Drive	N/A	12,000 lbs
+4WD Crew Cab 153.0" Custom *Ltd Avail*	Gas V8	Four Wheel Drive	N/A	9,100 lbs
+4WD Crew Cab 143.5" LT w/1LT	Gas/Ethanol V6	Four Wheel Drive	N/A	10,800 lbs
+4WD Crew Cab 153.0" LS	Gas V8	Four Wheel Drive	N/A	10,800 lbs
+4WD Crew Cab 153.0" LT w/1LT	Gas V8	Four Wheel Drive	N/A	10,800 lbs
+2WD Crew Cab 143.5" LTZ w/1LZ	Gas V8	Rear Wheel Drive	N/A	12,000 lbs
+4WD Crew Cab 143.5" LT w/2LT	Gas/Ethanol V6	Four Wheel Drive	N/A	10,800 lbs
+2WD Crew Cab 153.0" LTZ w/1LZ	Gas V8	Rear Wheel Drive	N/A	11,900 lbs
+4WD Double Cab 143.5" LTZ w/1LZ	Gas V8	Four Wheel Drive	N/A	11,800 lbs
+4WD Crew Cab 153.0" LT w/2LT	Gas V8	Four Wheel Drive	N/A	10,800 lbs
+4WD Double Cab 143.5" LTZ w/2LZ	Gas V8	Four Wheel Drive	N/A	11,800 lbs
+4WD Crew Cab 143.5" LTZ w/1LZ	Gas V8	Four Wheel Drive	N/A	11,700 lbs
+4WD Crew Cab 153.0" LTZ w/1LZ	Gas V8	Four Wheel Drive	N/A	11,700 lbs
+4WD Crew Cab 143.5" LTZ w/2LZ	Gas V8	Four Wheel Drive	N/A	11,700 lbs
+4WD Crew Cab 153.0" LTZ w/2LZ	Gas V8	Four Wheel Drive	N/A	11,700 lbs
+2WD Crew Cab 143.5" High Country	Gas V8	Rear Wheel Drive	N/A	12,000 lbs
+2WD Crew Cab 153.0" High Country	Gas V8	Rear Wheel Drive	N/A	11,900 lbs
+4WD Crew Cab 143.5" High Country	Gas V8	Four Wheel Drive	N/A	11,700 lbs
+4WD Crew Cab 153.0" High Country	Gas V8	Four Wheel Drive	N/A	11,700 lbs
