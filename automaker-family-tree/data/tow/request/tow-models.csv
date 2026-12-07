@@ -1,0 +1,229 @@
+priority,category,brand,model,site_first_year,site_last_year,already_have_years,site_key
+1,Full-size pickup,Chevrolet,Avalanche 1500,2002,2013,,gm|Chevrolet|Avalanche 1500
+1,Full-size pickup,Chevrolet,C/K 1500,1988,2027,,gm|Chevrolet|C/K 1500
+1,Full-size pickup,Chevrolet,Silverado 1500,1988,2027,2019-2024,gm|Chevrolet|Silverado 1500
+1,Full-size pickup,Dodge,Ram 1500,1994,2009,,stellantis|Dodge|Ram 1500
+1,Full-size pickup,Ford,F-150,1990,2026,2014-2026,ford|Ford|F-150
+1,Full-size pickup,GMC,Sierra 1500,1999,2027,2019-2022,gm|GMC|Sierra 1500
+1,Full-size pickup,Nissan,Titan,2004,2024,,nissan|Nissan|Titan
+1,Full-size pickup,Nissan,Titan XD,2016,2020,,nissan|Nissan|Titan XD
+1,Full-size pickup,Ram,1500,2010,2027,2014-2026,stellantis|Ram|1500
+1,Full-size pickup,Ram,1500 Classic,2019,2024,,stellantis|Ram|1500 Classic
+1,Full-size pickup,Toyota,T100,1993,1998,,toyota|Toyota|T100
+1,Full-size pickup,Toyota,Tundra,2000,2026,,toyota|Toyota|Tundra
+1,Heavy-duty pickup,Chevrolet,Avalanche 2500,2002,2006,,gm|Chevrolet|Avalanche 2500
+1,Heavy-duty pickup,Chevrolet,C/K 2500,1988,2000,,gm|Chevrolet|C/K 2500
+1,Heavy-duty pickup,Chevrolet,Silverado 2500HD,2001,2027,,gm|Chevrolet|Silverado 2500HD
+1,Heavy-duty pickup,Chevrolet,Silverado 3500,2006,2006,,gm|Chevrolet|Silverado 3500
+1,Heavy-duty pickup,Chevrolet,Silverado 3500HD,2001,2027,,gm|Chevrolet|Silverado 3500HD
+1,Heavy-duty pickup,Chevrolet,Silverado HD,2001,2027,,gm|Chevrolet|Silverado HD
+1,Heavy-duty pickup,Dodge,Ram 2500,1999,2008,,stellantis|Dodge|Ram 2500
+1,Heavy-duty pickup,Dodge,Ram 3500,1999,1999,,stellantis|Dodge|Ram 3500
+1,Heavy-duty pickup,Ford,F-250 Super Duty,1999,2027,,ford|Ford|F-250 Super Duty
+1,Heavy-duty pickup,Ford,F-350 Super Duty,1999,2026,,ford|Ford|F-350 Super Duty
+1,Heavy-duty pickup,Ford,F-450 Super Duty,1999,2026,,ford|Ford|F-450 Super Duty
+1,Heavy-duty pickup,Ford,Super Duty,1999,2027,,ford|Ford|Super Duty
+1,Heavy-duty pickup,GMC,Sierra 2500HD,2006,2027,,gm|GMC|Sierra 2500HD
+1,Heavy-duty pickup,GMC,Sierra 3500,2006,2006,,gm|GMC|Sierra 3500
+1,Heavy-duty pickup,GMC,Sierra 3500HD,2008,2027,,gm|GMC|Sierra 3500HD
+1,Heavy-duty pickup,GMC,Sierra HD,2006,2027,,gm|GMC|Sierra HD
+1,Heavy-duty pickup,Ram,2500,1994,2027,,stellantis|Ram|2500
+1,Heavy-duty pickup,Ram,3500,1994,2026,,stellantis|Ram|3500
+1,Heavy-duty pickup,Ram,Heavy Duty,1994,2027,,stellantis|Ram|Heavy Duty
+1,Midsize/compact pickup,Chevrolet,Colorado,2004,2027,,gm|Chevrolet|Colorado
+1,Midsize/compact pickup,Chevrolet,S-10,1994,2004,,gm|Chevrolet|S-10
+1,Midsize/compact pickup,Chevrolet,SSR,2003,2006,,gm|Chevrolet|SSR
+1,Midsize/compact pickup,Dodge,Dakota,1987,2011,,stellantis|Dodge|Dakota
+1,Midsize/compact pickup,Ford,Explorer Sport Trac,2002,2010,,ford|Ford|Explorer Sport Trac
+1,Midsize/compact pickup,Ford,Maverick,2022,2026,,ford|Ford|Maverick
+1,Midsize/compact pickup,Ford,Ranger,1983,2026,,ford|Ford|Ranger
+1,Midsize/compact pickup,GMC,Canyon,2004,2027,,gm|GMC|Canyon
+1,Midsize/compact pickup,GMC,Sonoma,1991,2004,,gm|GMC|Sonoma
+1,Midsize/compact pickup,Honda,Ridgeline,2006,2026,,honda|Honda|Ridgeline
+1,Midsize/compact pickup,Hyundai,Santa Cruz,2022,2026,,hyundai|Hyundai|Santa Cruz
+1,Midsize/compact pickup,Isuzu,Hombre,1997,2000,,gm|Isuzu|Hombre
+1,Midsize/compact pickup,Isuzu,i-Series,2006,2008,,gm|Isuzu|i-Series
+1,Midsize/compact pickup,Jeep,Gladiator,2020,2026,,stellantis|Jeep|Gladiator
+1,Midsize/compact pickup,Mazda,B-Series,1980,1993,,mazda|Mazda|B-Series
+1,Midsize/compact pickup,Mitsubishi,Raider,2006,2009,,mitsubishi|Mitsubishi|Raider
+1,Midsize/compact pickup,Nissan,Frontier,1998,2026,,nissan|Nissan|Frontier
+1,Midsize/compact pickup,Nissan,Hardbody,1986,1997,,nissan|Nissan|Hardbody
+1,Midsize/compact pickup,Subaru,Baja,2003,2006,,subaru|Subaru|Baja
+1,Midsize/compact pickup,Toyota,Pickup,1986,1995,,toyota|Toyota|Pickup
+1,Midsize/compact pickup,Toyota,Tacoma,1995,2026,,toyota|Toyota|Tacoma
+1,Full-size SUV,Cadillac,Escalade,1999,2026,,gm|Cadillac|Escalade
+1,Full-size SUV,Chevrolet,Suburban,2000,2026,,gm|Chevrolet|Suburban
+1,Full-size SUV,Chevrolet,Tahoe,1992,2026,,gm|Chevrolet|Tahoe
+1,Full-size SUV,Chrysler,Aspen,2007,2009,,stellantis|Chrysler|Aspen
+1,Full-size SUV,Ford,Excursion,2000,2005,,ford|Ford|Excursion
+1,Full-size SUV,Ford,Expedition,1997,2026,,ford|Ford|Expedition
+1,Full-size SUV,GMC,Yukon,1992,2026,,gm|GMC|Yukon
+1,Full-size SUV,Hummer,H1,2006,2006,,gm|Hummer|H1
+1,Full-size SUV,Infiniti,QX4,1997,2003,,nissan|Infiniti|QX4
+1,Full-size SUV,Infiniti,QX80,2004,2026,,nissan|Infiniti|QX80
+1,Full-size SUV,Jeep,Grand Wagoneer,2022,2026,,stellantis|Jeep|Grand Wagoneer
+1,Full-size SUV,Jeep,Wagoneer,2022,2026,,stellantis|Jeep|Wagoneer
+1,Full-size SUV,Lexus,LX,1996,2026,,toyota|Lexus|LX
+1,Full-size SUV,Lincoln,Navigator,1998,2026,,ford|Lincoln|Navigator
+1,Full-size SUV,Nissan,Armada,2004,2026,,nissan|Nissan|Armada
+1,Full-size SUV,Toyota,Land Cruiser,1981,2026,,toyota|Toyota|Land Cruiser
+1,Full-size SUV,Toyota,Sequoia,2001,2026,,toyota|Toyota|Sequoia
+1,Midsize body-on-frame SUV,Chevrolet,Trailblazer,2002,2021,,gm|Chevrolet|Trailblazer
+1,Midsize body-on-frame SUV,Defender,Defender,2020,2025,,tata|Defender|Defender
+1,Midsize body-on-frame SUV,Defender,Defender (classic),1997,2025,,tata|Defender|Defender (classic)
+1,Midsize body-on-frame SUV,Discovery,Discovery,1996,2016,,tata|Discovery|Discovery
+1,Midsize body-on-frame SUV,Discovery,LR3,2005,2009,,tata|Discovery|LR3
+1,Midsize body-on-frame SUV,Discovery,LR4,2010,2016,,tata|Discovery|LR4
+1,Midsize body-on-frame SUV,Dodge,Durango,1998,2026,,stellantis|Dodge|Durango
+1,Midsize body-on-frame SUV,Ford,Bronco,2021,2026,,ford|Ford|Bronco
+1,Midsize body-on-frame SUV,Ford,Explorer,1996,2026,,ford|Ford|Explorer
+1,Midsize body-on-frame SUV,GMC,Envoy,2002,2009,,gm|GMC|Envoy
+1,Midsize body-on-frame SUV,Ineos,Grenadier,2023,2026,,ineos|Ineos|Grenadier
+1,Midsize body-on-frame SUV,Jeep,Wrangler,1987,2026,,stellantis|Jeep|Wrangler
+1,Midsize body-on-frame SUV,Lexus,GX,2003,2026,,toyota|Lexus|GX
+1,Midsize body-on-frame SUV,Mercedes-Benz,G-Class,2002,2026,,mercedes|Mercedes-Benz|G-Class
+1,Midsize body-on-frame SUV,Mercury,Mountaineer,1997,2010,,ford|Mercury|Mountaineer
+1,Midsize body-on-frame SUV,Nissan,Pathfinder,1987,2026,,nissan|Nissan|Pathfinder
+1,Midsize body-on-frame SUV,Nissan,Xterra,2000,2015,,nissan|Nissan|Xterra
+1,Midsize body-on-frame SUV,Toyota,4Runner,1985,2026,,toyota|Toyota|4Runner
+1,Midsize body-on-frame SUV,Toyota,FJ Cruiser,2007,2014,,toyota|Toyota|FJ Cruiser
+2,Electric pickup,Chevrolet,Silverado EV,2024,2026,,gm|Chevrolet|Silverado EV
+2,Electric pickup,Ford,F-150 Lightning,2022,2025,,ford|Ford|F-150 Lightning
+2,Electric pickup,GMC,Hummer EV,2022,2026,,gm|GMC|Hummer EV
+2,Electric pickup,GMC,Sierra EV,2024,2024,,gm|GMC|Sierra EV
+2,Electric pickup,Ram,1500 REV,2027,2027,,stellantis|Ram|1500 REV
+2,Electric pickup,Rivian,R1T,2022,2026,,rivian|Rivian|R1T
+2,Electric pickup,Tesla,Cybertruck,2024,2026,,tesla|Tesla|Cybertruck
+2,Midsize/large crossover SUV,Acura,MDX,2001,2026,,honda|Acura|MDX
+2,Midsize/large crossover SUV,Buick,Enclave,,,,gm|Buick|Enclave
+2,Midsize/large crossover SUV,Cadillac,XT5,,,,gm|Cadillac|XT5
+2,Midsize/large crossover SUV,Cadillac,XT6,,,,gm|Cadillac|XT6
+2,Midsize/large crossover SUV,Chevrolet,Blazer,2019,2026,,gm|Chevrolet|Blazer
+2,Midsize/large crossover SUV,Chevrolet,Traverse,2009,2026,,gm|Chevrolet|Traverse
+2,Midsize/large crossover SUV,Dodge,Journey,2009,2020,,stellantis|Dodge|Journey
+2,Midsize/large crossover SUV,Ford,Edge,2015,2024,,ford|Ford|Edge
+2,Midsize/large crossover SUV,Ford,Flex,2019,2019,,ford|Ford|Flex
+2,Midsize/large crossover SUV,Ford,Freestyle,2005,2009,,ford|Ford|Freestyle
+2,Midsize/large crossover SUV,Ford,Police Interceptor Utility,2020,2020,,ford|Ford|Police Interceptor Utility
+2,Midsize/large crossover SUV,GMC,Acadia,,,,gm|GMC|Acadia
+2,Midsize/large crossover SUV,Genesis,GV80,2021,2026,,hyundai|Genesis|GV80
+2,Midsize/large crossover SUV,Honda,Passport,2019,2026,,honda|Honda|Passport
+2,Midsize/large crossover SUV,Honda,Pilot,2003,2026,,honda|Honda|Pilot
+2,Midsize/large crossover SUV,Hyundai,Palisade,2020,2026,,hyundai|Hyundai|Palisade
+2,Midsize/large crossover SUV,Hyundai,Santa Fe,2007,2026,,hyundai|Hyundai|Santa Fe
+2,Midsize/large crossover SUV,Infiniti,QX60,2013,2024,,nissan|Infiniti|QX60
+2,Midsize/large crossover SUV,Jeep,Cherokee,1987,2001,,stellantis|Jeep|Cherokee
+2,Midsize/large crossover SUV,Jeep,Grand Cherokee,1993,2026,,stellantis|Jeep|Grand Cherokee
+2,Midsize/large crossover SUV,Jeep,Grand Cherokee L,2021,2025,,stellantis|Jeep|Grand Cherokee L
+2,Midsize/large crossover SUV,Kia,Borrego,2009,2009,,hyundai|Kia|Borrego
+2,Midsize/large crossover SUV,Kia,Sorento,2003,2026,,hyundai|Kia|Sorento
+2,Midsize/large crossover SUV,Kia,Telluride,2020,2027,,hyundai|Kia|Telluride
+2,Midsize/large crossover SUV,Lexus,RX,1999,2026,,toyota|Lexus|RX
+2,Midsize/large crossover SUV,Lexus,TX,2024,2026,,toyota|Lexus|TX
+2,Midsize/large crossover SUV,Lincoln,Aviator,2020,2026,,ford|Lincoln|Aviator
+2,Midsize/large crossover SUV,Lincoln,Nautilus,2024,2026,,ford|Lincoln|Nautilus
+2,Midsize/large crossover SUV,Mazda,CX-70,2025,2025,,mazda|Mazda|CX-70
+2,Midsize/large crossover SUV,Mazda,CX-9,2007,2023,,mazda|Mazda|CX-9
+2,Midsize/large crossover SUV,Mazda,CX-90,2024,2027,,mazda|Mazda|CX-90
+2,Midsize/large crossover SUV,Mitsubishi,Outlander,,,,mitsubishi|Mitsubishi|Outlander
+2,Midsize/large crossover SUV,Nissan,Murano,2003,2026,,nissan|Nissan|Murano
+2,Midsize/large crossover SUV,Saturn,Outlook,2007,2010,,gm|Saturn|Outlook
+2,Midsize/large crossover SUV,Subaru,Ascent,2019,2026,,subaru|Subaru|Ascent
+2,Midsize/large crossover SUV,Toyota,Grand Highlander,2024,2026,,toyota|Toyota|Grand Highlander
+2,Midsize/large crossover SUV,Toyota,Highlander,2001,2026,,toyota|Toyota|Highlander
+2,Midsize/large crossover SUV,Volkswagen,Atlas,2018,2026,,vw|Volkswagen|Atlas
+2,Midsize/large crossover SUV,Volkswagen,Touareg,2008,2017,,vw|Volkswagen|Touareg
+2,Luxury/performance SUV,Alfa Romeo,Stelvio,,,,stellantis|Alfa Romeo|Stelvio
+2,Luxury/performance SUV,Aston Martin,DBX,2021,2026,,aston|Aston Martin|DBX
+2,Luxury/performance SUV,Aston Martin,DBX707,,,,aston|Aston Martin|DBX707
+2,Luxury/performance SUV,Audi,Q7,2007,2025,,vw|Audi|Q7
+2,Luxury/performance SUV,Audi,RS Q8,2020,2026,,vw|Audi|RS Q8
+2,Luxury/performance SUV,Audi,SQ7,2020,2025,,vw|Audi|SQ7
+2,Luxury/performance SUV,BMW,X5,2000,2026,,bmw|BMW|X5
+2,Luxury/performance SUV,BMW,X5 M,2010,2024,,bmw|BMW|X5 M
+2,Luxury/performance SUV,BMW,X6,2008,2026,,bmw|BMW|X6
+2,Luxury/performance SUV,BMW,X7,2019,2026,,bmw|BMW|X7
+2,Luxury/performance SUV,BMW,XM,2024,2026,,bmw|BMW|XM
+2,Luxury/performance SUV,Bentley,Bentayga,,,,vw|Bentley|Bentayga
+2,Luxury/performance SUV,Genesis,GV70,2022,2026,,hyundai|Genesis|GV70
+2,Luxury/performance SUV,Lamborghini,Urus,2019,2022,,vw|Lamborghini|Urus
+2,Luxury/performance SUV,Lincoln,Corsair,2020,2026,,ford|Lincoln|Corsair
+2,Luxury/performance SUV,Maserati,Grecale,,,,stellantis|Maserati|Grecale
+2,Luxury/performance SUV,Mercedes-AMG,GLE 63,,,,mercedes|Mercedes-AMG|GLE 63
+2,Luxury/performance SUV,Mercedes-Benz,GLE,1998,2026,,mercedes|Mercedes-Benz|GLE
+2,Luxury/performance SUV,Mercedes-Benz,GLS,2007,2026,,mercedes|Mercedes-Benz|GLS
+2,Luxury/performance SUV,Mercedes-Maybach,GLS 600,,,,mercedes|Mercedes-Maybach|GLS 600
+2,Luxury/performance SUV,Porsche,Cayenne,2003,2026,,vw|Porsche|Cayenne
+2,Luxury/performance SUV,Range Rover,Range Rover,1978,2026,,tata|Range Rover|Range Rover
+2,Luxury/performance SUV,Range Rover,Range Rover Sport,2006,2024,,tata|Range Rover|Range Rover Sport
+2,Luxury/performance SUV,Range Rover,Velar,2018,2019,,tata|Range Rover|Velar
+2,Luxury/performance SUV,Rolls-Royce,Cullinan,,,,bmw|Rolls-Royce|Cullinan
+2,Luxury/performance SUV,Volvo,XC90,2003,2026,,geely|Volvo|XC90
+2,Full-size van,Chevrolet,Express,,,,gm|Chevrolet|Express
+2,Full-size van,Ford,E-Series,,,,ford|Ford|E-Series
+2,Full-size van,Ford,E-Transit,,,,ford|Ford|E-Transit
+2,Full-size van,Ford,Transit,2015,2026,,ford|Ford|Transit
+2,Full-size van,Mercedes-Benz,Sprinter,2023,2024,,mercedes|Mercedes-Benz|Sprinter
+2,Full-size van,Ram,ProMaster,2014,2026,,stellantis|Ram|ProMaster
+3,Chassis cab,Ford,F-350 Chassis Cab,2014,2024,,ford|Ford|F-350 Chassis Cab
+3,Chassis cab,Ford,F-450 Chassis Cab,2014,2024,,ford|Ford|F-450 Chassis Cab
+3,Chassis cab,Ford,F-550 Chassis Cab,2014,2024,,ford|Ford|F-550 Chassis Cab
+3,Chassis cab,Ford,F-600 Chassis Cab,2024,2024,,ford|Ford|F-600 Chassis Cab
+3,Chassis cab,Ram,3500 Chassis Cab,2007,2025,,stellantis|Ram|3500 Chassis Cab
+3,Chassis cab,Ram,4500 Chassis Cab,2024,2025,,stellantis|Ram|4500 Chassis Cab
+3,Chassis cab,Ram,5500 Chassis Cab,2024,2025,,stellantis|Ram|5500 Chassis Cab
+3,Electric SUV,BMW,iX,2022,2026,,bmw|BMW|iX
+3,Electric SUV,Cadillac,Escalade IQ,2025,2026,,gm|Cadillac|Escalade IQ
+3,Electric SUV,Cadillac,Lyriq,2023,2026,,gm|Cadillac|Lyriq
+3,Electric SUV,Cadillac,Vistiq,,,,gm|Cadillac|Vistiq
+3,Electric SUV,Chevrolet,Blazer EV,2024,2026,,gm|Chevrolet|Blazer EV
+3,Electric SUV,Chevrolet,Equinox EV,2024,2026,,gm|Chevrolet|Equinox EV
+3,Electric SUV,Ford,Mustang Mach-E,2021,2026,,ford|Ford|Mustang Mach-E
+3,Electric SUV,Hyundai,Ioniq 9,2026,2026,,hyundai|Hyundai|Ioniq 9
+3,Electric SUV,Jeep,Wagoneer S,,,,stellantis|Jeep|Wagoneer S
+3,Electric SUV,Kia,EV9,2024,2026,,hyundai|Kia|EV9
+3,Electric SUV,Lucid,Gravity,2025,2026,,lucid|Lucid|Gravity
+3,Electric SUV,Mercedes-Benz,EQS,2022,2026,,mercedes|Mercedes-Benz|EQS
+3,Electric SUV,Rivian,R1S,2025,2026,,rivian|Rivian|R1S
+3,Electric SUV,Scout Motors,Terra,,,,vw|Scout Motors|Terra
+3,Electric SUV,Scout Motors,Traveler,,,,vw|Scout Motors|Traveler
+3,Electric SUV,Tesla,Model X,,,,tesla|Tesla|Model X
+3,Electric SUV,Tesla,Model Y,2026,2026,,tesla|Tesla|Model Y
+3,Electric SUV,Volkswagen,ID.4,2021,2026,,vw|Volkswagen|ID.4
+3,Electric SUV,Volvo,EX90,2025,2026,,geely|Volvo|EX90
+3,Compact SUV (light towing),Acura,RDX,2007,2026,,honda|Acura|RDX
+3,Compact SUV (light towing),Audi,Q5,2009,2026,,vw|Audi|Q5
+3,Compact SUV (light towing),BMW,X3,2004,2025,,bmw|BMW|X3
+3,Compact SUV (light towing),Buick,Envision,,,,gm|Buick|Envision
+3,Compact SUV (light towing),Chevrolet,Equinox,2010,2026,,gm|Chevrolet|Equinox
+3,Compact SUV (light towing),Ford,Bronco Sport,2021,2026,,ford|Ford|Bronco Sport
+3,Compact SUV (light towing),Ford,Escape,2020,2026,,ford|Ford|Escape
+3,Compact SUV (light towing),GMC,Terrain,,,,gm|GMC|Terrain
+3,Compact SUV (light towing),Honda,CR-V,2001,2026,,honda|Honda|CR-V
+3,Compact SUV (light towing),Honda,Element,2003,2011,,honda|Honda|Element
+3,Compact SUV (light towing),Hyundai,Tucson,2005,2026,,hyundai|Hyundai|Tucson
+3,Compact SUV (light towing),Jeep,Compass,,,,stellantis|Jeep|Compass
+3,Compact SUV (light towing),Jeep,Renegade,,,,stellantis|Jeep|Renegade
+3,Compact SUV (light towing),Kia,Sportage,1995,2026,,hyundai|Kia|Sportage
+3,Compact SUV (light towing),Lexus,NX,2015,2026,,toyota|Lexus|NX
+3,Compact SUV (light towing),Mazda,CX-5,2013,2027,,mazda|Mazda|CX-5
+3,Compact SUV (light towing),Mazda,CX-50,2023,2026,,mazda|Mazda|CX-50
+3,Compact SUV (light towing),Mazda,Tribute,2005,2011,,mazda|Mazda|Tribute
+3,Compact SUV (light towing),Mercedes-Benz,GLC,2016,2026,,mercedes|Mercedes-Benz|GLC
+3,Compact SUV (light towing),Mercury,Mariner,2005,2011,,ford|Mercury|Mariner
+3,Compact SUV (light towing),Nissan,Rogue,2008,2026,,nissan|Nissan|Rogue
+3,Compact SUV (light towing),Porsche,Macan,2015,2026,,vw|Porsche|Macan
+3,Compact SUV (light towing),Saturn,Vue,2002,2010,,gm|Saturn|Vue
+3,Compact SUV (light towing),Subaru,Forester,2009,2026,,subaru|Subaru|Forester
+3,Compact SUV (light towing),Subaru,Outback,2010,2026,,subaru|Subaru|Outback
+3,Compact SUV (light towing),Toyota,RAV4,1996,2026,,toyota|Toyota|RAV4
+3,Compact SUV (light towing),Toyota,Venza,2009,2024,,toyota|Toyota|Venza
+3,Compact SUV (light towing),Volkswagen,Tiguan,2009,2026,,vw|Volkswagen|Tiguan
+3,Compact SUV (light towing),Volvo,XC60,2018,2026,,geely|Volvo|XC60
+3,Minivan,Chrysler,Pacifica,2004,2026,,stellantis|Chrysler|Pacifica
+3,Minivan,Chrysler,Town & Country,1990,2016,,stellantis|Chrysler|Town & Country
+3,Minivan,Dodge,Grand Caravan,2008,2020,,stellantis|Dodge|Grand Caravan
+3,Minivan,Honda,Odyssey,2001,2026,,honda|Honda|Odyssey
+3,Minivan,Kia,Carnival,2022,2026,,hyundai|Kia|Carnival
+3,Minivan,Kia,Sedona,2002,2021,,hyundai|Kia|Sedona
+3,Minivan,Toyota,Sienna,1998,2026,,toyota|Toyota|Sienna

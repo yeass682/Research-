@@ -1,0 +1,43 @@
+TOW RATINGS RESEARCH BRIEF
+Give this file and tow-models.csv to the research AI.
+
+GOAL
+For each vehicle in tow-models.csv, collect the maker's conventional (ball-hitch) towing rating
+for every engine and configuration, for each US model year it was sold.
+Start from 1990 or the first year it was sold, whichever is later.
+Do priority 1 rows first, then 2, then 3.
+"already_have_years" lists years we already have. Skip those.
+
+SOURCES, BEST FIRST
+1. The maker's own trailering or towing guide, spec sheet, brochure or order guide for that model year.
+2. An editorial article that ties each figure to a named engine (GM Authority, Cars.com articles,
+   MotorTrend, Car and Driver, Edmunds editorial and similar).
+3. Do NOT use per-trim tables on Cars.com, KBB, towingspecs, autopadre or similar aggregators for GM
+   trucks. Their figures are each style's top rating with any engine, not the rating for the
+   engine they list.
+Prefer US-market documents. If you use a Canadian or other-market document, say so in "notes".
+
+OUTPUT: ONE CSV, ONE ROW PER RATING, WITH THESE COLUMNS
+site_key,model_year,engine,cab,bed,drive,axle,trim_or_package,towing_lb,source_name,source_url,notes
+
+  site_key         copy it from tow-models.csv, for example gm|GMC|Sierra 1500
+  model_year       e.g. 2021
+  engine           as the source prints it, e.g. "3.0L Duramax I-6 turbo-diesel" or "5.3L V8 (L84)"
+  cab              Regular Cab / Double Cab / Crew Cab / SuperCab / SuperCrew / Quad Cab / CrewMax and so on;
+                   blank for SUVs and vans
+  bed              as printed, e.g. "5.8 ft", "Short Bed", "6'4\"", or the wheelbase if that's all the source gives
+  drive            2WD / 4WD / AWD / RWD
+  axle             e.g. 3.42, blank if not given
+  trim_or_package  only if the row names one, e.g. "Max Trailering Package", "AT4", "Tow package"
+  towing_lb        a plain number, e.g. 9300
+  source_name      e.g. "GM 2021 Sierra 1500 trailering chart"
+  source_url       a direct link to the page or PDF
+  notes            anything odd, e.g. "Canadian chart", or "figure needs the tow package"
+
+RULES
+- Copy figures exactly. Never estimate, average or fill in a figure.
+- If a source gives only a maximum per engine, write one row with cab, bed and axle blank.
+- If two sources disagree, include both rows and add "sources differ" in notes.
+- If you can't find a qualifying source for a model year, add one row with towing_lb blank and
+  notes "no source found".
+- If a site blocks automated access, skip it. Don't work around the block.
