@@ -1,0 +1,46 @@
+# source: cars.com
+# url: https://www.cars.com/research/chevrolet-silverado_1500-2020/
+# page_year: 2020
+# complete: yes
+title	engine	drivetrain	payload	towing
+2WD Reg Cab 140" Work Truck	Gas V6	Rear Wheel Drive	2,431 lbs	10,000 lbs
+2WD Double Cab 147" Work Truck	Gas V6	Rear Wheel Drive	2,202 lbs	9,700 lbs
+4WD Reg Cab 140" Work Truck	Gas V6	Four Wheel Drive	2,318 lbs	9,800 lbs
+2WD Double Cab 147" Custom	Gas V6	Rear Wheel Drive	2,202 lbs	9,700 lbs
+2WD Crew Cab 147" Work Truck	Gas V6	Rear Wheel Drive	2,198 lbs	9,700 lbs
+2WD Crew Cab 157" Work Truck	Gas V6	Rear Wheel Drive	2,126 lbs	9,600 lbs
+4WD Double Cab 147" Work Truck	Gas V6	Four Wheel Drive	2,185 lbs	9,500 lbs
+2WD Crew Cab 147" Custom	Gas V6	Rear Wheel Drive	2,198 lbs	9,700 lbs
+2WD Double Cab 147" LT	Turbocharged Gas I4	Rear Wheel Drive	2,202 lbs	11,600 lbs
+2WD Crew Cab 157" Custom	Gas V6	Rear Wheel Drive	2,126 lbs	9,600 lbs
+4WD Double Cab 147" Custom	Gas V6	Four Wheel Drive	2,185 lbs	9,500 lbs
+4WD Crew Cab 147" Work Truck	Gas V6	Four Wheel Drive	2,185 lbs	9,500 lbs
+4WD Crew Cab 157" Work Truck	Gas V6	Four Wheel Drive	2,133 lbs	9,500 lbs
+2WD Double Cab 147" RST	Turbocharged Gas I4	Rear Wheel Drive	2,202 lbs	11,600 lbs
+2WD Crew Cab 147" LT	Turbocharged Gas I4	Rear Wheel Drive	2,198 lbs	11,500 lbs
+4WD Double Cab 147" Custom Trail Boss	Gas V6	Four Wheel Drive	2,085 lbs	9,500 lbs
+2WD Crew Cab 157" LT	Turbocharged Gas I4	Rear Wheel Drive	2,126 lbs	11,400 lbs
+4WD Crew Cab 147" Custom	Gas V6	Four Wheel Drive	2,185 lbs	11,000 lbs
+4WD Double Cab 147" LT	Turbocharged Gas I4	Four Wheel Drive	2,185 lbs	11,400 lbs
+4WD Crew Cab 157" Custom	Gas V6	Four Wheel Drive	2,133 lbs	9,500 lbs
+2WD Crew Cab 147" RST	Turbocharged Gas I4	Rear Wheel Drive	2,198 lbs	11,500 lbs
+2WD Crew Cab 157" RST	Turbocharged Gas I4	Rear Wheel Drive	2,126 lbs	11,400 lbs
+4WD Crew Cab 147" Custom Trail Boss	Gas V6	Four Wheel Drive	2,085 lbs	9,500 lbs
+4WD Double Cab 147" RST	Turbocharged Gas I4	Four Wheel Drive	2,185 lbs	13,400 lbs
+4WD Crew Cab 157" Custom Trail Boss	Gas V6	Four Wheel Drive	2,033 lbs	9,400 lbs
+4WD Crew Cab 147" LT	Turbocharged Gas I4	Four Wheel Drive	2,185 lbs	11,300 lbs
+4WD Crew Cab 157" LT	Turbocharged Gas I4	Four Wheel Drive	2,133 lbs	11,300 lbs
+2WD Double Cab 147" LTZ	Gas V8	Rear Wheel Drive	2,202 lbs	11,600 lbs
+4WD Crew Cab 147" RST	Turbocharged Gas I4	Four Wheel Drive	2,185 lbs	12,000 lbs
+4WD Crew Cab 157" RST	Turbocharged Gas I4	Four Wheel Drive	2,133 lbs	11,900 lbs
+2WD Crew Cab 147" LTZ	Gas V8	Rear Wheel Drive	2,298 lbs	11,500 lbs
+2WD Crew Cab 157" LTZ	Gas V8	Rear Wheel Drive	2,226 lbs	11,400 lbs
+4WD Double Cab 147" LTZ	Gas V8	Four Wheel Drive	2,185 lbs	13,400 lbs
+4WD Crew Cab 147" LT Trail Boss	Gas V8	Four Wheel Drive	2,185 lbs	9,400 lbs
+4WD Crew Cab 147" LTZ	Gas V8	Four Wheel Drive	2,285 lbs	12,000 lbs
+4WD Crew Cab 157" LT Trail Boss	Gas V8	Four Wheel Drive	2,133 lbs	9,400 lbs
+4WD Crew Cab 157" LTZ	Gas V8	Four Wheel Drive	2,233 lbs	11,900 lbs
+2WD Crew Cab 147" High Country	Gas V8	Rear Wheel Drive	2,298 lbs	9,800 lbs
+2WD Crew Cab 157" High Country	Gas V8	Rear Wheel Drive	2,226 lbs	9,700 lbs
+4WD Crew Cab 147" High Country	Gas V8	Four Wheel Drive	2,285 lbs	12,000 lbs
+4WD Crew Cab 157" High Country	Gas V8	Four Wheel Drive	2,233 lbs	11,900 lbs
