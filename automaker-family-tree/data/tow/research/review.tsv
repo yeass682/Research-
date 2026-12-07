@@ -1,0 +1,6 @@
+# Rows held back after review. A row is dropped when every non-blank field here matches it.
+# source = text the source_name contains. reason is for the record (not shown on the page).
+site_key	model_year	engine	cab	drive	towing_lb	source	reason
+nissan|Nissan|Titan XD	2017	5.6L Endurance® V8	King Cab	2WD	12510	press kit	gas King Cab figure equals the diesel's; 2017 owner's manual and 2018 press kit give 11,380
+nissan|Nissan|Titan XD	2017	5.6L Endurance® V8	King Cab	4WD	12160	press kit	gas King Cab figure equals the diesel's; 2017 owner's manual and 2018 press kit give 11,060
+gm|Chevrolet|Avalanche 1500	2007	6000 V8					the site's 2007 Avalanche lineup has no 6.0L card

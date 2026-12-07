@@ -28,7 +28,7 @@
   document.head.append(st);}
  const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const LB=n=>n.toLocaleString('en-US')+' lb';
- const CABO=['Regular cab','Extended cab','SuperCab','Double cab','Quad Cab','King Cab','Access Cab','XtraCab','Crew cab','SuperCrew','CrewMax','Mega Cab',''];
+ const CABO=['Regular cab','Single Cab','Extended cab','SuperCab','Double cab','Quad Cab','King Cab','Access Cab','XtraCab','Crew cab','SuperCrew','CrewMax','Mega Cab',''];
  const DRO=['2WD','RWD','FWD','4WD','AWD',''];
  function yrs(t){const m=String(t).match(/(\d{4})(?:\s*[–-]\s*(\d{4}|now))?/);if(!m)return null;return [+m[1],m[2]?(m[2]==='now'?9999:+m[2]):+m[1]];}
  function groups(rows){const g=new Map();rows.forEach(r=>{const k=[r.c,r.b,r.d,r.x,r.w].join('|');if(!g.has(k))g.set(k,{c:r.c,b:r.b,d:r.d,x:r.x,w:r.w,t:[]});const t=r.t||'';if(!g.get(k).t.includes(t))g.get(k).t.push(t);});
@@ -38,10 +38,10 @@
  function blockHTML(y,blocks,eid){let h='',any=false;const notes=new Set();
   blocks.forEach(bl=>{const rows=bl.r.filter(r=>r.e.includes(eid));if(!rows.length)return;any=true;rows.forEach(r=>{if(r.n)notes.add(r.n);});
    const gs=groups(rows);const ws=rows.map(r=>r.w).filter(w=>w!=null);const lo=Math.min(...ws),hi=Math.max(...ws);
-   const src=bl.sn||(bl.s==='kbb'?'KBB':'Cars.com');const what=bl.sw||(bl.s==='kbb'?'spec table':'trim table');
-   h+=(h?'<div class="tc-sub">'+src+' '+what+'</div>':'');
+   const src=bl.sn||(bl.s==='kbb'?'KBB':'Cars.com');const what=bl.sw!=null?bl.sw:(bl.s==='kbb'?'spec table':'trim table');
+   h+=(h?'<div class="tc-sub">'+E((src+' '+what).trim())+'</div>':'');
    h+='<p class="tc-rng">'+(ws.length?'<b>'+(lo===hi?LB(lo):lo.toLocaleString('en-US')+'–'+LB(hi))+'</b> across '+gs.length+' configuration'+(gs.length===1?'':'s'):'No tow figure listed')+
-     ' · <a href="'+E(bl.u)+'" target="_blank" rel="noopener">'+(bl.s==='cars'||bl.s==='kbb'?src+' '+y+' '+what:src)+'</a></p>';
+     ' · <a href="'+E(bl.u)+'" target="_blank" rel="noopener">'+E(bl.s==='cars'||bl.s==='kbb'?src+' '+y+' '+what:src)+'</a></p>';
    const head=gs.slice(0,8),rest=gs.slice(8);
    h+='<ul>'+head.map(li).join('')+'</ul>';
    if(rest.length)h+='<details class="tc-more"><summary>Show '+rest.length+' more configuration'+(rest.length===1?'':'s')+'</summary><ul>'+rest.map(li).join('')+'</ul></details>';

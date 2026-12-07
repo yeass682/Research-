@@ -1,17 +1,17 @@
 priority,category,brand,model,site_first_year,site_last_year,already_have_years,site_key
-1,Full-size pickup,Chevrolet,Avalanche 1500,2002,2013,,gm|Chevrolet|Avalanche 1500
+1,Full-size pickup,Chevrolet,Avalanche 1500,2002,2013,2002-2013,gm|Chevrolet|Avalanche 1500
 1,Full-size pickup,Chevrolet,C/K 1500,1988,2027,,gm|Chevrolet|C/K 1500
 1,Full-size pickup,Chevrolet,Silverado 1500,1988,2027,2019-2024,gm|Chevrolet|Silverado 1500
 1,Full-size pickup,Dodge,Ram 1500,1994,2009,,stellantis|Dodge|Ram 1500
 1,Full-size pickup,Ford,F-150,1990,2026,2014-2026,ford|Ford|F-150
 1,Full-size pickup,GMC,Sierra 1500,1999,2027,2019-2022,gm|GMC|Sierra 1500
-1,Full-size pickup,Nissan,Titan,2004,2024,,nissan|Nissan|Titan
-1,Full-size pickup,Nissan,Titan XD,2016,2020,,nissan|Nissan|Titan XD
+1,Full-size pickup,Nissan,Titan,2004,2024,2004-2015;2017-2024,nissan|Nissan|Titan
+1,Full-size pickup,Nissan,Titan XD,2016,2020,2016-2020,nissan|Nissan|Titan XD
 1,Full-size pickup,Ram,1500,2010,2027,2014-2026,stellantis|Ram|1500
 1,Full-size pickup,Ram,1500 Classic,2019,2024,,stellantis|Ram|1500 Classic
 1,Full-size pickup,Toyota,T100,1993,1998,,toyota|Toyota|T100
 1,Full-size pickup,Toyota,Tundra,2000,2026,,toyota|Toyota|Tundra
-1,Heavy-duty pickup,Chevrolet,Avalanche 2500,2002,2006,,gm|Chevrolet|Avalanche 2500
+1,Heavy-duty pickup,Chevrolet,Avalanche 2500,2002,2006,2002-2006,gm|Chevrolet|Avalanche 2500
 1,Heavy-duty pickup,Chevrolet,C/K 2500,1988,2000,,gm|Chevrolet|C/K 2500
 1,Heavy-duty pickup,Chevrolet,Silverado 2500HD,2001,2027,,gm|Chevrolet|Silverado 2500HD
 1,Heavy-duty pickup,Chevrolet,Silverado 3500,2006,2006,,gm|Chevrolet|Silverado 3500
