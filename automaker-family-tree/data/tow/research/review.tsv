@@ -1,6 +1,14 @@
-# Rows held back after review. A row is dropped when every non-blank field here matches it.
-# source = text the source_name contains. reason is for the record (not shown on the page).
-site_key	model_year	engine	cab	drive	towing_lb	source	reason
-nissan|Nissan|Titan XD	2017	5.6L Endurance® V8	King Cab	2WD	12510	press kit	gas King Cab figure equals the diesel's; 2017 owner's manual and 2018 press kit give 11,380
-nissan|Nissan|Titan XD	2017	5.6L Endurance® V8	King Cab	4WD	12160	press kit	gas King Cab figure equals the diesel's; 2017 owner's manual and 2018 press kit give 11,060
-gm|Chevrolet|Avalanche 1500	2007	6000 V8					the site's 2007 Avalanche lineup has no 6.0L card
+# Rows held back after review, or given a note. A row matches when every non-blank field here matches it ("(none)" = the CSV cell is blank).
+# source = text the source_name contains. action: drop (left out; reason is for the record) or note (reason is shown on the card; start it
+# with "Sources differ:" to show it as Differ).
+site_key	model_year	engine	cab	bed	drive	axle	trim_or_package	towing_lb	source	action	reason
+nissan|Nissan|Titan XD	2017	5.6L Endurance® V8	King Cab		2WD			12510	press kit	drop	gas King Cab figure equals the diesel's; 2017 owner's manual and 2018 press kit give 11,380
+nissan|Nissan|Titan XD	2017	5.6L Endurance® V8	King Cab		4WD			12160	press kit	drop	gas King Cab figure equals the diesel's; 2017 owner's manual and 2018 press kit give 11,060
+gm|Chevrolet|Avalanche 1500	2007	6000 V8								drop	the site's 2007 Avalanche lineup has no 6.0L card
+gm|Chevrolet|Silverado 1500	2007	6000 V8					1500HD			drop	Classic 6.0L rows other than the SS: the site's 2007 Classic lineup has only the SS's LQ9 card (the 1500HD used the LQ4)
+gm|Chevrolet|Silverado 1500	2007	6000 V8					(none)			drop	Classic 6.0L rows other than the SS: the site's 2007 Classic lineup has only the SS's LQ9 card (the 1500HD used the LQ4)
+gm|GMC|Sierra 1500	2007	6.0L V8	Crew Cab	Short Box	2WD	3.73	(none)	10200		drop	GMC chart misread: these figures match the Silverado's NHT-package rows; the twin Chevrolet chart has 8,700 (crew short), 8,800 (ext standard) without NHT and no ext-short NHT row
+gm|GMC|Sierra 1500	2007	6.0L V8	Extended Cab	Standard Box	2WD	3.73	(none)	10300		drop	GMC chart misread: these figures match the Silverado's NHT-package rows; the twin Chevrolet chart has 8,700 (crew short), 8,800 (ext standard) without NHT and no ext-short NHT row
+gm|GMC|Sierra 1500	2007	6.0L V8	Extended Cab	Short Box	2WD	3.73		8700		drop	GMC chart misread: these figures match the Silverado's NHT-package rows; the twin Chevrolet chart has 8,700 (crew short), 8,800 (ext standard) without NHT and no ext-short NHT row
+gm|GMC|Sierra 1500	2015	EcoTec3 5.3L V-8	Double Cab	Standard Box	4WD	3.42		9200		note	Sources differ: for the Double Cab standard box 4WD, 3.42 axle, GMC's 2015 guide gives 9,200 lb and Chevrolet's gives 9,500 lb; the two guides agree on every other row. GMC's copy couldn't be checked (gmc.com refuses automated access).
+gm|Chevrolet|Silverado 1500	2015	EcoTec3 5.3L V8	Double Cab	Standard Box	4WD	3.42		9500		note	Sources differ: for the Double Cab standard box 4WD, 3.42 axle, GMC's 2015 guide gives 9,200 lb and Chevrolet's gives 9,500 lb; the two guides agree on every other row. GMC's copy couldn't be checked (gmc.com refuses automated access).

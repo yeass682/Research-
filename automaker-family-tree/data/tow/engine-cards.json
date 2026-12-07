@@ -85,6 +85,1288 @@
    ]
   ]
  },
+ "gm|Chevrolet|Silverado 1500": {
+  "1988": [
+   [
+    "gm:lh6",
+    "6.2L Detroit Diesel V8 (LH6 / LL4)"
+   ],
+   [
+    "gm:lb4",
+    "4.3L LB4 throttle-body V6"
+   ],
+   [
+    "gm:l03",
+    "5.0L L03 throttle-body V8"
+   ],
+   [
+    "gm:l05",
+    "5.7L L05 throttle-body V8"
+   ]
+  ],
+  "1989": [
+   [
+    "gm:lh6",
+    "6.2L Detroit Diesel V8 (LH6 / LL4)"
+   ],
+   [
+    "gm:lb4",
+    "4.3L LB4 throttle-body V6"
+   ],
+   [
+    "gm:l03",
+    "5.0L L03 throttle-body V8"
+   ],
+   [
+    "gm:l05",
+    "5.7L L05 throttle-body V8"
+   ]
+  ],
+  "1990": [
+   [
+    "gm:lb4",
+    "4.3L LB4 throttle-body V6"
+   ],
+   [
+    "gm:l03",
+    "5.0L L03 throttle-body V8"
+   ],
+   [
+    "gm:l05",
+    "5.7L L05 throttle-body V8"
+   ],
+   [
+    "gm:bb454",
+    "7.4L big-block V8 (454)"
+   ]
+  ],
+  "1991": [
+   [
+    "gm:lh6",
+    "6.2L Detroit Diesel V8 (LH6 / LL4)"
+   ],
+   [
+    "gm:lb4",
+    "4.3L LB4 throttle-body V6"
+   ],
+   [
+    "gm:l03",
+    "5.0L L03 throttle-body V8"
+   ],
+   [
+    "gm:l05",
+    "5.7L L05 throttle-body V8"
+   ],
+   [
+    "gm:bb454",
+    "7.4L big-block V8 (454)"
+   ]
+  ],
+  "1992": [
+   [
+    "gm:lh6",
+    "6.2L Detroit Diesel V8 (LH6 / LL4)"
+   ],
+   [
+    "gm:lb4",
+    "4.3L LB4 throttle-body V6"
+   ],
+   [
+    "gm:l03",
+    "5.0L L03 throttle-body V8"
+   ],
+   [
+    "gm:l05",
+    "5.7L L05 throttle-body V8"
+   ],
+   [
+    "gm:bb454",
+    "7.4L big-block V8 (454)"
+   ]
+  ],
+  "1993": [
+   [
+    "gm:lh6",
+    "6.2L Detroit Diesel V8 (LH6 / LL4)"
+   ],
+   [
+    "gm:lb4",
+    "4.3L LB4 throttle-body V6"
+   ],
+   [
+    "gm:l03",
+    "5.0L L03 throttle-body V8"
+   ],
+   [
+    "gm:l05",
+    "5.7L L05 throttle-body V8"
+   ],
+   [
+    "gm:bb454",
+    "7.4L big-block V8 (454)"
+   ]
+  ],
+  "1994": [
+   [
+    "gm:l49",
+    "6.5L L49 naturally aspirated diesel V8"
+   ],
+   [
+    "gm:lb4",
+    "4.3L LB4 throttle-body V6"
+   ],
+   [
+    "gm:l03",
+    "5.0L L03 throttle-body V8"
+   ],
+   [
+    "gm:l56",
+    "6.5L L56 turbodiesel V8"
+   ],
+   [
+    "gm:l05",
+    "5.7L L05 throttle-body V8"
+   ]
+  ],
+  "1995": [
+   [
+    "gm:l49",
+    "6.5L L49 naturally aspirated diesel V8"
+   ],
+   [
+    "gm:lb4",
+    "4.3L LB4 throttle-body V6"
+   ],
+   [
+    "gm:l03",
+    "5.0L L03 throttle-body V8"
+   ],
+   [
+    "gm:l56",
+    "6.5L L56 turbodiesel V8"
+   ],
+   [
+    "gm:l05",
+    "5.7L L05 throttle-body V8"
+   ]
+  ],
+  "1996": [
+   [
+    "gm:l56",
+    "6.5L L56 turbodiesel V8"
+   ],
+   [
+    "gm:l35",
+    "4.3L L35 Vortec V6"
+   ],
+   [
+    "gm:l30",
+    "5.0L L30 Vortec V8"
+   ],
+   [
+    "gm:l31",
+    "5.7L L31 Vortec V8"
+   ]
+  ],
+  "1997": [
+   [
+    "gm:l56",
+    "6.5L L56 turbodiesel V8"
+   ],
+   [
+    "gm:l35",
+    "4.3L L35 Vortec V6"
+   ],
+   [
+    "gm:l30",
+    "5.0L L30 Vortec V8"
+   ],
+   [
+    "gm:l31",
+    "5.7L L31 Vortec V8"
+   ]
+  ],
+  "1998": [
+   [
+    "gm:l56",
+    "6.5L L56 turbodiesel V8"
+   ],
+   [
+    "gm:l35",
+    "4.3L L35 Vortec V6"
+   ],
+   [
+    "gm:l30",
+    "5.0L L30 Vortec V8"
+   ],
+   [
+    "gm:l31",
+    "5.7L L31 Vortec V8"
+   ]
+  ],
+  "1999": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:lr4",
+    "4.8L LR4 Vortec V8"
+   ],
+   [
+    "gm:lm7",
+    "5.3L LM7 Vortec V8"
+   ]
+  ],
+  "2000": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:lr4",
+    "4.8L LR4 Vortec V8"
+   ],
+   [
+    "gm:lm7",
+    "5.3L LM7 Vortec V8"
+   ]
+  ],
+  "2001": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:lr4",
+    "4.8L LR4 Vortec V8"
+   ],
+   [
+    "gm:lm7",
+    "5.3L LM7 Vortec V8"
+   ],
+   [
+    "gm:lq4",
+    "6.0L LQ4 Vortec V8"
+   ]
+  ],
+  "2002": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:lr4",
+    "4.8L LR4 Vortec V8"
+   ],
+   [
+    "gm:lm7",
+    "5.3L LM7 Vortec V8"
+   ],
+   [
+    "gm:lq4",
+    "6.0L LQ4 Vortec V8"
+   ]
+  ],
+  "2003": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:lr4",
+    "4.8L LR4 Vortec V8"
+   ],
+   [
+    "gm:lm7",
+    "5.3L LM7 Vortec V8"
+   ],
+   [
+    "gm:lq4",
+    "6.0L LQ4 Vortec V8"
+   ],
+   [
+    "gm:lq9",
+    "6.0L LQ9 high-output Vortec V8"
+   ]
+  ],
+  "2004": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:lr4",
+    "4.8L LR4 Vortec V8"
+   ],
+   [
+    "gm:lm7",
+    "5.3L LM7 Vortec V8"
+   ],
+   [
+    "gm:lq9",
+    "6.0L LQ9 high-output Vortec V8"
+   ]
+  ],
+  "2005": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:lr4",
+    "4.8L LR4 Vortec V8"
+   ],
+   [
+    "gm:lm7",
+    "5.3L LM7 Vortec V8"
+   ],
+   [
+    "gm:lq4",
+    "6.0L LQ4 Vortec V8"
+   ],
+   [
+    "gm:ho5300",
+    "5.3L aluminum H.O. Vortec V8"
+   ],
+   [
+    "gm:lq9",
+    "6.0L LQ9 high-output Vortec V8"
+   ]
+  ],
+  "2006": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:lr4",
+    "4.8L LR4 Vortec V8"
+   ],
+   [
+    "gm:lm7",
+    "5.3L LM7 Vortec V8"
+   ],
+   [
+    "gm:lq4",
+    "6.0L LQ4 Vortec V8"
+   ],
+   [
+    "gm:ho5300",
+    "5.3L aluminum H.O. Vortec V8"
+   ],
+   [
+    "gm:lq9",
+    "6.0L LQ9 high-output Vortec V8"
+   ]
+  ],
+  "2007": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:lr4",
+    "4.8L LR4 Vortec V8"
+   ],
+   [
+    "gm:lm7",
+    "5.3L LM7 Vortec V8"
+   ],
+   [
+    "gm:ly2",
+    "4.8L LY2 Gen IV Vortec V8"
+   ],
+   [
+    "gm:gen4vortec53",
+    "5.3L Gen IV Vortec V8 · RPO-dependent"
+   ],
+   [
+    "gm:lq9",
+    "6.0L LQ9 high-output Vortec V8"
+   ],
+   [
+    "gm:l76",
+    "6.0L VortecMAX V8 (half-ton)"
+   ]
+  ],
+  "2008": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:ly2",
+    "4.8L LY2 Gen IV Vortec V8"
+   ],
+   [
+    "gm:gen4vortec53",
+    "5.3L Gen IV Vortec V8 · RPO-dependent"
+   ],
+   [
+    "gm:l76",
+    "6.0L VortecMAX V8 (half-ton)"
+   ]
+  ],
+  "2009": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:ly2",
+    "4.8L LY2 Gen IV Vortec V8"
+   ],
+   [
+    "gm:gen4vortec53",
+    "5.3L Gen IV Vortec V8 · RPO-dependent"
+   ],
+   [
+    "gm:lfa60hybrid",
+    "6.0L V8 two-mode hybrid"
+   ],
+   [
+    "gm:l76",
+    "6.0L VortecMAX V8 (half-ton)"
+   ],
+   [
+    "gm:l92",
+    "6.2L L92 Vortec V8"
+   ]
+  ],
+  "2010": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:ly2",
+    "4.8L LY2 Gen IV Vortec V8"
+   ],
+   [
+    "gm:gen4vortec53",
+    "5.3L Gen IV Vortec V8 · RPO-dependent"
+   ],
+   [
+    "gm:lfa60hybrid",
+    "6.0L V8 two-mode hybrid"
+   ],
+   [
+    "gm:l92",
+    "6.2L L92 Vortec V8"
+   ]
+  ],
+  "2011": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:ly2",
+    "4.8L LY2 Gen IV Vortec V8"
+   ],
+   [
+    "gm:gen4vortec53",
+    "5.3L Gen IV Vortec V8 · RPO-dependent"
+   ],
+   [
+    "gm:lfa60hybrid",
+    "6.0L V8 two-mode hybrid"
+   ],
+   [
+    "gm:l92",
+    "6.2L L92 Vortec V8"
+   ]
+  ],
+  "2012": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:ly2",
+    "4.8L LY2 Gen IV Vortec V8"
+   ],
+   [
+    "gm:gen4vortec53",
+    "5.3L Gen IV Vortec V8 · RPO-dependent"
+   ],
+   [
+    "gm:lfa60hybrid",
+    "6.0L V8 two-mode hybrid"
+   ],
+   [
+    "gm:l92",
+    "6.2L L92 Vortec V8"
+   ]
+  ],
+  "2013": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:ly2",
+    "4.8L LY2 Gen IV Vortec V8"
+   ],
+   [
+    "gm:gen4vortec53",
+    "5.3L Gen IV Vortec V8 · RPO-dependent"
+   ],
+   [
+    "gm:lfa60hybrid",
+    "6.0L V8 two-mode hybrid"
+   ],
+   [
+    "gm:l92",
+    "6.2L L92 Vortec V8"
+   ]
+  ],
+  "2014": [
+   [
+    "gm:lv3",
+    "4.3L EcoTec3 LV3 V6"
+   ],
+   [
+    "gm:l83",
+    "5.3L EcoTec3 L83 V8"
+   ],
+   [
+    "gm:l86",
+    "6.2L EcoTec3 L86 V8"
+   ]
+  ],
+  "2015": [
+   [
+    "gm:lv3",
+    "4.3L EcoTec3 LV3 V6"
+   ],
+   [
+    "gm:l83",
+    "5.3L EcoTec3 L83 V8"
+   ],
+   [
+    "gm:l86",
+    "6.2L EcoTec3 L86 V8"
+   ]
+  ],
+  "2016": [
+   [
+    "gm:lv3",
+    "4.3L EcoTec3 LV3 V6"
+   ],
+   [
+    "gm:l83",
+    "5.3L EcoTec3 L83 V8"
+   ],
+   [
+    "gm:l8b",
+    "5.3L V8 + eAssist mild hybrid"
+   ],
+   [
+    "gm:l86",
+    "6.2L EcoTec3 L86 V8"
+   ]
+  ],
+  "2017": [
+   [
+    "gm:lv3",
+    "4.3L EcoTec3 LV3 V6"
+   ],
+   [
+    "gm:l83",
+    "5.3L EcoTec3 L83 V8"
+   ],
+   [
+    "gm:l8b",
+    "5.3L V8 + eAssist mild hybrid"
+   ],
+   [
+    "gm:l86",
+    "6.2L EcoTec3 L86 V8"
+   ]
+  ],
+  "2018": [
+   [
+    "gm:lv3",
+    "4.3L EcoTec3 LV3 V6"
+   ],
+   [
+    "gm:l83",
+    "5.3L EcoTec3 L83 V8"
+   ],
+   [
+    "gm:l8b",
+    "5.3L V8 + eAssist mild hybrid"
+   ],
+   [
+    "gm:l86",
+    "6.2L EcoTec3 L86 V8"
+   ]
+  ],
+  "2019": [
+   [
+    "gm:lv3",
+    "4.3L EcoTec3 LV3 V6"
+   ],
+   [
+    "gm:l3b",
+    "2.7L TurboMax I4"
+   ],
+   [
+    "gm:l84",
+    "5.3L V8"
+   ],
+   [
+    "gm:l82",
+    "5.3L EcoTec3 L82 V8"
+   ],
+   [
+    "gm:l87",
+    "6.2L V8"
+   ],
+   [
+    "gm:callaway62",
+    "6.2L supercharged V8 (Callaway SC602)"
+   ]
+  ],
+  "2020": [
+   [
+    "gm:lm2",
+    "3.0L Duramax LM2 turbodiesel I6"
+   ],
+   [
+    "gm:lv3",
+    "4.3L EcoTec3 LV3 V6"
+   ],
+   [
+    "gm:l3b",
+    "2.7L TurboMax I4"
+   ],
+   [
+    "gm:l84",
+    "5.3L V8"
+   ],
+   [
+    "gm:l82",
+    "5.3L EcoTec3 L82 V8"
+   ],
+   [
+    "gm:l87",
+    "6.2L V8"
+   ]
+  ],
+  "2021": [
+   [
+    "gm:lm2",
+    "3.0L Duramax LM2 turbodiesel I6"
+   ],
+   [
+    "gm:lv3",
+    "4.3L EcoTec3 LV3 V6"
+   ],
+   [
+    "gm:l3b",
+    "2.7L TurboMax I4"
+   ],
+   [
+    "gm:l84",
+    "5.3L V8"
+   ],
+   [
+    "gm:l82",
+    "5.3L EcoTec3 L82 V8"
+   ],
+   [
+    "gm:l87",
+    "6.2L V8"
+   ],
+   [
+    "gm:callaway62",
+    "6.2L supercharged V8 (Callaway SC602)"
+   ]
+  ],
+  "2022": [
+   [
+    "gm:lm2",
+    "3.0L Duramax LM2 turbodiesel I6"
+   ],
+   [
+    "gm:lv3",
+    "4.3L EcoTec3 LV3 V6"
+   ],
+   [
+    "gm:l3b",
+    "2.7L TurboMax I4"
+   ],
+   [
+    "gm:l84",
+    "5.3L V8"
+   ],
+   [
+    "gm:l87",
+    "6.2L V8"
+   ]
+  ],
+  "2023": [
+   [
+    "gm:lz0",
+    "3.0L Duramax inline-6 diesel"
+   ],
+   [
+    "gm:l3b",
+    "2.7L TurboMax I4"
+   ],
+   [
+    "gm:l84",
+    "5.3L V8"
+   ],
+   [
+    "gm:l87",
+    "6.2L V8"
+   ]
+  ],
+  "2024": [
+   [
+    "gm:lz0",
+    "3.0L Duramax inline-6 diesel"
+   ],
+   [
+    "gm:l3b",
+    "2.7L TurboMax I4"
+   ],
+   [
+    "gm:l84",
+    "5.3L V8"
+   ],
+   [
+    "gm:l87",
+    "6.2L V8"
+   ],
+   [
+    "gm:yenko53",
+    "5.3L supercharged V8 (Yenko/SC)"
+   ],
+   [
+    "gm:yenko62",
+    "6.2L supercharged V8 (Yenko/SC)"
+   ]
+  ],
+  "2025": [
+   [
+    "gm:lz0",
+    "3.0L Duramax inline-6 diesel"
+   ],
+   [
+    "gm:l3b",
+    "2.7L TurboMax I4"
+   ],
+   [
+    "gm:l84",
+    "5.3L V8"
+   ],
+   [
+    "gm:l87",
+    "6.2L V8"
+   ]
+  ],
+  "2026": [
+   [
+    "gm:lz0",
+    "3.0L Duramax inline-6 diesel"
+   ],
+   [
+    "gm:l3b",
+    "2.7L TurboMax I4"
+   ],
+   [
+    "gm:l84",
+    "5.3L V8"
+   ],
+   [
+    "gm:l87",
+    "6.2L V8"
+   ],
+   [
+    "gm:callaway62",
+    "6.2L supercharged V8 (Callaway SC602)"
+   ]
+  ],
+  "2027": [
+   [
+    "gm:lz0",
+    "3.0L Duramax inline-6 diesel"
+   ],
+   [
+    "gm:l3b",
+    "2.7L TurboMax I4"
+   ],
+   [
+    "gm:sbc57g6",
+    "5.7L small-block V8 (sixth generation)"
+   ],
+   [
+    "gm:sbc66g6",
+    "6.6L small-block V8 (sixth generation)"
+   ]
+  ]
+ },
+ "gm|GMC|Sierra 1500": {
+  "1999": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:lm7",
+    "5.3L LM7 Vortec V8"
+   ]
+  ],
+  "2000": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:lr4",
+    "4.8L LR4 Vortec V8"
+   ],
+   [
+    "gm:lm7",
+    "5.3L LM7 Vortec V8"
+   ]
+  ],
+  "2001": [
+   [
+    "gm:lq4",
+    "6.0L LQ4 Vortec V8"
+   ]
+  ],
+  "2002": [
+   [
+    "gm:lq4",
+    "6.0L LQ4 Vortec V8"
+   ]
+  ],
+  "2003": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:lr4",
+    "4.8L LR4 Vortec V8"
+   ],
+   [
+    "gm:lq4",
+    "6.0L LQ4 Vortec V8"
+   ]
+  ],
+  "2004": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:lr4",
+    "4.8L LR4 Vortec V8"
+   ],
+   [
+    "gm:lm7",
+    "5.3L LM7 Vortec V8"
+   ],
+   [
+    "gm:lq9",
+    "6.0L LQ9 high-output Vortec V8"
+   ]
+  ],
+  "2005": [
+   [
+    "gm:lr4",
+    "4.8L LR4 Vortec V8"
+   ],
+   [
+    "gm:lm7",
+    "5.3L LM7 Vortec V8"
+   ],
+   [
+    "gm:lq4",
+    "6.0L LQ4 Vortec V8"
+   ]
+  ],
+  "2006": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:lr4",
+    "4.8L LR4 Vortec V8"
+   ],
+   [
+    "gm:lm7",
+    "5.3L LM7 Vortec V8"
+   ],
+   [
+    "gm:lq4",
+    "6.0L LQ4 Vortec V8"
+   ],
+   [
+    "gm:ho5300",
+    "5.3L aluminum H.O. Vortec V8"
+   ],
+   [
+    "gm:lq9",
+    "6.0L LQ9 high-output Vortec V8"
+   ]
+  ],
+  "2007": [
+   [
+    "gm:ly2",
+    "4.8L LY2 Gen IV Vortec V8"
+   ],
+   [
+    "gm:gen4vortec53",
+    "5.3L Gen IV Vortec V8 · RPO-dependent"
+   ],
+   [
+    "gm:l76",
+    "6.0L VortecMAX V8 (half-ton)"
+   ],
+   [
+    "gm:l92",
+    "6.2L L92 Vortec V8"
+   ]
+  ],
+  "2008": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:ly2",
+    "4.8L LY2 Gen IV Vortec V8"
+   ],
+   [
+    "gm:gen4vortec53",
+    "5.3L Gen IV Vortec V8 · RPO-dependent"
+   ],
+   [
+    "gm:l76",
+    "6.0L VortecMAX V8 (half-ton)"
+   ],
+   [
+    "gm:l92",
+    "6.2L L92 Vortec V8"
+   ]
+  ],
+  "2009": [
+   [
+    "gm:ly2",
+    "4.8L LY2 Gen IV Vortec V8"
+   ],
+   [
+    "gm:gen4vortec53",
+    "5.3L Gen IV Vortec V8 · RPO-dependent"
+   ],
+   [
+    "gm:l76",
+    "6.0L VortecMAX V8 (half-ton)"
+   ],
+   [
+    "gm:l92",
+    "6.2L L92 Vortec V8"
+   ]
+  ],
+  "2010": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:ly2",
+    "4.8L LY2 Gen IV Vortec V8"
+   ],
+   [
+    "gm:gen4vortec53",
+    "5.3L Gen IV Vortec V8 · RPO-dependent"
+   ],
+   [
+    "gm:lfa60hybrid",
+    "6.0L V8 two-mode hybrid"
+   ],
+   [
+    "gm:l92",
+    "6.2L L92 Vortec V8"
+   ]
+  ],
+  "2011": [
+   [
+    "gm:l92",
+    "6.2L L92 Vortec V8"
+   ]
+  ],
+  "2012": [
+   [
+    "gm:vortec43",
+    "4.3L naturally aspirated Vortec V6"
+   ],
+   [
+    "gm:ly2",
+    "4.8L LY2 Gen IV Vortec V8"
+   ],
+   [
+    "gm:gen4vortec53",
+    "5.3L Gen IV Vortec V8 · RPO-dependent"
+   ],
+   [
+    "gm:lfa60hybrid",
+    "6.0L V8 two-mode hybrid"
+   ],
+   [
+    "gm:l92",
+    "6.2L L92 Vortec V8"
+   ]
+  ],
+  "2013": [
+   [
+    "gm:l92",
+    "6.2L L92 Vortec V8"
+   ]
+  ],
+  "2014": [
+   [
+    "gm:lv3",
+    "4.3L EcoTec3 LV3 V6"
+   ],
+   [
+    "gm:l83",
+    "5.3L EcoTec3 L83 V8"
+   ],
+   [
+    "gm:l86",
+    "6.2L EcoTec3 L86 V8"
+   ]
+  ],
+  "2015": [
+   [
+    "gm:lv3",
+    "4.3L EcoTec3 LV3 V6"
+   ],
+   [
+    "gm:l83",
+    "5.3L EcoTec3 L83 V8"
+   ],
+   [
+    "gm:l86",
+    "6.2L EcoTec3 L86 V8"
+   ]
+  ],
+  "2016": [
+   [
+    "gm:lv3",
+    "4.3L EcoTec3 LV3 V6"
+   ],
+   [
+    "gm:l83",
+    "5.3L EcoTec3 L83 V8"
+   ],
+   [
+    "gm:l86",
+    "6.2L EcoTec3 L86 V8"
+   ]
+  ],
+  "2017": [
+   [
+    "gm:lv3",
+    "4.3L EcoTec3 LV3 V6"
+   ],
+   [
+    "gm:l83",
+    "5.3L EcoTec3 L83 V8"
+   ],
+   [
+    "gm:l86",
+    "6.2L EcoTec3 L86 V8"
+   ]
+  ],
+  "2018": [
+   [
+    "gm:lv3",
+    "4.3L EcoTec3 LV3 V6"
+   ],
+   [
+    "gm:l83",
+    "5.3L EcoTec3 L83 V8"
+   ],
+   [
+    "gm:l8b",
+    "5.3L V8 + eAssist mild hybrid"
+   ],
+   [
+    "gm:l86",
+    "6.2L EcoTec3 L86 V8"
+   ]
+  ],
+  "2019": [
+   [
+    "gm:lv3",
+    "4.3L EcoTec3 LV3 V6"
+   ],
+   [
+    "gm:l3b",
+    "2.7L TurboMax I4"
+   ],
+   [
+    "gm:l84",
+    "5.3L V8"
+   ],
+   [
+    "gm:l82",
+    "5.3L EcoTec3 L82 V8"
+   ],
+   [
+    "gm:l87",
+    "6.2L V8"
+   ]
+  ],
+  "2020": [
+   [
+    "gm:lm2",
+    "3.0L Duramax LM2 turbodiesel I6"
+   ],
+   [
+    "gm:lv3",
+    "4.3L EcoTec3 LV3 V6"
+   ],
+   [
+    "gm:l3b",
+    "2.7L TurboMax I4"
+   ],
+   [
+    "gm:l84",
+    "5.3L V8"
+   ],
+   [
+    "gm:l82",
+    "5.3L EcoTec3 L82 V8"
+   ],
+   [
+    "gm:l87",
+    "6.2L V8"
+   ]
+  ],
+  "2021": [
+   [
+    "gm:lm2",
+    "3.0L Duramax LM2 turbodiesel I6"
+   ],
+   [
+    "gm:lv3",
+    "4.3L EcoTec3 LV3 V6"
+   ],
+   [
+    "gm:l3b",
+    "2.7L TurboMax I4"
+   ],
+   [
+    "gm:l84",
+    "5.3L V8"
+   ],
+   [
+    "gm:l87",
+    "6.2L V8"
+   ]
+  ],
+  "2022": [
+   [
+    "gm:lm2",
+    "3.0L Duramax LM2 turbodiesel I6"
+   ],
+   [
+    "gm:l3b",
+    "2.7L TurboMax I4"
+   ],
+   [
+    "gm:l84",
+    "5.3L V8"
+   ],
+   [
+    "gm:l87",
+    "6.2L V8"
+   ]
+  ],
+  "2023": [
+   [
+    "gm:lz0",
+    "3.0L Duramax inline-6 diesel"
+   ],
+   [
+    "gm:l3b",
+    "2.7L TurboMax I4"
+   ],
+   [
+    "gm:l84",
+    "5.3L V8"
+   ],
+   [
+    "gm:l87",
+    "6.2L V8"
+   ]
+  ],
+  "2024": [
+   [
+    "gm:lz0",
+    "3.0L Duramax inline-6 diesel"
+   ],
+   [
+    "gm:l87",
+    "6.2L V8"
+   ]
+  ],
+  "2025": [
+   [
+    "gm:lz0",
+    "3.0L Duramax inline-6 diesel"
+   ],
+   [
+    "gm:l3b",
+    "2.7L TurboMax I4"
+   ],
+   [
+    "gm:l84",
+    "5.3L V8"
+   ],
+   [
+    "gm:l87",
+    "6.2L V8"
+   ]
+  ],
+  "2026": [
+   [
+    "gm:l87",
+    "6.2L V8"
+   ]
+  ],
+  "2027": [
+   [
+    "gm:lz0",
+    "3.0L Duramax inline-6 diesel"
+   ],
+   [
+    "gm:l3b",
+    "2.7L TurboMax I4"
+   ],
+   [
+    "gm:sbc57g6",
+    "5.7L small-block V8 (sixth generation)"
+   ],
+   [
+    "gm:sbc66g6",
+    "6.6L small-block V8 (sixth generation)"
+   ]
+  ]
+ },
  "nissan|Nissan|Titan": {
   "2004": [
    [

@@ -36,7 +36,7 @@
  function li(g){const cfg=[g.c||'',g.b||'',g.d||''].filter(Boolean).join(' · ')+(g.x?' · chassis cab':'');
   return '<li><span class="k">'+E(cfg||'Configuration not stated')+(g.t.filter(Boolean).length?'<small>'+E(g.t.filter(Boolean).join(', '))+'</small>':'')+'</span><span class="v'+(g.w==null?' na':'')+'">'+(g.w==null?'not listed':LB(g.w))+'</span></li>';}
  function blockHTML(y,blocks,eid){let h='',any=false;const notes=new Set();
-  blocks.forEach(bl=>{const rows=bl.r.filter(r=>r.e.includes(eid));if(!rows.length)return;any=true;rows.forEach(r=>{if(r.n)notes.add(r.n);});
+  blocks.forEach(bl=>{const rows=bl.r.filter(r=>r.e.includes(eid));if(!rows.length)return;any=true;rows.forEach(r=>{[].concat(r.n||[]).forEach(n=>{if(n)notes.add(n);});});
    const gs=groups(rows);const ws=rows.map(r=>r.w).filter(w=>w!=null);const lo=Math.min(...ws),hi=Math.max(...ws);
    const src=bl.sn||(bl.s==='kbb'?'KBB':'Cars.com');const what=bl.sw!=null?bl.sw:(bl.s==='kbb'?'spec table':'trim table');
    h+=(h?'<div class="tc-sub">'+E((src+' '+what).trim())+'</div>':'');

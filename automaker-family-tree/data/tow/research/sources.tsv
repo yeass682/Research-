@@ -1,0 +1,7 @@
+# Per-source text for research rows. source = regular expression searched in source_name (first match wins).
+# basis = shown once under that source's list (before note-derived basis); note = added to every row from that source.
+source	basis	note
+Trailering Guide, (?:Silverado|Sierra) 1500 (?:conventional|ball hitch) chart	GM trailering-guide chart for a conventional (ball) hitch, by cab, box, drive and axle ratio. Each row's GCWR (gross combined weight rating) is listed with it.	
+Max (?:Conventional )?Trailering	GM trailering chart: maximum conventional trailer weight by cab, bed and drive, with the package or equipment the chart names.	
+^2013 GMC Sierra Owner Manual		Sources differ: GM's 2013 Sierra owner's manual prints figures 100–300 lb higher than the 2013 Silverado manual (first edition, April 2012) for the same configurations. Each truck shows its own manual's figures.
+^2013 Chevrolet Silverado Owner Manual		Sources differ: GM's 2013 Sierra owner's manual prints figures 100–300 lb higher than the 2013 Silverado manual (first edition, April 2012) for the same configurations. Each truck shows its own manual's figures.
