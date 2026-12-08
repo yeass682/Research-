@@ -34,7 +34,7 @@
  function groups(rows){const g=new Map();rows.forEach(r=>{const k=[r.c,r.b,r.d,r.x,r.w].join('|');if(!g.has(k))g.set(k,{c:r.c,b:r.b,d:r.d,x:r.x,w:r.w,t:[]});const t=r.t||'';if(!g.get(k).t.includes(t))g.get(k).t.push(t);});
   return [...g.values()].sort((a,b)=>(CABO.indexOf(a.c)-CABO.indexOf(b.c))||String(a.b).localeCompare(String(b.b),'en',{numeric:true})||(DRO.indexOf(a.d)-DRO.indexOf(b.d))||((b.w||0)-(a.w||0)));}
  function li(g){const cfg=[g.c||'',g.b||'',g.d||''].filter(Boolean).join(' · ')+(g.x?' · chassis cab':'');
-  return '<li><span class="k">'+E(cfg||'Configuration not stated')+(g.t.filter(Boolean).length?'<small>'+E(g.t.filter(Boolean).join(', '))+'</small>':'')+'</span><span class="v'+(g.w==null?' na':'')+'">'+(g.w==null?'not listed':LB(g.w))+'</span></li>';}
+  return '<li><span class="k">'+E(cfg||'Configuration not stated')+(g.t.filter(Boolean).length?'<small>'+g.t.filter(Boolean).map((t,i)=>(i?'or ':'')+E(t)).join('<br>')+'</small>':'')+'</span><span class="v'+(g.w==null?' na':'')+'">'+(g.w==null?'not listed':LB(g.w))+'</span></li>';}
  function blockHTML(y,blocks,eid){let h='',any=false;const notes=new Set();
   blocks.forEach(bl=>{const rows=bl.r.filter(r=>r.e.includes(eid));if(!rows.length)return;any=true;rows.forEach(r=>{[].concat(r.n||[]).forEach(n=>{if(n)notes.add(n);});});
    const gs=groups(rows);const ws=rows.map(r=>r.w).filter(w=>w!=null);const lo=Math.min(...ws),hi=Math.max(...ws);

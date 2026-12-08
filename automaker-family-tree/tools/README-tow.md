@@ -124,5 +124,7 @@ Rows from one document (same `source_name` without its "p. NN", same URL without
 - A note about one configuration (a Differ between the twins, say) belongs in a `review.tsv` `note` row matched on that configuration, not in `notes.tsv`: a `notes.tsv` note applies to every row whose cell carries the clause, and the research AI often repeats a clause across a whole page.
 - One manual split across two hosts (or page anchors) is merged into one block when the source name and cab sets match.
 - `review.tsv` action `set <lb>` replaces a misread figure. Use it only after reading the figure on the source itself (render the page if the text layer is unclear), and say so in the reason.
+- Heavy-duty charts: only conventional (ball-hitch) columns are imported; fifth-wheel / gooseneck columns are left out. `DRW` in a notes cell shows as "dual rear wheels"; `SRW` shows nothing. GVWR and wheel sizes go on the trim line like GCWR.
+- Rows that share a configuration and tow figure are shown once, with each variant's trim text on its own line ("or …").
 - When WebFetch can't read a PDF because it is over 10 MB (not because the site refused), it can be downloaded directly and read with `pdftotext -layout`; `pdftoppm -r 300` renders a page to check a figure. Never do this for a site that refused (403).
 - `tools/tow_cards.js` records the lineup years the site shows through the twin truck (`_twin` in `engine-cards.json`). Those cards have no sources drop-down, so their research rows are held with that reason (Sierra 2000, 2004, 2006, 2027).
