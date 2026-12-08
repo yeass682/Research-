@@ -1219,6 +1219,14 @@
    ]
   ]
  },
+ "gm|Chevrolet|Silverado 3500": {
+  "2006": [
+   [
+    "gm:lbz",
+    "6.6L Duramax LBZ turbodiesel V8"
+   ]
+  ]
+ },
  "gm|Chevrolet|Silverado 3500HD": {
   "2001": [
    [
@@ -2028,6 +2036,14 @@
    [
     "gm:l6p",
     "8.3L Duramax L6P V8 diesel"
+   ]
+  ]
+ },
+ "gm|GMC|Sierra 3500": {
+  "2006": [
+   [
+    "gm:lbz",
+    "6.6L Duramax LBZ turbodiesel V8"
    ]
   ]
  },

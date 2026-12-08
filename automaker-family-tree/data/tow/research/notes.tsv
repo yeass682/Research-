@@ -94,3 +94,29 @@ Maximum by engine/axle/drive only		The 2008 GMC guide gives these maximums by en
 source repeats 2500HD crew cab standard box 4WD and omits crew long box		The 2010 GMC guide prints its 2500HD Crew Cab standard box 4WD row twice and has no Crew Cab long box row.	
 guide also contains a general 13000 lb weight-distributing hitch footnote		The guide also has a footnote limiting trailers to 13,000 lb with a weight-distributing hitch.	
 re:(?:Canadian chart|redesigned GMT900|GMT800 Classic|Automatic 6-speed(?: \((?:MW7|MYD)\))?|3500 is named 3500 \(not 3500HD\) in source|original site list starts Sierra 3500HD in 2008|2007 3500/3500HD mapped to generic Sierra HD key|Manual maximum within stated 13000 lb conventional limit|weight-distributing hitch required for heavy trailers|not a specific cab/box rating|Selected maximum(?: for listed configuration)?|axle (?:ratio )?not stated|archived brochure text|visually verified(?: ball-hitch column)?|configuration maximum|axle not specified in brochure|extracted (?:factory )?table(?:, screenshot unavailable| \((?:PDF image|PDF screenshot) unavailable\))?|repeated row stored once|automatic|verify hitch requirements against vehicle manual|no diesel rating printed for this configuration)			
+12,000 lb conventional limit explicitly stated in manual footnote		The manual's chart prints a higher figure here; its footnote limits a conventional (ball) hitch to 12,000 lb, which is shown.	
+explicit conventional limit in footnote		The manual's chart prints a higher figure here; its footnote limits a conventional (ball) hitch to 12,000 lb, which is shown.	
+Explicit 12,000 lb weight-distributing hitch limit in footnote		The manual's footnote limits trailers to 12,000 lb with a weight-distributing hitch.	
+Bed and rear-wheel configuration not separately specified in manual		The manual's 3500 chart doesn't give the box length or say whether the truck has single or dual rear wheels.	
+re:(?:[Bb]ed not specified(?: in manual)?)		The manual's 3500 chart doesn't give the box length.	
+rear-wheel count not expressly identified in row		The manual doesn't say whether these 3500 rows are for single or dual rear wheels.	
+re:(?:Ball-hitch chart covers|chart covers) automatic and manual			manual or automatic
+3.73 Vortec 8100 requires automatic transmission			automatic
+re:sources differ: (?:Canadian guide lists 10,200 lb|US owner manual 10,000 lb)		Sources differ: GM's 2004 US owner's manual gives 10,000 lb for this configuration; GM Canada's 2004 trailering guide gives 10,200 lb.	
+chart only covers selected configurations		The 2019 guide's Silverado HD chart covers selected configurations only.	
+re:(?:max )?GCWR (\d+)(?: lb)?			GCWR \1 lb
+re:(?:Max )?GVWR (\d+)(?: lb)?			GVWR \1 lb
+re:wheels (\d\d(?:/\d\d)*) in			\1-inch wheels
+re:(?:Wheel size|wheels) (\d\d)"			\1-inch wheels
+re:Wheel size (\d\d)"/(\d\d)"			\1/\2-inch wheels
+wheels 18" or 20"			18/20-inch wheels
+excludes QG3 mud-terrain tires			without mud-terrain tires (QG3)
+QG3 18-inch mud-terrain tires			18-inch mud-terrain tires (QG3)
+re:LT275/70R18 MT tires(?: \(footnote 3\))?			LT275/70R18 mud-terrain tires
+re:LT275/70R18E AT or LT275/65R20 AT tires(?: \(footnote 4\))?			LT275/70R18E or LT275/65R20 all-terrain tires
+Non-MT rating			without mud-terrain tires
+Mud-terrain tire rating			mud-terrain tires
+standalone chart footnote numbers appear reversed		Chevrolet's standalone 2024 chart appears to swap its two tire footnotes. Here 12,000 lb is the mud-terrain-tire rating, as in Chevrolet's full 2024 trailering guide.	
+10,000 lb GVWR option			10,000 lb GVWR option
+diesel required per footnote 3		The guide's maximums need the 6.6L Duramax.	
+re:(?:main table gives fifth-wheel or higher rating|pounds as printed|metric conversion erroneous|Manual explicitly lists this axle and 12,000 lb conventional limit|4\.10 diesel availability unverified|factory engineering (?:ball-hitch )?chart lists only 3\.73|Verify before treating as production configuration|axle availability unverified|Manual lists 3500 series|site uses Silverado 3500HD|Source calls model 3500|source calls model 3500|[Ss]ite key uses 3500HD|3500 in source|3500 series|3500|2006 uses exact 3500 site key(?:, not duplicate HD alias)?|rear-wheel configuration explicit|diesel variants not differentiated|Diesel engine variant not differentiated in table|Extracted factory table|Factory extracted table|PDF images unavailable|Extracted table|explicit conventional ball hitch|US owner manual prints higher unlabeled trailer figures|not accepted as conventional|verify wheel sizes against original PDF|extracted table, screenshot unavailable|visually verified(?: p\.\d+)?|conventional chart p\.1|sources differ|corroborated crew cab by full 2024 trailering guide.*|Lower-GVWR table|Denali conventional rating per footnote 13|[Cc]onventional maximum per configuration|Max Trailering Package required per footnote 4|partial table)			

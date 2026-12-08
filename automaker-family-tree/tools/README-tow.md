@@ -129,3 +129,8 @@ Rows from one document (same `source_name` without its "p. NN", same URL without
 - Rows that share a configuration and tow figure are shown once, with each variant's trim text on its own line ("or …").
 - When WebFetch can't read a PDF because it is over 10 MB (not because the site refused), it can be downloaded directly and read with `pdftotext -layout`; `pdftoppm -r 300` renders a page to check a figure. Never do this for a site that refused (403).
 - `tools/tow_cards.js` records the lineup years the site shows through the twin truck (`_twin` in `engine-cards.json`). Those cards have no sources drop-down, so their research rows are held with that reason (Sierra 2000, 2004, 2006, 2027).
+
+### More review tools (v179)
+- A `review.tsv` row with a blank `site_key` matches every truck. Give each row a site key (or a `re:` pattern such as `re:1500`) so it can't hide rows from another truck. (A 2006 1500 row had been hiding the 2006 2500HD 6.0L Crew Cab rows.)
+- Scanned guides (GM Canada 2004 / 2006) have no text layer: WebFetch saves the PDF, and `pdftoppm -f 10 -l 10 -r 100` renders the chart to read.
+- Where a source's host refuses automated fetches (GM's manual host, chevrolet.com, gmc.com, device.report), check its rows against neighbouring years or another edition that can be read, such as the 2025 Chevrolet guide for 2024, or GM's Special Applications sheet for the 2005 manuals.
