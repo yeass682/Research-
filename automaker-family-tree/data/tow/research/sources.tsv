@@ -2,6 +2,14 @@
 # basis = shown once under that source's list (before note-derived basis); note = added to every row from that source.
 source	basis	note
 Trailering Guide, (?:Silverado|Sierra) 1500 (?:conventional|ball hitch) chart	GM trailering-guide chart for a conventional (ball) hitch, by cab, box, drive and axle ratio. Each row's GCWR (gross combined weight rating) is listed with it.	
+^200[1-6] (?:Chevrolet Silverado|GMC Sierra) owner’s manual	Owner's manual trailer-weight chart by cab, box, drive and axle ratio. Fifth-wheel ratings aren't included.	
+^2002 Chevrolet Silverado sales brochure, ball-hitch	Chevrolet Silverado brochure, ball-hitch table: maximum trailer weight by cab, box, drive and axle ratio. Fifth-wheel ratings aren't included.	Trailers over 7,500 lb need a weight-distributing hitch and sway control.
+^200[46] GM Canada Trailering with Chevy Trucks	GM Canada's trailering guide (kg, with pounds): ball-hitch maximum trailer weight by model, with the axle ratio each rating needs. Fifth-wheel ratings aren't included.	
+^2019 Chevrolet Trailering Guide p\.	Chevrolet trailering-guide chart for a conventional hitch by cab, bed, drive and axle ratio, with each row's GCWR. Fifth-wheel and gooseneck ratings aren't included.	
+^2020 Chevrolet Trailering Guide p\.	Chevrolet trailering-guide chart for a conventional hitch by cab, bed, drive, axle ratio and wheel size, with each row's GCWR. Fifth-wheel and gooseneck ratings aren't included.	
+^2022 Chevrolet Silverado HD brochure	Chevrolet Silverado HD brochure: maximum conventional trailer weight by cab, bed, drive and wheel size, with each row's GVWR. Axle ratios aren't given. Fifth-wheel and gooseneck ratings aren't included.	
+^GMC 2023 Sierra HD Features, Specs and Options	GMC brochure: maximum conventional trailer weight by cab, bed and drive, with the GVWR and GCWR it lists. Axle ratios aren't given. Fifth-wheel and gooseneck ratings aren't included.	
+^2025 GM Envolve Fleet Guide	GM fleet guide: one maximum conventional trailer weight per cab, box and drive, with the package it requires. Axle ratios aren't given.	
 Max (?:Conventional )?Trailering	GM trailering chart: maximum conventional trailer weight by cab, bed and drive, with the package or equipment the chart names.	
 ^2013 GMC Sierra Owner Manual		Sources differ: GM's 2013 Sierra owner's manual prints figures 100–300 lb higher than the 2013 Silverado manual (first edition, April 2012) for the same configurations. Each truck shows its own manual's figures.
 ^2013 Chevrolet Silverado Owner Manual		Sources differ: GM's 2013 Sierra owner's manual prints figures 100–300 lb higher than the 2013 Silverado manual (first edition, April 2012) for the same configurations. Each truck shows its own manual's figures.

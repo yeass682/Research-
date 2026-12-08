@@ -13,9 +13,9 @@ priority,category,brand,model,site_first_year,site_last_year,already_have_years,
 1,Full-size pickup,Toyota,Tundra,2000,2026,,toyota|Toyota|Tundra
 1,Heavy-duty pickup,Chevrolet,Avalanche 2500,2002,2006,2002-2006,gm|Chevrolet|Avalanche 2500
 1,Heavy-duty pickup,Chevrolet,C/K 2500,1988,2000,,gm|Chevrolet|C/K 2500
-1,Heavy-duty pickup,Chevrolet,Silverado 2500HD,2001,2027,2007-2018;2025-2026,gm|Chevrolet|Silverado 2500HD
-1,Heavy-duty pickup,Chevrolet,Silverado 3500,2006,2006,,gm|Chevrolet|Silverado 3500
-1,Heavy-duty pickup,Chevrolet,Silverado 3500HD,2001,2027,2007-2018;2025-2026,gm|Chevrolet|Silverado 3500HD
+1,Heavy-duty pickup,Chevrolet,Silverado 2500HD,2001,2027,2001-2026,gm|Chevrolet|Silverado 2500HD
+1,Heavy-duty pickup,Chevrolet,Silverado 3500,2006,2006,2006,gm|Chevrolet|Silverado 3500
+1,Heavy-duty pickup,Chevrolet,Silverado 3500HD,2001,2027,2001-2005;2007-2026,gm|Chevrolet|Silverado 3500HD
 1,Heavy-duty pickup,Chevrolet,Silverado HD,2001,2027,,gm|Chevrolet|Silverado HD
 1,Heavy-duty pickup,Dodge,Ram 2500,1999,2008,,stellantis|Dodge|Ram 2500
 1,Heavy-duty pickup,Dodge,Ram 3500,1999,1999,,stellantis|Dodge|Ram 3500
@@ -23,9 +23,9 @@ priority,category,brand,model,site_first_year,site_last_year,already_have_years,
 1,Heavy-duty pickup,Ford,F-350 Super Duty,1999,2026,,ford|Ford|F-350 Super Duty
 1,Heavy-duty pickup,Ford,F-450 Super Duty,1999,2026,,ford|Ford|F-450 Super Duty
 1,Heavy-duty pickup,Ford,Super Duty,1999,2027,,ford|Ford|Super Duty
-1,Heavy-duty pickup,GMC,Sierra 2500HD,2006,2027,2007-2022;2024;2026,gm|GMC|Sierra 2500HD
-1,Heavy-duty pickup,GMC,Sierra 3500,2006,2006,,gm|GMC|Sierra 3500
-1,Heavy-duty pickup,GMC,Sierra 3500HD,2008,2027,2008-2022;2024;2026,gm|GMC|Sierra 3500HD
+1,Heavy-duty pickup,GMC,Sierra 2500HD,2006,2027,2006-2026,gm|GMC|Sierra 2500HD
+1,Heavy-duty pickup,GMC,Sierra 3500,2006,2006,2006,gm|GMC|Sierra 3500
+1,Heavy-duty pickup,GMC,Sierra 3500HD,2008,2027,2008-2026,gm|GMC|Sierra 3500HD
 1,Heavy-duty pickup,GMC,Sierra HD,2006,2027,2007,gm|GMC|Sierra HD
 1,Heavy-duty pickup,Ram,2500,1994,2027,,stellantis|Ram|2500
 1,Heavy-duty pickup,Ram,3500,1994,2026,,stellantis|Ram|3500
