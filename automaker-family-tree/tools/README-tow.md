@@ -130,6 +130,11 @@ Rows from one document (same `source_name` without its "p. NN", same URL without
 - When WebFetch can't read a PDF because it is over 10 MB (not because the site refused), it can be downloaded directly and read with `pdftotext -layout`; `pdftoppm -r 300` renders a page to check a figure. Never do this for a site that refused (403).
 - `tools/tow_cards.js` records the lineup years the site shows through the twin truck (`_twin` in `engine-cards.json`). Those cards have no sources drop-down, so their research rows are held with that reason (Sierra 2000, 2004, 2006, 2027).
 
+### Checking a whole chart by word position (v180)
+- `pdftotext -f N -l N -bbox guide.pdf page.html` gives each word's box. `tools/tow_wordgrid_check.py` (written for Ford's 2011–13 F-150 charts) takes the column centres from the 13 wheelbase headers, puts every figure in its nearest column, and compares figures, GCWRs and footnote packages with the research CSV. Stacked cells ('11,100(3)/11,000(2)') straddle two text lines; read those on the rendered page.
+- Ford footnotes such as "(6) Conventional weight rating, 11,000-lb. 5th-wheel weight rating" mean the printed figure is the conventional one.
+- Bed values like `145" Wb` render as '145-inch wheelbase' (`bed_of`).
+
 ### More review tools (v179)
 - A `review.tsv` row with a blank `site_key` matches every truck. Give each row a site key (or a `re:` pattern such as `re:1500`) so it can't hide rows from another truck. (A 2006 1500 row had been hiding the 2006 2500HD 6.0L Crew Cab rows.)
 - Scanned guides (GM Canada 2004 / 2006) have no text layer: WebFetch saves the PDF, and `pdftoppm -f 10 -l 10 -r 100` renders the chart to read.

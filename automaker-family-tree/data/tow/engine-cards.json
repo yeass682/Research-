@@ -1,4 +1,782 @@
 {
+ "ford|Ford|Excursion": {
+  "2000": [
+   [
+    "ford:ps73",
+    "7.3L Power Stroke turbodiesel V8"
+   ],
+   [
+    "ford:triton542v",
+    "5.4L two-valve Triton V8"
+   ],
+   [
+    "ford:triton68",
+    "6.8L Triton V10"
+   ]
+  ],
+  "2001": [
+   [
+    "ford:ps73",
+    "7.3L Power Stroke turbodiesel V8"
+   ],
+   [
+    "ford:triton542v",
+    "5.4L two-valve Triton V8"
+   ],
+   [
+    "ford:triton68",
+    "6.8L Triton V10"
+   ]
+  ],
+  "2002": [
+   [
+    "ford:ps73",
+    "7.3L Power Stroke turbodiesel V8"
+   ],
+   [
+    "ford:triton542v",
+    "5.4L two-valve Triton V8"
+   ],
+   [
+    "ford:triton68",
+    "6.8L Triton V10"
+   ]
+  ],
+  "2003": [
+   [
+    "ford:ps73",
+    "7.3L Power Stroke turbodiesel V8"
+   ],
+   [
+    "ford:triton542v",
+    "5.4L two-valve Triton V8"
+   ],
+   [
+    "ford:triton68",
+    "6.8L Triton V10"
+   ]
+  ],
+  "2004": [
+   [
+    "ford:ps60",
+    "6.0L Power Stroke turbodiesel V8"
+   ]
+  ],
+  "2005": [
+   [
+    "ford:triton542v",
+    "5.4L two-valve Triton V8"
+   ],
+   [
+    "ford:triton68",
+    "6.8L Triton V10"
+   ],
+   [
+    "ford:ps60",
+    "6.0L Power Stroke turbodiesel V8"
+   ]
+  ]
+ },
+ "ford|Ford|F-150": {
+  "1990": [
+   [
+    "ford:i6300",
+    "4.9L (300 cu in) inline-six"
+   ],
+   [
+    "ford:windsor302",
+    "260 / 289 / 302 (5.0) Windsor small-block V8"
+   ],
+   [
+    "ford:windsor58",
+    "5.8L Windsor pushrod V8"
+   ]
+  ],
+  "1991": [
+   [
+    "ford:i6300",
+    "4.9L (300 cu in) inline-six"
+   ],
+   [
+    "ford:windsor302",
+    "260 / 289 / 302 (5.0) Windsor small-block V8"
+   ],
+   [
+    "ford:windsor58",
+    "5.8L Windsor pushrod V8"
+   ]
+  ],
+  "1992": [
+   [
+    "ford:i6300",
+    "4.9L (300 cu in) inline-six"
+   ],
+   [
+    "ford:windsor58",
+    "5.8L Windsor pushrod V8"
+   ],
+   [
+    "ford:windsor302",
+    "260 / 289 / 302 (5.0) Windsor small-block V8"
+   ]
+  ],
+  "1993": [
+   [
+    "ford:i6300",
+    "4.9L (300 cu in) inline-six"
+   ],
+   [
+    "ford:windsor302",
+    "260 / 289 / 302 (5.0) Windsor small-block V8"
+   ],
+   [
+    "ford:windsor58",
+    "5.8L Windsor pushrod V8"
+   ]
+  ],
+  "1994": [
+   [
+    "ford:i6300",
+    "4.9L (300 cu in) inline-six"
+   ],
+   [
+    "ford:windsor302",
+    "260 / 289 / 302 (5.0) Windsor small-block V8"
+   ],
+   [
+    "ford:windsor58",
+    "5.8L Windsor pushrod V8"
+   ]
+  ],
+  "1995": [
+   [
+    "ford:i6300",
+    "4.9L (300 cu in) inline-six"
+   ],
+   [
+    "ford:windsor302",
+    "260 / 289 / 302 (5.0) Windsor small-block V8"
+   ],
+   [
+    "ford:windsor58",
+    "5.8L Windsor pushrod V8"
+   ]
+  ],
+  "1996": [
+   [
+    "ford:i6300",
+    "4.9L (300 cu in) inline-six"
+   ],
+   [
+    "ford:windsor302",
+    "260 / 289 / 302 (5.0) Windsor small-block V8"
+   ],
+   [
+    "ford:windsor58",
+    "5.8L Windsor pushrod V8"
+   ]
+  ],
+  "1997": [
+   [
+    "ford:f15042",
+    "4.2L naturally aspirated truck V6"
+   ],
+   [
+    "ford:triton462v",
+    "4.6L two-valve Triton V8"
+   ],
+   [
+    "ford:triton542v",
+    "5.4L two-valve Triton V8"
+   ]
+  ],
+  "1998": [
+   [
+    "ford:f15042",
+    "4.2L naturally aspirated truck V6"
+   ],
+   [
+    "ford:triton462v",
+    "4.6L two-valve Triton V8"
+   ],
+   [
+    "ford:triton542v",
+    "5.4L two-valve Triton V8"
+   ]
+  ],
+  "1999": [
+   [
+    "ford:f15042",
+    "4.2L naturally aspirated truck V6"
+   ],
+   [
+    "ford:triton462v",
+    "4.6L two-valve Triton V8"
+   ],
+   [
+    "ford:triton542v",
+    "5.4L two-valve Triton V8"
+   ],
+   [
+    "ford:lightning54",
+    "5.4L supercharged SOHC V8 (Lightning / Harley-Davidson)"
+   ]
+  ],
+  "2000": [
+   [
+    "ford:f15042",
+    "4.2L naturally aspirated truck V6"
+   ],
+   [
+    "ford:triton462v",
+    "4.6L two-valve Triton V8"
+   ],
+   [
+    "ford:triton542v",
+    "5.4L two-valve Triton V8"
+   ],
+   [
+    "ford:lightning54",
+    "5.4L supercharged SOHC V8 (Lightning / Harley-Davidson)"
+   ]
+  ],
+  "2001": [
+   [
+    "ford:f15042",
+    "4.2L naturally aspirated truck V6"
+   ],
+   [
+    "ford:triton462v",
+    "4.6L two-valve Triton V8"
+   ],
+   [
+    "ford:triton542v",
+    "5.4L two-valve Triton V8"
+   ],
+   [
+    "ford:lightning54",
+    "5.4L supercharged SOHC V8 (Lightning / Harley-Davidson)"
+   ]
+  ],
+  "2002": [
+   [
+    "ford:f15042",
+    "4.2L naturally aspirated truck V6"
+   ],
+   [
+    "ford:triton462v",
+    "4.6L two-valve Triton V8"
+   ],
+   [
+    "ford:triton542v",
+    "5.4L two-valve Triton V8"
+   ],
+   [
+    "ford:lightning54",
+    "5.4L supercharged SOHC V8 (Lightning / Harley-Davidson)"
+   ]
+  ],
+  "2003": [
+   [
+    "ford:f15042",
+    "4.2L naturally aspirated truck V6"
+   ],
+   [
+    "ford:triton462v",
+    "4.6L two-valve Triton V8"
+   ],
+   [
+    "ford:triton542v",
+    "5.4L two-valve Triton V8"
+   ],
+   [
+    "ford:lightning54",
+    "5.4L supercharged SOHC V8 (Lightning / Harley-Davidson)"
+   ]
+  ],
+  "2004": [
+   [
+    "ford:f15042",
+    "4.2L naturally aspirated truck V6"
+   ],
+   [
+    "ford:triton462v",
+    "4.6L two-valve Triton V8"
+   ],
+   [
+    "ford:triton542v",
+    "5.4L two-valve Triton V8"
+   ],
+   [
+    "ford:triton543v",
+    "5.4L three-valve Triton V8"
+   ],
+   [
+    "ford:lightning54",
+    "5.4L supercharged SOHC V8 (Lightning / Harley-Davidson)"
+   ]
+  ],
+  "2005": [
+   [
+    "ford:f15042",
+    "4.2L naturally aspirated truck V6"
+   ],
+   [
+    "ford:triton462v",
+    "4.6L two-valve Triton V8"
+   ],
+   [
+    "ford:triton543v",
+    "5.4L three-valve Triton V8"
+   ]
+  ],
+  "2006": [
+   [
+    "ford:f15042",
+    "4.2L naturally aspirated truck V6"
+   ],
+   [
+    "ford:triton462v",
+    "4.6L two-valve Triton V8"
+   ],
+   [
+    "ford:triton543v",
+    "5.4L three-valve Triton V8"
+   ]
+  ],
+  "2007": [
+   [
+    "ford:f15042",
+    "4.2L naturally aspirated truck V6"
+   ],
+   [
+    "ford:triton462v",
+    "4.6L two-valve Triton V8"
+   ],
+   [
+    "ford:triton543v",
+    "5.4L three-valve Triton V8"
+   ],
+   [
+    "ford:saleen54",
+    "5.4L supercharged three-valve V8 (Saleen S331)"
+   ]
+  ],
+  "2008": [
+   [
+    "ford:f15042",
+    "4.2L naturally aspirated truck V6"
+   ],
+   [
+    "ford:triton462v",
+    "4.6L two-valve Triton V8"
+   ],
+   [
+    "ford:triton543v",
+    "5.4L three-valve Triton V8"
+   ],
+   [
+    "ford:foose54",
+    "5.4L supercharged Triton V8 (Foose)"
+   ]
+  ],
+  "2009": [
+   [
+    "ford:triton462v",
+    "4.6L two-valve Triton V8"
+   ],
+   [
+    "ford:truck463v",
+    "4.6L three-valve Modular V8 (SUV / Sport Trac)"
+   ],
+   [
+    "ford:triton543v",
+    "5.4L three-valve Triton V8"
+   ]
+  ],
+  "2010": [
+   [
+    "ford:triton462v",
+    "4.6L two-valve Triton V8"
+   ],
+   [
+    "ford:truck463v",
+    "4.6L three-valve Modular V8 (SUV / Sport Trac)"
+   ],
+   [
+    "ford:triton543v",
+    "5.4L three-valve Triton V8"
+   ],
+   [
+    "ford:boss62",
+    "6.2L Boss truck V8"
+   ]
+  ],
+  "2011": [
+   [
+    "ford:cyclone37",
+    "3.7L naturally aspirated Cyclone V6"
+   ],
+   [
+    "ford:coyote",
+    "5.0L Coyote V8"
+   ],
+   [
+    "ford:eb35",
+    "3.5L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:boss62",
+    "6.2L Boss truck V8"
+   ]
+  ],
+  "2012": [
+   [
+    "ford:cyclone37",
+    "3.7L naturally aspirated Cyclone V6"
+   ],
+   [
+    "ford:coyote",
+    "5.0L Coyote V8"
+   ],
+   [
+    "ford:eb35",
+    "3.5L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:boss62",
+    "6.2L Boss truck V8"
+   ]
+  ],
+  "2013": [
+   [
+    "ford:cyclone37",
+    "3.7L naturally aspirated Cyclone V6"
+   ],
+   [
+    "ford:coyote",
+    "5.0L Coyote V8"
+   ],
+   [
+    "ford:eb35",
+    "3.5L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:boss62",
+    "6.2L Boss truck V8"
+   ],
+   [
+    "ford:shelby62",
+    "6.2L supercharged V8 (Shelby Raptor / Baja 700)"
+   ]
+  ],
+  "2014": [
+   [
+    "ford:cyclone37",
+    "3.7L naturally aspirated Cyclone V6"
+   ],
+   [
+    "ford:coyote",
+    "5.0L Coyote V8"
+   ],
+   [
+    "ford:eb35",
+    "3.5L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:boss62",
+    "6.2L Boss truck V8"
+   ],
+   [
+    "ford:shelby62",
+    "6.2L supercharged V8 (Shelby Raptor / Baja 700)"
+   ]
+  ],
+  "2015": [
+   [
+    "ford:cyclone35na",
+    "3.5L naturally aspirated Ti-VCT V6"
+   ],
+   [
+    "ford:eb27",
+    "2.7L / 3.0L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:eb35",
+    "3.5L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:coyote",
+    "5.0L Coyote V8"
+   ]
+  ],
+  "2016": [
+   [
+    "ford:cyclone35na",
+    "3.5L naturally aspirated Ti-VCT V6"
+   ],
+   [
+    "ford:eb27",
+    "2.7L / 3.0L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:eb35",
+    "3.5L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:coyote",
+    "5.0L Coyote V8"
+   ]
+  ],
+  "2017": [
+   [
+    "ford:cyclone35na",
+    "3.5L naturally aspirated Ti-VCT V6"
+   ],
+   [
+    "ford:eb27",
+    "2.7L / 3.0L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:coyote",
+    "5.0L Coyote V8"
+   ],
+   [
+    "ford:eb35",
+    "3.5L EcoBoost twin-turbo V6"
+   ]
+  ],
+  "2018": [
+   [
+    "ford:f150diesel",
+    "3.0L Power Stroke diesel V6 (F-150)"
+   ],
+   [
+    "ford:cyclone33",
+    "3.3L Ti-VCT naturally aspirated V6"
+   ],
+   [
+    "ford:eb27",
+    "2.7L / 3.0L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:coyote",
+    "5.0L Coyote V8"
+   ],
+   [
+    "ford:eb35",
+    "3.5L EcoBoost twin-turbo V6"
+   ]
+  ],
+  "2019": [
+   [
+    "ford:f150diesel",
+    "3.0L Power Stroke diesel V6 (F-150)"
+   ],
+   [
+    "ford:cyclone33",
+    "3.3L Ti-VCT naturally aspirated V6"
+   ],
+   [
+    "ford:eb27",
+    "2.7L / 3.0L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:coyote",
+    "5.0L Coyote V8"
+   ],
+   [
+    "ford:eb35",
+    "3.5L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:roush50",
+    "5.0L supercharged V8 (Roush F-150)"
+   ]
+  ],
+  "2020": [
+   [
+    "ford:f150diesel",
+    "3.0L Power Stroke diesel V6 (F-150)"
+   ],
+   [
+    "ford:cyclone33",
+    "3.3L Ti-VCT naturally aspirated V6"
+   ],
+   [
+    "ford:eb27",
+    "2.7L / 3.0L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:coyote",
+    "5.0L Coyote V8"
+   ],
+   [
+    "ford:eb35",
+    "3.5L EcoBoost twin-turbo V6"
+   ]
+  ],
+  "2021": [
+   [
+    "ford:f150diesel",
+    "3.0L Power Stroke diesel V6 (F-150)"
+   ],
+   [
+    "ford:cyclone33",
+    "3.3L Ti-VCT naturally aspirated V6"
+   ],
+   [
+    "ford:eb27",
+    "2.7L / 3.0L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:coyote",
+    "5.0L Coyote V8"
+   ],
+   [
+    "ford:pb",
+    "3.5L PowerBoost twin-turbo V6 hybrid"
+   ],
+   [
+    "ford:eb35",
+    "3.5L EcoBoost twin-turbo V6"
+   ]
+  ],
+  "2022": [
+   [
+    "ford:cyclone33",
+    "3.3L Ti-VCT naturally aspirated V6"
+   ],
+   [
+    "ford:eb27",
+    "2.7L / 3.0L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:coyote",
+    "5.0L Coyote V8"
+   ],
+   [
+    "ford:pb",
+    "3.5L PowerBoost twin-turbo V6 hybrid"
+   ],
+   [
+    "ford:eb35",
+    "3.5L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:fev",
+    "Ford EV drive units"
+   ]
+  ],
+  "2023": [
+   [
+    "ford:cyclone33",
+    "3.3L Ti-VCT naturally aspirated V6"
+   ],
+   [
+    "ford:eb27",
+    "2.7L / 3.0L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:coyote",
+    "5.0L Coyote V8"
+   ],
+   [
+    "ford:pb",
+    "3.5L PowerBoost twin-turbo V6 hybrid"
+   ],
+   [
+    "ford:eb35",
+    "3.5L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:fev",
+    "Ford EV drive units"
+   ],
+   [
+    "ford:pred",
+    "5.2L supercharged V8"
+   ]
+  ],
+  "2024": [
+   [
+    "ford:eb27",
+    "2.7L / 3.0L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:coyote",
+    "5.0L Coyote V8"
+   ],
+   [
+    "ford:pb",
+    "3.5L PowerBoost twin-turbo V6 hybrid"
+   ],
+   [
+    "ford:eb35",
+    "3.5L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:fev",
+    "Ford EV drive units"
+   ],
+   [
+    "ford:pred",
+    "5.2L supercharged V8"
+   ],
+   [
+    "ford:shelby50",
+    "5.0L supercharged V8 (Shelby conversion)"
+   ]
+  ],
+  "2025": [
+   [
+    "ford:eb27",
+    "2.7L / 3.0L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:coyote",
+    "5.0L Coyote V8"
+   ],
+   [
+    "ford:pb",
+    "3.5L PowerBoost twin-turbo V6 hybrid"
+   ],
+   [
+    "ford:eb35",
+    "3.5L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:fev",
+    "Ford EV drive units"
+   ],
+   [
+    "ford:pred",
+    "5.2L supercharged V8"
+   ]
+  ],
+  "2026": [
+   [
+    "ford:eb27",
+    "2.7L / 3.0L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:coyote",
+    "5.0L Coyote V8"
+   ],
+   [
+    "ford:pb",
+    "3.5L PowerBoost twin-turbo V6 hybrid"
+   ],
+   [
+    "ford:eb35",
+    "3.5L EcoBoost twin-turbo V6"
+   ],
+   [
+    "ford:pred",
+    "5.2L supercharged V8"
+   ]
+  ]
+ },
  "gm|Chevrolet|Avalanche 1500": {
   "2002": [
    [
