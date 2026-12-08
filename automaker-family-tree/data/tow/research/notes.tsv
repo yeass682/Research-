@@ -152,3 +152,6 @@ optional hitch receiver 12,500 SRW / 15,000 DRW		Ford's 2003 guide: with the 6.0
 footnote explicitly caps weight-distributing hitch at 13000 lb		GM's 2008 Duramax supplement limits a weight-distributing hitch to 13,000 lb; the lower of that and the chart figure is shown.	
 re:(\d\d)(\d00) lb GCWR			GCWR \1,\2 lb
 re:(?:US order guide via secondary transcription|more specific evidence than batch 18 fleet maximums|original live table not independently accessible|reconcile rather than double count|engine is standard on Ultimate|page says Crew Cab standard or long bed, does not identify which achieves this rating|verify footnotes before use|Family-wide advertised conventional maximum only|engine and 2500/3500 class not identified|not a configuration rating)			
+Conventional hitch limited to 10,000 lb			
+GCWR 22500/23000 lb			GCWR 22,500 or 23,000 lb (Ford offers the 23,000 lb rating on the F-350 SRW only)
+re:(?:bed length not specified in source|California, New York and Massachusetts powertrain/axle availability may vary|Ford identifies shared SRW values as F-350 figures|F-250 within 100 lb, not copied to F-250|23,000 lb GCWR is F-350 SRW only|chart prints same 12,500 lb conventional limit for both GCWRs)			
