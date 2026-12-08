@@ -172,6 +172,10 @@ def auto_engine(cards, label, extra=''):
         k = [(i, t) for i, t in c if any(x in i.lower() or re.search(r'\b' + x + r'\b', t.lower()) for x in codes)]
         if len(k) == 1:
             c = k
+    codes = [x.lower() for x in re.findall(r'\b(L[A-Z0-9]{2})\b', label)]
+    if codes and c and all(re.fullmatch(r'gm:l[a-z0-9]{2}', i) for i, _ in c) \
+            and not any(i[3:] in codes for i, _ in c):   # label names an RPO (LMM) that none of the RPO-named cards is
+        return [], 'NOCARD no %s card' % '/'.join(x.upper() for x in codes)
     if not c:
         return [], 'NOCARD no %sL %s card' % (d, 'diesel' if dz else ('hybrid' if hy else 'gas'))
     if len(c) > 1:
