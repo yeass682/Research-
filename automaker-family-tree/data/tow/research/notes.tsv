@@ -125,3 +125,30 @@ re:(?:drive not specified|conventional/Class IV only|Owner guide lists 2WD 5\.4L
 Ford notes 6.0L replaced 7.3L effective fall 2002 production		Ford's 2003 towing guide notes that the 6.0L Power Stroke replaced the 7.3L from fall 2002 production.	
 weight-distributing hitch required for maximum		Ford's maximum needs a weight-distributing hitch.	
 Footnote 6: conventional figure		For the SuperCab 163-inch wheelbase 4WD with both packages, Ford's 2012 guide prints 11,100 lb; its footnote gives 11,000 lb for a fifth-wheel trailer. The 11,100 lb conventional figure is shown.	
+Manual transmission			manual transmission
+re:(?:conventional towing|Conventional|Automatic transmission;?|Automatic|4-speed automatic|6-speed automatic|Transmission (?:4R75E|6R80E)|Properly equipped|excludes light-duty F-250|updated January 2006|revised May 2007|visually verified factory table|AWD per footnote 3|Editorial engine-specific rating|late model-year introduction|source does not state axle or wheelbase|printed page \d+|Printed pp\. 4-2 to 4-4|shared Chevrolet/GMC factory Duramax supplement|Additional source evidence for Batch 15|reconcile overlaps and any differing values|conventional is lesser of table max and cap|table maximum \d+ lb|sources differ: US brochure Batch 15 gives 12500 lb|Model code [CT][CK][23]0\d{3}|Dealer transcription of order guide|provisional pending direct manufacturer chart|tabular Ball value used where prose differs|GVWR \d+ lb)			
+16-inch tires			16-inch tires
+17-inch tires			17-inch tires
+4x4 17-inch tires			17-inch tires
+16-inch tires or 4x2 17-inch tires			16-inch tires (or 17-inch on 2WD)
+16-inch tires or 4x2 P275 17-inch tires			16-inch tires (or P275 17-inch on 2WD)
+4x4 P265 or LT265 17-inch tires			P265 or LT265 17-inch tires
+4x4 P265 17-inch tires			P265 17-inch tires
+late availability SuperCrew		Ford's 2003 guide lists the SuperCrew 3.73 axle with 17-inch tires as a late-availability option.	
+Late availability		Ford's 2005 guide lists the manual transmission as a late-availability option.	
+re:(?:Ford requires 500 lb reduction to GCWR and trailer weight with 18(?:- or 20)?-inch wheels|source specifies 500 lb reduction (?:on models with|on) 18 or 20 inch wheels.*)		Ford lowers GCWR and the maximum trailer weight by 500 lb on models with 18- or 20-inch wheels.	
+CNG			CNG
+LPG			LPG
+Overview advertised 10500 lb		Sources differ: the overview pages of Ford's 2007 guide advertise up to 10,500 lb; its revised (May 2007) chart lists 11,000 lb for the Regular Cab 144.5-inch wheelbase 2WD with the Heavy Duty Payload Package.	
+revised detailed chart explicitly lists 11000 lb			
+LT245/70R17E A/T BSW tires only			LT245/70R17E all-terrain tires
+LT245/75R17E A/T BSW tires only			LT245/75R17E all-terrain tires
+9.75 inch rear axle upgrade			9.75-inch rear axle
+Electronic locking differential			electronic locking differential
+re:(?:6\.0L replaces 7\.3L effective fall 2002|7\.3L replaced by 6\.0L effective fall 2002 production)		Ford's 2003 towing guide notes that the 6.0L Power Stroke replaced the 7.3L from fall 2002 production.	
+optional 15,000-lb DRW receiver			optional 15,000 lb hitch receiver
+Higher DRW receiver capacity effective fall 2002 production		Ford's 2003 guide: the 15,000 lb hitch receiver for DRW models came with fall 2002 production.	
+optional hitch receiver 12,500 SRW / 15,000 DRW		Ford's 2003 guide: with the 6.0L or 7.3L diesel, the optional hitch receiver is rated 12,500 lb on SRW and 15,000 lb on DRW models.	
+footnote explicitly caps weight-distributing hitch at 13000 lb		GM's 2008 Duramax supplement limits a weight-distributing hitch to 13,000 lb; the lower of that and the chart figure is shown.	
+re:(\d\d)(\d00) lb GCWR			GCWR \1,\2 lb
+re:(?:US order guide via secondary transcription|more specific evidence than batch 18 fleet maximums|original live table not independently accessible|reconcile rather than double count|engine is standard on Ultimate|page says Crew Cab standard or long bed, does not identify which achieves this rating|verify footnotes before use|Family-wide advertised conventional maximum only|engine and 2500/3500 class not identified|not a configuration rating)			

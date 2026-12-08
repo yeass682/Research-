@@ -63,7 +63,7 @@
      old.remove();}
     d.querySelectorAll(':scope>.tb-other').forEach(x=>x.remove());
     let html=blockHTML(y,blocks,eid);
-    if(!html){const srcs=[...new Set(blocks.map(b=>b.sn||(b.s==='kbb'?'KBB':'Cars.com')))].join(' or ');html='<h5>Towing by configuration · '+y+'</h5><p class="tc-note">'+srcs+' lists no '+y+' configuration with this engine.</p>';}
+    if(!html){const sl=[...new Set(blocks.map(b=>b.sn||(b.s==='kbb'?'KBB':'Cars.com')))];const srcs=sl.length<2?sl[0]:sl.length===2?'Neither '+sl[0]+' nor '+sl[1]:'None of '+sl.slice(0,-1).join(', ')+' or '+sl[sl.length-1];html='<h5>Towing by configuration · '+y+'</h5><p class="tc-note">'+srcs+' lists any '.replace(' any ',sl.length<2?' no ':' a ')+y+' configuration with this engine.</p>';}
     const el=document.createElement('div');el.className='tb tc';el.dataset.y=y;el.dataset.tc=String(y);el.innerHTML=html;
     const tr=targetRow(d,y);if(tr)tr.after(el);else d.append(el);if(keep)el.after(keep);
    }else{d.querySelectorAll(':scope>.tb.tc,:scope>.tb-other').forEach(x=>x.remove());const tb=d.querySelector(':scope>.tb:not(.tc):not(.tb-other)');if(!tb||tb.dataset.moved===String(y))return;const tr=targetRow(d,y);if(tr){tr.after(tb);}tb.dataset.moved=String(y);}
