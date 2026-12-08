@@ -3,7 +3,7 @@ priority,category,brand,model,site_first_year,site_last_year,already_have_years,
 1,Full-size pickup,Chevrolet,C/K 1500,1988,2027,,gm|Chevrolet|C/K 1500
 1,Full-size pickup,Chevrolet,Silverado 1500,1988,2027,1999-2026,gm|Chevrolet|Silverado 1500
 1,Full-size pickup,Dodge,Ram 1500,1994,2009,,stellantis|Dodge|Ram 1500
-1,Full-size pickup,Ford,F-150,1990,2026,2014-2026,ford|Ford|F-150
+1,Full-size pickup,Ford,F-150,1990,2026,2011-2026,ford|Ford|F-150
 1,Full-size pickup,GMC,Sierra 1500,1999,2027,1999-2026,gm|GMC|Sierra 1500
 1,Full-size pickup,Nissan,Titan,2004,2024,2004-2015;2017-2024,nissan|Nissan|Titan
 1,Full-size pickup,Nissan,Titan XD,2016,2020,2016-2020,nissan|Nissan|Titan XD
@@ -55,7 +55,7 @@ priority,category,brand,model,site_first_year,site_last_year,already_have_years,
 1,Full-size SUV,Chevrolet,Suburban,2000,2026,,gm|Chevrolet|Suburban
 1,Full-size SUV,Chevrolet,Tahoe,1992,2026,,gm|Chevrolet|Tahoe
 1,Full-size SUV,Chrysler,Aspen,2007,2009,,stellantis|Chrysler|Aspen
-1,Full-size SUV,Ford,Excursion,2000,2005,,ford|Ford|Excursion
+1,Full-size SUV,Ford,Excursion,2000,2005,2000-2005,ford|Ford|Excursion
 1,Full-size SUV,Ford,Expedition,1997,2026,,ford|Ford|Expedition
 1,Full-size SUV,GMC,Yukon,1992,2026,,gm|GMC|Yukon
 1,Full-size SUV,Hummer,H1,2006,2006,,gm|Hummer|H1

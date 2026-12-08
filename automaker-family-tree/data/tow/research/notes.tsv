@@ -104,7 +104,7 @@ re:(?:Ball-hitch chart covers|chart covers) automatic and manual			manual or aut
 3.73 Vortec 8100 requires automatic transmission			automatic
 re:sources differ: (?:Canadian guide lists 10,200 lb|US owner manual 10,000 lb)		Sources differ: GM's 2004 US owner's manual gives 10,000 lb for this configuration; GM Canada's 2004 trailering guide gives 10,200 lb.	
 chart only covers selected configurations		The 2019 guide's Silverado HD chart covers selected configurations only.	
-re:(?:max )?GCWR (\d+)(?: lb)?			GCWR \1 lb
+re:(?:max )?GCWR (\d+)(?: lb)?;?			GCWR \1 lb
 re:(?:Max )?GVWR (\d+)(?: lb)?			GVWR \1 lb
 re:wheels (\d\d(?:/\d\d)*) in			\1-inch wheels
 re:(?:Wheel size|wheels) (\d\d)"			\1-inch wheels
@@ -120,3 +120,8 @@ standalone chart footnote numbers appear reversed		Chevrolet's standalone 2024 c
 10,000 lb GVWR option			10,000 lb GVWR option
 diesel required per footnote 3		The guide's maximums need the 6.6L Duramax.	
 re:(?:main table gives fifth-wheel or higher rating|pounds as printed|metric conversion erroneous|Manual explicitly lists this axle and 12,000 lb conventional limit|4\.10 diesel availability unverified|factory engineering (?:ball-hitch )?chart lists only 3\.73|Verify before treating as production configuration|axle availability unverified|Manual lists 3500 series|site uses Silverado 3500HD|Source calls model 3500|source calls model 3500|[Ss]ite key uses 3500HD|3500 in source|3500 series|3500|2006 uses exact 3500 site key(?:, not duplicate HD alias)?|rear-wheel configuration explicit|diesel variants not differentiated|Diesel engine variant not differentiated in table|Extracted factory table|Factory extracted table|PDF images unavailable|Extracted table|explicit conventional ball hitch|US owner manual prints higher unlabeled trailer figures|not accepted as conventional|verify wheel sizes against original PDF|extracted table, screenshot unavailable|visually verified(?: p\.\d+)?|conventional chart p\.1|sources differ|corroborated crew cab by full 2024 trailering guide.*|Lower-GVWR table|Denali conventional rating per footnote 13|[Cc]onventional maximum per configuration|Max Trailering Package required per footnote 4|partial table)			
+Combined F-250 and Excursion entry		Ford's 2001 diesel supplement gives one 7.3L figure for the F-250 and the Excursion together, without splitting it by drive.	
+re:(?:drive not specified|conventional/Class IV only|Owner guide lists 2WD 5\.4L 4\.10|retail brochure omits this combination|Factory table extracted text|screenshot unavailable|GCWR corroborated by 2002 Ford Commercial brochure.*|sources differ: early owner guide gives different rating|sources differ: earlier owner guide rating|revised towing guide publishes higher rating for 4\.10 and V10 4\.30, lower for 5\.4L 3\.73|Power Stroke diesel|factory combined conventional/5th-wheel chart, conventional rating recorded|Factory notes fifth-wheel trailer designs incompatible with Raptor|separate 11000-lb fifth-wheel figure not imported)			
+Ford notes 6.0L replaced 7.3L effective fall 2002 production		Ford's 2003 towing guide notes that the 6.0L Power Stroke replaced the 7.3L from fall 2002 production.	
+weight-distributing hitch required for maximum		Ford's maximum needs a weight-distributing hitch.	
+Footnote 6: conventional figure		For the SuperCab 163-inch wheelbase 4WD with both packages, Ford's 2012 guide prints 11,100 lb; its footnote gives 11,000 lb for a fifth-wheel trailer. The 11,100 lb conventional figure is shown.	

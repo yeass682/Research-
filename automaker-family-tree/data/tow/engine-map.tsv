@@ -128,3 +128,5 @@ gm|Chevrolet|Silverado 3500HD	2010	research	DURAMAX 6.6L DIESEL V8	gm:lmm
 gm|Chevrolet|Silverado 3500HD	2011	research	Duramax 6.6L Diesel V8	gm:lml	
 gm|GMC|Sierra 2500HD	2008	research	DURAMAX TURBO DIESEL V-8	gm:lmm	
 gm|GMC|Sierra 3500HD	2008	research	DURAMAX TURBO DIESEL V-8	gm:lmm	
+ford|Ford|F-150	2011-2013	research	6.2L 2-Valve V8	ford:boss62	
+ford|Ford|Excursion	2004-2005	research	6.0L	ford:ps60	

@@ -202,6 +202,9 @@ def bed_of(v):
         return 'Short wheelbase'
     if re.match(r'^(?:long wheel ?base|lwb)$', v, re.I):
         return 'Long wheelbase'
+    m = re.match(r'^(\d+(?:\.\d+)?)" ?(?:Wb|wheelbase)$', v, re.I)
+    if m:                                    # Ford charts give a wheelbase, not a bed length ('145" Wb')
+        return m.group(1) + '-inch wheelbase'
     m = re.match(r'^(\d+(?:\.\d+)?)\s*-?\s*(?:foot|feet|ft)\b', v, re.I)
     if m:
         return feet(m.group(1)) + ' bed'
