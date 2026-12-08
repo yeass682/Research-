@@ -130,3 +130,14 @@ gm|GMC|Sierra 2500HD	2008	research	DURAMAX TURBO DIESEL V-8	gm:lmm
 gm|GMC|Sierra 3500HD	2008	research	DURAMAX TURBO DIESEL V-8	gm:lmm	
 ford|Ford|F-150	2011-2013	research	6.2L 2-Valve V8	ford:boss62	
 ford|Ford|Excursion	2004-2005	research	6.0L	ford:ps60	
+ford|Ford|F-150	1999-2004	research	5.4L SEFI V8	ford:triton542v	
+ford|Ford|F-150	2002-2004	research	5.4L NGV V8 (Natural Gas)	ford:triton542v	
+ford|Ford|F-150	2003	research	5.4L Bi-Fuel V8 CNG	ford:triton542v	
+ford|Ford|F-150	2003	research	5.4L Bi-Fuel V8 LPG	ford:triton542v	
+ford|Ford|F-150	2004	research	5.4L Bi-Fuel V8	ford:triton542v	
+ford|Ford|F-150	2004-2008	research	5.4L SEFI V8 3V	ford:triton543v	
+ford|Ford|F-150	2004	research	5.4L supercharged V8	ford:lightning54	
+ford|Ford|F-150	2009	research	4.6L 2V	ford:triton462v	
+ford|Ford|F-150	2009	research	4.6L 3V	ford:truck463v	
+ford|Ford|F-150	2010	research	4.6L 2-Valve V8	ford:triton462v	
+ford|Ford|F-150	2010	research	4.6L 3-Valve V8	ford:truck463v	

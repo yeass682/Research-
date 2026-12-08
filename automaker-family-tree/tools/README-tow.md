@@ -135,6 +135,12 @@ Rows from one document (same `source_name` without its "p. NN", same URL without
 - Ford footnotes such as "(6) Conventional weight rating, 11,000-lb. 5th-wheel weight rating" mean the printed figure is the conventional one.
 - Bed values like `145" Wb` render as '145-inch wheelbase' (`bed_of`).
 
+### Transcriptions and Ford chart layouts (v181)
+- A dealer or editorial transcription of a GM order guide (DieselTrucks.ca 2025, Carter Chevrolet 2027) is accepted only with a source note saying so; where GM's own chart for the same year can be read, prefer it and compare.
+- Ford's 1999 guide prints the F-150 chart across a two-page spread, and `pdftotext -layout` scrambles it: render the page (`pdftoppm -r 150`) and read the image.
+- Ford's 2002–03 Super Duty charts give F-350 figures for SRW; sources.tsv notes that the F-250 can be 100–200 lb higher (2002) or within 100 lb (2003).
+- WebFetch saves PDFs under arbitrary names: match them to URLs by the byte size from a `curl -sIL` HEAD check.
+
 ### More review tools (v179)
 - A `review.tsv` row with a blank `site_key` matches every truck. Give each row a site key (or a `re:` pattern such as `re:1500`) so it can't hide rows from another truck. (A 2006 1500 row had been hiding the 2006 2500HD 6.0L Crew Cab rows.)
 - Scanned guides (GM Canada 2004 / 2006) have no text layer: WebFetch saves the PDF, and `pdftoppm -f 10 -l 10 -r 100` renders the chart to read.
