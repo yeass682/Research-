@@ -76,3 +76,13 @@ Manual transmission explicitly listed			manual transmission
 US retail availability unverified		The manual also lists the 4.3L with a manual transmission; U.S. sale of that version isn't confirmed.	
 cab/bed not specified in chart		This chart doesn't give cab or box.	
 re:(?:automatic transmission|Unusual published figure retained|verify against original chart|factory specifications|short bed only per cab availability|Conventional rating from chart footnote 6|Separate AT4 rating listed in footnote|axle not given|not full engine matrix|PDF pages? \d+(?:[–-]\d+)?|Page 9-10|Duplicate identical conventional entry in manual consolidated|manufacturer supplement mirror|screenshot unavailable, extracted table checked|Conventional only|3\.42 as printed in 2011 manual|2012 lists 3\.08 for 6500 lb)			
+DRW			dual rear wheels
+fleet only			fleet only
+re:GVWR (\d+) lb			GVWR \1 lb
+re:(\d\d(?:/\d\d)*)-inch wheels			\1-inch wheels
+Requires available 18 or 20 inch wheels			needs 18- or 20-inch wheels
+guide notes 13000 lb conventional limit on select models		The guide limits conventional (weight-carrying or weight-distributing) hitches to 13,000 lb on select models.	
+cab not printed in this Denali row		The guide's Denali rows don't name a cab.	
+Factory launch specifications	GMC's launch specifications for the 2024 Sierra HD (published October 2022): maximum conventional trailer weight by cab, bed and drive.		
+chart covers selected configurations only		The 2019 guide's Sierra HD chart covers selected configurations only.	
+re:(?:SRW|Conventional hitch|Ball hitch|Conventional ball hitch|conventional rating|published conventional maximum|extracted factory table|PDF screenshot unavailable|screenshot unavailable|extracted table|maximum by configuration|axle not specified|Automatic transmission|2022 publication for MY2024|footnote 3|conventional rating footnote 13|duplicate identical source row consolidated|Diesel GCWR variants listed separately in factory table)			

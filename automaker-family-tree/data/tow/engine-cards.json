@@ -911,6 +911,504 @@
    ]
   ]
  },
+ "gm|Chevrolet|Silverado 2500HD": {
+  "2001": [
+   [
+    "gm:lq4",
+    "6.0L LQ4 Vortec V8"
+   ],
+   [
+    "gm:lb7",
+    "6.6L Duramax LB7 turbodiesel V8"
+   ],
+   [
+    "gm:l18",
+    "8.1L Vortec 8100 big-block V8"
+   ]
+  ],
+  "2002": [
+   [
+    "gm:lq4",
+    "6.0L LQ4 Vortec V8"
+   ],
+   [
+    "gm:lb7",
+    "6.6L Duramax LB7 turbodiesel V8"
+   ],
+   [
+    "gm:l18",
+    "8.1L Vortec 8100 big-block V8"
+   ]
+  ],
+  "2003": [
+   [
+    "gm:lq4",
+    "6.0L LQ4 Vortec V8"
+   ],
+   [
+    "gm:lb7",
+    "6.6L Duramax LB7 turbodiesel V8"
+   ],
+   [
+    "gm:l18",
+    "8.1L Vortec 8100 big-block V8"
+   ]
+  ],
+  "2004": [
+   [
+    "gm:lq4",
+    "6.0L LQ4 Vortec V8"
+   ],
+   [
+    "gm:lb7",
+    "6.6L Duramax LB7 turbodiesel V8"
+   ],
+   [
+    "gm:l18",
+    "8.1L Vortec 8100 big-block V8"
+   ]
+  ],
+  "2005": [
+   [
+    "gm:lq4",
+    "6.0L LQ4 Vortec V8"
+   ],
+   [
+    "gm:lly",
+    "6.6L Duramax LLY turbodiesel V8"
+   ],
+   [
+    "gm:l18",
+    "8.1L Vortec 8100 big-block V8"
+   ]
+  ],
+  "2006": [
+   [
+    "gm:lq4",
+    "6.0L LQ4 Vortec V8"
+   ],
+   [
+    "gm:l18",
+    "8.1L Vortec 8100 big-block V8"
+   ],
+   [
+    "gm:lbz",
+    "6.6L Duramax LBZ turbodiesel V8"
+   ]
+  ],
+  "2007": [
+   [
+    "gm:lq4",
+    "6.0L LQ4 Vortec V8"
+   ],
+   [
+    "gm:l18",
+    "8.1L Vortec 8100 big-block V8"
+   ],
+   [
+    "gm:ly6",
+    "6.0L Vortec LY6 V8"
+   ],
+   [
+    "gm:lbz",
+    "6.6L Duramax LBZ turbodiesel V8"
+   ]
+  ],
+  "2008": [
+   [
+    "gm:ly6",
+    "6.0L Vortec LY6 V8"
+   ],
+   [
+    "gm:lmm",
+    "6.6L Duramax LMM turbodiesel V8"
+   ]
+  ],
+  "2009": [
+   [
+    "gm:ly6",
+    "6.0L Vortec LY6 V8"
+   ],
+   [
+    "gm:lmm",
+    "6.6L Duramax LMM turbodiesel V8"
+   ]
+  ],
+  "2010": [
+   [
+    "gm:lgh",
+    "6.6L Duramax LGH V8 diesel"
+   ],
+   [
+    "gm:ly6",
+    "6.0L Vortec LY6 V8"
+   ],
+   [
+    "gm:lmm",
+    "6.6L Duramax LMM turbodiesel V8"
+   ]
+  ],
+  "2011": [
+   [
+    "gm:lgh",
+    "6.6L Duramax LGH V8 diesel"
+   ],
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:lml",
+    "6.6L Duramax LML turbodiesel V8"
+   ]
+  ],
+  "2012": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:lml",
+    "6.6L Duramax LML turbodiesel V8"
+   ]
+  ],
+  "2013": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:lml",
+    "6.6L Duramax LML turbodiesel V8"
+   ]
+  ],
+  "2014": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:lml",
+    "6.6L Duramax LML turbodiesel V8"
+   ]
+  ],
+  "2015": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:lml",
+    "6.6L Duramax LML turbodiesel V8"
+   ]
+  ],
+  "2016": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:lml",
+    "6.6L Duramax LML turbodiesel V8"
+   ]
+  ],
+  "2017": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2018": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2019": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2020": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2021": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2022": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2023": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2024": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2025": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2026": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2027": [
+   [
+    "gm:l6p",
+    "8.3L Duramax L6P V8 diesel"
+   ]
+  ]
+ },
+ "gm|Chevrolet|Silverado 3500HD": {
+  "2001": [
+   [
+    "gm:lb7",
+    "6.6L Duramax LB7 turbodiesel V8"
+   ]
+  ],
+  "2008": [
+   [
+    "gm:lmm",
+    "6.6L Duramax LMM turbodiesel V8"
+   ]
+  ],
+  "2010": [
+   [
+    "gm:lgh",
+    "6.6L Duramax LGH V8 diesel"
+   ]
+  ],
+  "2011": [
+   [
+    "gm:lgh",
+    "6.6L Duramax LGH V8 diesel"
+   ],
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:lml",
+    "6.6L Duramax LML turbodiesel V8"
+   ]
+  ],
+  "2012": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:lml",
+    "6.6L Duramax LML turbodiesel V8"
+   ]
+  ],
+  "2013": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:lml",
+    "6.6L Duramax LML turbodiesel V8"
+   ]
+  ],
+  "2014": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:lml",
+    "6.6L Duramax LML turbodiesel V8"
+   ]
+  ],
+  "2015": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:lml",
+    "6.6L Duramax LML turbodiesel V8"
+   ]
+  ],
+  "2016": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:lml",
+    "6.6L Duramax LML turbodiesel V8"
+   ]
+  ],
+  "2017": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2018": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2019": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2020": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2021": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2022": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2023": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2024": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2025": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2026": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2027": [
+   [
+    "gm:l6p",
+    "8.3L Duramax L6P V8 diesel"
+   ]
+  ]
+ },
  "gm|GMC|Sierra 1500": {
   "1999": [
    [
@@ -1371,6 +1869,320 @@
    "2006",
    "2004",
    "2000"
+  ]
+ },
+ "gm|GMC|Sierra 2500HD": {
+  "2006": [
+   [
+    "gm:lbz",
+    "6.6L Duramax LBZ turbodiesel V8"
+   ]
+  ],
+  "2008": [
+   [
+    "gm:lmm",
+    "6.6L Duramax LMM turbodiesel V8"
+   ]
+  ],
+  "2011": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ]
+  ],
+  "2012": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ]
+  ],
+  "2013": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ]
+  ],
+  "2014": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ]
+  ],
+  "2015": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ]
+  ],
+  "2016": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:lml",
+    "6.6L Duramax LML turbodiesel V8"
+   ]
+  ],
+  "2017": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2018": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2019": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2020": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2021": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2022": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2023": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2024": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2025": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2026": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2027": [
+   [
+    "gm:l6p",
+    "8.3L Duramax L6P V8 diesel"
+   ]
+  ]
+ },
+ "gm|GMC|Sierra 3500HD": {
+  "2008": [
+   [
+    "gm:lmm",
+    "6.6L Duramax LMM turbodiesel V8"
+   ]
+  ],
+  "2011": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ]
+  ],
+  "2012": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ]
+  ],
+  "2013": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ]
+  ],
+  "2014": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ]
+  ],
+  "2015": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ]
+  ],
+  "2016": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:lml",
+    "6.6L Duramax LML turbodiesel V8"
+   ]
+  ],
+  "2017": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2018": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2019": [
+   [
+    "gm:l96",
+    "6.0L Vortec L96 gasoline V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2020": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2021": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2022": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2023": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2024": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2025": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2026": [
+   [
+    "gm:l8t",
+    "6.6L gas V8"
+   ],
+   [
+    "gm:l5p",
+    "6.6L Duramax turbodiesel V8"
+   ]
+  ],
+  "2027": [
+   [
+    "gm:l6p",
+    "8.3L Duramax L6P V8 diesel"
+   ]
   ]
  },
  "nissan|Nissan|Titan": {
