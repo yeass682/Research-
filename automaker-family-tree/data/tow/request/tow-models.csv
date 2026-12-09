@@ -19,9 +19,9 @@ priority,category,brand,model,site_first_year,site_last_year,already_have_years,
 1,Heavy-duty pickup,Chevrolet,Silverado HD,2001,2027,,gm|Chevrolet|Silverado HD
 1,Heavy-duty pickup,Dodge,Ram 2500,1999,2008,,stellantis|Dodge|Ram 2500
 1,Heavy-duty pickup,Dodge,Ram 3500,1999,1999,,stellantis|Dodge|Ram 3500
-1,Heavy-duty pickup,Ford,F-250 Super Duty,1999,2027,1999-2001,ford|Ford|F-250 Super Duty
-1,Heavy-duty pickup,Ford,F-350 Super Duty,1999,2026,1999-2005,ford|Ford|F-350 Super Duty
-1,Heavy-duty pickup,Ford,F-450 Super Duty,1999,2026,,ford|Ford|F-450 Super Duty
+1,Heavy-duty pickup,Ford,F-250 Super Duty,1999,2027,1999-2001;2008-2017,ford|Ford|F-250 Super Duty
+1,Heavy-duty pickup,Ford,F-350 Super Duty,1999,2026,1999-2017,ford|Ford|F-350 Super Duty
+1,Heavy-duty pickup,Ford,F-450 Super Duty,1999,2026,2008-2017,ford|Ford|F-450 Super Duty
 1,Heavy-duty pickup,Ford,Super Duty,1999,2027,,ford|Ford|Super Duty
 1,Heavy-duty pickup,GMC,Sierra 2500HD,2006,2027,2006-2026,gm|GMC|Sierra 2500HD
 1,Heavy-duty pickup,GMC,Sierra 3500,2006,2006,2006,gm|GMC|Sierra 3500

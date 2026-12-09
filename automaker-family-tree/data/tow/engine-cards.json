@@ -1360,11 +1360,19 @@
   ],
   "2015": [
    [
+    "ford:boss62",
+    "6.2L Boss truck V8"
+   ],
+   [
     "ford:ps",
     "6.7L Power Stroke turbodiesel V8"
    ]
   ],
   "2016": [
+   [
+    "ford:boss62",
+    "6.2L Boss truck V8"
+   ],
    [
     "ford:ps",
     "6.7L Power Stroke turbodiesel V8"
@@ -1443,6 +1451,252 @@
     "ford:godz",
     "7.3L / 6.8L pushrod V8"
    ],
+   [
+    "ford:ps",
+    "6.7L Power Stroke turbodiesel V8"
+   ]
+  ],
+  "2026": [
+   [
+    "ford:ps",
+    "6.7L Power Stroke turbodiesel V8"
+   ]
+  ]
+ },
+ "ford|Ford|F-450 Super Duty": {
+  "1999": [
+   [
+    "ford:ps73",
+    "7.3L Power Stroke turbodiesel V8"
+   ],
+   [
+    "ford:triton542v",
+    "5.4L two-valve Triton V8"
+   ],
+   [
+    "ford:triton68",
+    "6.8L Triton V10"
+   ]
+  ],
+  "2000": [
+   [
+    "ford:ps73",
+    "7.3L Power Stroke turbodiesel V8"
+   ],
+   [
+    "ford:triton542v",
+    "5.4L two-valve Triton V8"
+   ],
+   [
+    "ford:triton68",
+    "6.8L Triton V10"
+   ]
+  ],
+  "2001": [
+   [
+    "ford:triton542v",
+    "5.4L two-valve Triton V8"
+   ],
+   [
+    "ford:ps73",
+    "7.3L Power Stroke turbodiesel V8"
+   ],
+   [
+    "ford:triton68",
+    "6.8L Triton V10"
+   ]
+  ],
+  "2002": [
+   [
+    "ford:triton542v",
+    "5.4L two-valve Triton V8"
+   ],
+   [
+    "ford:ps73",
+    "7.3L Power Stroke turbodiesel V8"
+   ],
+   [
+    "ford:triton68",
+    "6.8L Triton V10"
+   ]
+  ],
+  "2003": [
+   [
+    "ford:triton542v",
+    "5.4L two-valve Triton V8"
+   ],
+   [
+    "ford:ps73",
+    "7.3L Power Stroke turbodiesel V8"
+   ],
+   [
+    "ford:triton68",
+    "6.8L Triton V10"
+   ],
+   [
+    "ford:ps60",
+    "6.0L Power Stroke turbodiesel V8"
+   ]
+  ],
+  "2004": [
+   [
+    "ford:triton542v",
+    "5.4L two-valve Triton V8"
+   ],
+   [
+    "ford:triton68",
+    "6.8L Triton V10"
+   ],
+   [
+    "ford:ps60",
+    "6.0L Power Stroke turbodiesel V8"
+   ]
+  ],
+  "2005": [
+   [
+    "ford:triton543v",
+    "5.4L three-valve Triton V8"
+   ],
+   [
+    "ford:ps60",
+    "6.0L Power Stroke turbodiesel V8"
+   ],
+   [
+    "ford:triton68",
+    "6.8L Triton V10"
+   ]
+  ],
+  "2006": [
+   [
+    "ford:triton543v",
+    "5.4L three-valve Triton V8"
+   ],
+   [
+    "ford:ps60",
+    "6.0L Power Stroke turbodiesel V8"
+   ],
+   [
+    "ford:triton68",
+    "6.8L Triton V10"
+   ]
+  ],
+  "2007": [
+   [
+    "ford:triton543v",
+    "5.4L three-valve Triton V8"
+   ],
+   [
+    "ford:ps60",
+    "6.0L Power Stroke turbodiesel V8"
+   ],
+   [
+    "ford:triton68",
+    "6.8L Triton V10"
+   ]
+  ],
+  "2008": [
+   [
+    "ford:ps64",
+    "6.4L Power Stroke twin-turbo V8"
+   ]
+  ],
+  "2009": [
+   [
+    "ford:ps64",
+    "6.4L Power Stroke twin-turbo V8"
+   ]
+  ],
+  "2010": [
+   [
+    "ford:ps64",
+    "6.4L Power Stroke twin-turbo V8"
+   ]
+  ],
+  "2011": [
+   [
+    "ford:ps",
+    "6.7L Power Stroke turbodiesel V8"
+   ]
+  ],
+  "2012": [
+   [
+    "ford:ps",
+    "6.7L Power Stroke turbodiesel V8"
+   ]
+  ],
+  "2013": [
+   [
+    "ford:ps",
+    "6.7L Power Stroke turbodiesel V8"
+   ]
+  ],
+  "2014": [
+   [
+    "ford:ps",
+    "6.7L Power Stroke turbodiesel V8"
+   ]
+  ],
+  "2015": [
+   [
+    "ford:ps",
+    "6.7L Power Stroke turbodiesel V8"
+   ]
+  ],
+  "2016": [
+   [
+    "ford:ps",
+    "6.7L Power Stroke turbodiesel V8"
+   ]
+  ],
+  "2017": [
+   [
+    "ford:ps",
+    "6.7L Power Stroke turbodiesel V8"
+   ]
+  ],
+  "2018": [
+   [
+    "ford:ps",
+    "6.7L Power Stroke turbodiesel V8"
+   ]
+  ],
+  "2019": [
+   [
+    "ford:ps",
+    "6.7L Power Stroke turbodiesel V8"
+   ]
+  ],
+  "2020": [
+   [
+    "ford:ps",
+    "6.7L Power Stroke turbodiesel V8"
+   ]
+  ],
+  "2021": [
+   [
+    "ford:ps",
+    "6.7L Power Stroke turbodiesel V8"
+   ]
+  ],
+  "2022": [
+   [
+    "ford:ps",
+    "6.7L Power Stroke turbodiesel V8"
+   ]
+  ],
+  "2023": [
+   [
+    "ford:ps",
+    "6.7L Power Stroke turbodiesel V8"
+   ]
+  ],
+  "2024": [
+   [
+    "ford:ps",
+    "6.7L Power Stroke turbodiesel V8"
+   ]
+  ],
+  "2025": [
    [
     "ford:ps",
     "6.7L Power Stroke turbodiesel V8"
