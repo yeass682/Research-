@@ -1,0 +1,2 @@
+﻿engine_id,site_key,model_year,market,engine_code,calibration_id,displacement_l,cylinder_layout,aspiration,fuel,horsepower_hp,torque_lb_ft,source_name,source_url,notes
+CT5-2021-LGY-335,gm|Cadillac|CT5,2021,US,LGY,LGY-335,3.0,V6,Twin turbo,Gasoline,335,405,Cadillac 2021 CT5 consumer brochure (p.5),https://s3.amazonaws.com/cdn.autoipacket.com/brochures/cadillac/2021/cadillac_2021_ct5.pdf#page=5,Factory brochure explicitly states 335 hp and 405 lb-ft; conflicting trim guide listed 325 hp. Retain 335; discrepancy remains documented.
