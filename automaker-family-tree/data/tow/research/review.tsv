@@ -46,8 +46,19 @@ re:gm\|(?:Chevrolet\|Silverado|GMC\|Sierra) 2500HD	2008	6.6L Duramax Diesel	Crew
 gm|Chevrolet|Silverado 2500HD	2010	Vortec 6.0L V8 (LY6)	Crew Cab		2WD	4.10		12600		note	Sources differ: for the 6.0L Crew Cab standard box 2WD with a 4.10 axle, Chevrolet Canada's 2010 brochure gives 12,600 lb; the US 2010 Silverado brochure gives 12,500 lb.
 gm|GMC|Canyon	re:(?:2015|201[789])	3.6L V6	Extended Cab	Long Bed	2WD	3.42	(none)	7000		trim Trailering Package (Z82)	The research row leaves out the package: GM's charts (GMC 2016 trailering guide; Chevrolet's 2015, 2017 and 2018 Colorado charts) give the 3.6L V6 7,000 lb only with the Trailering Package (Z82), 3,500 lb without.
 gm|GMC|Canyon	re:201[789]	2.8L Duramax Turbo Diesel	Crew Cab		4WD	3.42	(none)			trim Trailering Package (Z82)	The research row leaves out the package that its 2WD twin rows carry; GMC's 2016 trailering guide footnotes the Duramax 4WD rating 'Requires Trailering Package (Z82)'.
-ford|Ford|F-350 Super Duty	2019						SRW; Unmarked tire rating			trim SRW, standard tires	Ford's cell prints this figure first, with an 18- or 20-inch-tire figure after it.
-re:ford\|Ford\|F-[34]50 Super Duty	2019						SRW; 18 in tires			trim SRW, 18-inch tires	wording
-re:ford\|Ford\|F-[34]50 Super Duty	2019						SRW; 18 or 20 in tires			trim SRW, 18- or 20-inch tires	wording
+ford|Ford|F-350 Super Duty							SRW; Unmarked tire rating			trim SRW, standard tires	Ford's cell prints this figure first, with an 18- or 20-inch-tire figure after it.
+re:ford\|Ford\|F-[34]50 Super Duty							SRW; 18 in tires			trim SRW, 18-inch tires	wording
+re:ford\|Ford\|F-[34]50 Super Duty							SRW; 18 or 20 in tires			trim SRW, 18- or 20-inch tires	wording
 gm|GMC|Canyon	2007		Regular Cab				Excludes separately listed Mid-box			trim Standard box	wording: the chart lists the Mid-box separately
 gm|GMC|Canyon	2026						Excludes AT4X and AT4X AEV Edition			trim All trims except AT4X and AT4X AEV Edition	wording
+re:ford\|Ford\|F-[2345]50 Super Duty							SRW; 3.55 electronic locking axle without High-Capacity Trailer Tow or Tremor			trim SRW, electronic-locking axle, without the High-Capacity Trailer Tow or Tremor package	wording
+re:ford\|Ford\|F-[2345]50 Super Duty							SRW; High-Capacity Trailer Tow Package (535); 18 in all-season or 20 in all-terrain tires			trim SRW, High-Capacity Trailer Tow Package (535), 18-inch all-season or 20-inch all-terrain tires	wording
+re:ford\|Ford\|F-[2345]50 Super Duty							SRW; 17 in or 18 in all-terrain tires			trim SRW, 17- or 18-inch all-terrain tires	wording
+re:ford\|Ford\|F-[2345]50 Super Duty							SRW; 17 in tires with 6-speed automatic			trim SRW, 17-inch tires, 6-speed automatic	wording
+re:ford\|Ford\|F-[2345]50 Super Duty							SRW; 18 in all-season or 20 in all-terrain tires			trim SRW, 18-inch all-season or 20-inch all-terrain tires	wording
+re:ford\|Ford\|F-[2345]50 Super Duty							SRW; 18 in all-season or all-terrain; 20 in all-terrain tires (see source footnotes)			trim SRW, 18-inch all-season or all-terrain or 20-inch all-terrain tires	wording
+re:ford\|Ford\|F-[2345]50 Super Duty							SRW; 18 in all-season tires			trim SRW, 18-inch all-season tires	wording
+re:ford\|Ford\|F-[2345]50 Super Duty							SRW; 18 or 20 in all-terrain tires			trim SRW, 18- or 20-inch all-terrain tires	wording
+re:ford\|Ford\|F-[2345]50 Super Duty							SRW; Tremor Off-Road Package (17Y); 17 in or 18 in all-terrain tires			trim SRW, Tremor Off-Road Package (17Y), 17- or 18-inch all-terrain tires	wording
+gm|GMC|Canyon							With Trailering Package; excludes AT4X/AEV			trim Trailering Package, all trims except AT4X and AT4X AEV Edition	wording
+gm|GMC|Canyon	2023						AT4X Edition 1	5500		note	Not checked: the 2023 owner's manual can't be read here. The research row gives the GCWR as 11,607 lb; GM's 2024–27 Canyon charts give 11,600 lb for the AT4X and the AT4X AEV Edition.

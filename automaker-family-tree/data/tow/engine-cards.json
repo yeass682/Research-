@@ -1424,11 +1424,27 @@
   ],
   "2021": [
    [
+    "ford:boss62",
+    "6.2L Boss truck V8"
+   ],
+   [
+    "ford:godz",
+    "7.3L / 6.8L pushrod V8"
+   ],
+   [
     "ford:ps",
     "6.7L Power Stroke turbodiesel V8"
    ]
   ],
   "2022": [
+   [
+    "ford:boss62",
+    "6.2L Boss truck V8"
+   ],
+   [
+    "ford:godz",
+    "7.3L / 6.8L pushrod V8"
+   ],
    [
     "ford:ps",
     "6.7L Power Stroke turbodiesel V8"
