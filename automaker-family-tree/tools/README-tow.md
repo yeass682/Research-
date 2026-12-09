@@ -145,6 +145,11 @@ Rows from one document (same `source_name` without its "p. NN", same URL without
 - Ford's 2000–01 Super Duty charts have a clean text layer: each data line is `engine axle GCWR` then 18 cells (Regular Cab, SuperCab, Crew Cab × F-250 4x2 / 4x4, F-350 4x2 SRW / DRW, 4x4 SRW / DRW), with '–' for combinations not offered. Match on the `axle GCWR` pattern anywhere in the line, because a two-page spread puts other text before it. The 2004–05 charts must be read from the rendered page.
 - A new engine card (`addRows` plus an entry in the engine list) makes held research rows attach on the next `tow_cards.js` run; v182's `gm:l8s` released the 24 held 2027 gas rows.
 
+### Super Duty 2006–17 charts (v183)
+- From 2008 the chart's SRW columns are shared: check the guide's note for whose figure is printed (F-350 in 2006–07, F-250 in 2008–11) and keep only that model's rows.
+- Rows printed without an axle ratio (a second GCWR line) belong to the axle above them; check odd cases on the rendered page (`pdftotext -bbox` gives each word's position).
+- The 2017 charts have weight-carrying and weight-distributing columns for each cab / wheelbase / box; research rows take the distributing figure, and footnoted tire alternates ("13,100/13,000(1)") become separate rows with the tire size in the trim.
+
 ### More review tools (v179)
 - A `review.tsv` row with a blank `site_key` matches every truck. Give each row a site key (or a `re:` pattern such as `re:1500`) so it can't hide rows from another truck. (A 2006 1500 row had been hiding the 2006 2500HD 6.0L Crew Cab rows.)
 - Scanned guides (GM Canada 2004 / 2006) have no text layer: WebFetch saves the PDF, and `pdftoppm -f 10 -l 10 -r 100` renders the chart to read.
