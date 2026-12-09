@@ -1,0 +1,224 @@
+<title>Tundra Rear Coil Spring</title>
+<meta name="claude:search" content="An interactive 3D model of the rear coil springs on a 2022-and-later Toyota Tundra, shown on a simplified solid rear axle and frame. You drag to orbit, load the springs with weight, and change wire size, coil diameter, coil count and free length while the spring rate, sag and stress update. It looks like a dark engineering viewer with a red spring and a readout panel. Also a suspension spring calculator.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineering viewer for a suspension part
+   IDEA a parts-catalog 3D viewer with a spec sheet bolted to its side
+   PICTURE the live 3D spring pair on the rear axle, compressing as load changes
+   COLOUR steel panel, black ink, spring red #e8251a; graphite at night
+   TYPE Inter Tight 600 + Inter
+   LAYOUT laptop: viewer 2/3 left, spec panel right; phone: title, viewer, controls */
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#e6eaee,#1f2327);--ink:light-dark(#0d0f11,#eef1f3);--mute:light-dark(#4a535b,#9aa4ad);--line:light-dark(#b4bcc4,#333a41);--red:#e8251a;--view:light-dark(#c9d0d6,#101214)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1340px;margin:0 auto}
+h1{font:700 clamp(32px,4.4vw,48px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.view{position:relative;min-height:560px;background:var(--view);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.view canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none}
+.hud{position:absolute;left:14px;bottom:12px;right:14px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);pointer-events:none}
+.big{position:absolute;left:14px;top:12px;pointer-events:none}
+.big b{display:block;font:700 clamp(30px,4vw,44px)/1 "Inter Tight",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.big span{font-size:13px;color:var(--mute)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.panel h2{font:600 18px/1.2 "Inter Tight",sans-serif;margin:0}
+.ctl label{display:flex;justify-content:space-between;font-size:14px;font-weight:500}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--red);height:32px;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+dl{display:grid;grid-template-columns:auto auto;gap:4px 12px;margin:0;font-size:14px}
+dt{color:var(--mute)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.warn{color:var(--red);font-weight:600}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:20px;font-size:15px;color:var(--mute)}
+.notes h3{font:600 16px "Inter Tight",sans-serif;color:var(--ink);margin:0 0 4px}
+.notes p{margin:0}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:var(--mute);pointer-events:none}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.view{min-height:62vh}}
+</style>
+
+<div class="band">
+  <h1>Toyota Tundra rear coil spring</h1>
+  <p class="sub">2022+ Tundra (XK70) rear: two coil springs between a solid axle and the frame, located by a multi-link. Drag to orbit, scroll or pinch to zoom, and load the springs to see them compress.</p>
+  <div class="grid">
+    <div class="view" id="view">
+      <div class="big"><b id="bigH">—</b><span>installed height per spring</span></div>
+      <div class="hud"><span id="hudF"></span><span id="hudK"></span><span id="hudC"></span></div>
+    </div>
+    <div class="panel">
+      <h2>Load</h2>
+      <div class="ctl"><label for="kg">Sprung load per spring <output id="kgO"></output></label><input type="range" id="kg" min="0" max="1100" step="5"></div>
+      <div class="row" id="presets">
+        <button data-kg="0">Free</button><button data-kg="460">Curb</button><button data-kg="890">Max payload</button>
+      </div>
+      <h2>Spring geometry</h2>
+      <div class="ctl"><label for="d">Wire diameter <output id="dO"></output></label><input type="range" id="d" min="10" max="20" step="0.1"></div>
+      <div class="ctl"><label for="D">Mean coil diameter <output id="DO"></output></label><input type="range" id="D" min="90" max="150" step="1"></div>
+      <div class="ctl"><label for="n">Active coils <output id="nO"></output></label><input type="range" id="n" min="3" max="10" step="0.25"></div>
+      <div class="ctl"><label for="L">Free length <output id="LO"></output></label><input type="range" id="L" min="280" max="480" step="1"></div>
+      <dl id="spec"></dl>
+      <div class="row">
+        <button id="ctx" aria-pressed="true">Axle and frame</button>
+        <button id="fin" aria-pressed="false">OEM black finish</button>
+        <button id="reset">Reset</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="band notes">
+  <div><h3>Where they sit</h3><p>The 2022-on Tundra dropped the leaf springs used since 2000. Each rear coil sits on a perch welded to the axle tube, just inboard of the frame rail, with a rubber isolator above it against a frame-side seat. Shocks mount separately behind the axle.</p></div>
+  <div><h3>How the rate is worked out</h3><p>Rate k = G·d⁴ / (8·D³·n), with G = 79.3 GPa for spring steel, d the wire diameter, D the mean coil diameter and n the active coils. Closed end coils add no rate. Stress uses the Wahl factor.</p></div>
+  <div><h3>About the numbers</h3><p>Toyota does not publish spring drawings. Default dimensions and corner loads here are about-right estimates for a 4×2/4×4 non-TRD-Pro truck, not OEM part data. Measure your own spring and enter it to get its true rate.</p></div>
+</div>
+<div id="load">Loading 3D viewer…</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const DEF={kg:460,d:14.5,D:115,n:6,L:400};
+const S=Object.assign({},DEF);
+const G=79300, g=9.81, TRACK=1060; // mm; spring centre-to-centre (estimate)
+const $=id=>document.getElementById(id);
+const view=$('view');
+document.getElementById('load').remove();
+
+// ---- three.js scene (1 unit = 1 mm) ----
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputEncoding=THREE.sRGBEncoding;
+view.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,1,10,20000);
+const camDir=new THREE.Vector3(1.05,.62,-1).normalize();
+const ctr=new THREE.OrbitControls(cam,renderer.domElement);
+ctr.target.set(0,260,0);ctr.enableDamping=true;ctr.minDistance=400;ctr.maxDistance=6000;
+scene.add(new THREE.HemisphereLight(0xffffff,0x445566,0.9));
+const sun=new THREE.DirectionalLight(0xffffff,1.1);sun.position.set(800,1600,1200);scene.add(sun);
+const rim=new THREE.DirectionalLight(0xaaccff,0.5);rim.position.set(-1200,400,-1000);scene.add(rim);
+const grid=new THREE.GridHelper(4000,40,0x7a8590,0x7a8590);grid.material.opacity=.25;grid.material.transparent=true;grid.position.y=-200;scene.add(grid);
+
+const mat=(c,m=.5,r=.5)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+const springMat=mat(0xe8251a,.35,.38);
+const steel=mat(0x5d656d,.7,.45), dark=mat(0x2a2e33,.5,.6), ghost=new THREE.MeshStandardMaterial({color:0x3a4047,metalness:.4,roughness:.6,transparent:true,opacity:.35,depthWrite:false}), rubber=mat(0x111111,0,.9);
+
+// Axle group (moves up with compression), frame group (fixed)
+const axle=new THREE.Group(), frame=new THREE.Group(), ctx=new THREE.Group();
+scene.add(axle);ctx.add(frame);
+const cyl=(r1,r2,h,m,seg=32)=>new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),m);
+// axle tubes along X
+const tube=cyl(42,42,1700,steel);tube.rotation.z=Math.PI/2;axle.add(tube);
+const pumpkin=new THREE.Mesh(new THREE.SphereGeometry(165,40,24),steel);pumpkin.scale.set(1,1,.95);pumpkin.position.set(-60,0,0);axle.add(pumpkin);
+const cover=cyl(150,150,40,dark,40);cover.rotation.x=Math.PI/2;cover.position.set(-60,0,-150);axle.add(cover);
+const pinion=cyl(55,45,150,steel);pinion.rotation.x=Math.PI/2;pinion.position.set(-60,0,190);axle.add(pinion);
+[-1,1].forEach(s=>{
+  const hub=cyl(95,95,60,dark,40);hub.rotation.z=Math.PI/2;hub.position.x=s*880;axle.add(hub);
+  const rotor=cyl(175,175,28,steel,48);rotor.rotation.z=Math.PI/2;rotor.position.x=s*850;axle.add(rotor);
+});
+// frame rails and crossmember
+[-1,1].forEach(s=>{
+  const rail=new THREE.Mesh(new THREE.BoxGeometry(70,220,2200),ghost);rail.position.set(s*(TRACK/2+95),0,-100);frame.add(rail);
+  const bracket=new THREE.Mesh(new THREE.BoxGeometry(200,24,200),dark);bracket.position.set(s*TRACK/2,-122,0);frame.add(bracket);
+});
+const xm=cyl(45,45,TRACK+260,dark);xm.rotation.z=Math.PI/2;xm.position.set(0,0,-700);frame.add(xm);
+scene.add(ctx);
+
+// per-side spring parts
+const sides=[-1,1].map(s=>{
+  const o={s,mesh:null,lower:cyl(80,80,12,steel,40),upper:cyl(78,78,20,rubber,40),
+    shock:new THREE.Group(),link:new THREE.Group()};
+  o.lower.position.x=s*TRACK/2;axle.add(o.lower);
+  o.upper.position.x=s*TRACK/2;frame.add(o.upper);
+  // shock behind axle (axle-mounted body, frame-mounted shaft)
+  o.body=cyl(32,32,1,dark);o.rod=cyl(9,9,1,steel);
+  o.body.position.set(s*(TRACK/2-150),0,-210);o.rod.position.set(s*(TRACK/2-150),0,-210);
+  ctx.add(o.body);ctx.add(o.rod);
+  // lower trailing link
+  o.arm=new THREE.Mesh(new THREE.BoxGeometry(55,60,1),dark);ctx.add(o.arm);
+  return o;
+});
+
+function rate(){return G*S.d**4/(8*S.D**3*S.n)}           // N/mm
+function solid(){return S.d*(S.n+3)}                       // closed+ground ends, approx
+function heights(){
+  const k=rate(),F=S.kg*g,defl=F/k,maxDefl=S.L-solid();
+  return {k,F,defl,maxDefl,H:Math.max(S.L-defl,solid()),bind:defl>=maxDefl};
+}
+// helix with closed ends: 1 end turn per side ramping pitch from d to active pitch
+function springGeom(H){
+  const d=S.d,R=S.D/2,ne=1,na=S.n,tot=na+2*ne;
+  const pa=Math.max(d,(H-2*d)/(na+ne));
+  const pitchAt=u=>{const e=Math.min(u,tot-u);if(e>=ne)return pa;const t=e/ne,sm=t*t*(3-2*t);return d+(pa-d)*sm};
+  const N=Math.ceil(tot*64),pts=[];let z=d/2;
+  for(let i=0;i<=N;i++){const u=i/N*tot,a=u*2*Math.PI;pts.push(new THREE.Vector3(R*Math.cos(a),z,R*Math.sin(a)));z+=pitchAt(u+tot/N/2)*tot/N}
+  const scale=(H-d)/(pts[N].y-d/2);
+  pts.forEach(p=>p.y=d/2+(p.y-d/2)*scale);
+  const curve=new THREE.CatmullRomCurve3(pts);
+  const geo=new THREE.TubeGeometry(curve,N*2,d/2,14,false);
+  return geo;
+}
+let lastKey='';
+function build(){
+  const h=heights(),H=h.H,base=0,axleTop=42;
+  // geometry: lower seat on axle at y=axleTop; frame fixed at seat height for curb free length
+  const frameSeat=axleTop+12+DEF.L-DEF.kg*g/(G*DEF.d**4/(8*DEF.D**3*DEF.n)); // frame position fixed for default spring at curb
+  const axleY=frameSeat-12-H-axleTop;
+  axle.position.y=axleY;
+  frame.position.y=frameSeat+10+110+12;
+  sides.forEach(o=>{
+    o.lower.position.y=axleTop+6;
+    o.upper.position.y=-110-12-10;
+    const key=[S.d,S.D,S.n,H.toFixed(1)].join();
+    if(o.mesh){axle.remove(o.mesh);if(o.key!==key){o.mesh.geometry.dispose();o.mesh=null}}
+    if(!o.mesh){o.mesh=new THREE.Mesh(springGeom(H),springMat);o.key=key}
+    o.mesh.position.set(o.s*TRACK/2,axleTop+12,0);axle.add(o.mesh);
+    // shock: body from axle up, rod down from frame
+    const bot=axleY+30,top=frameSeat+60,len=top-bot;
+    o.body.scale.y=len*.58;o.body.position.y=bot+len*.29;
+    o.rod.scale.y=len*.5;o.rod.position.y=top-len*.25;
+    // trailing arm from axle forward to frame bracket
+    const a=new THREE.Vector3(o.s*(TRACK/2-40),axleY-60,40),b=new THREE.Vector3(o.s*(TRACK/2+40),frameSeat-30,900);
+    o.arm.position.copy(a).add(b).multiplyScalar(.5);o.arm.scale.z=a.distanceTo(b);o.arm.lookAt(b);
+  });
+  grid.position.y=axleY-420;
+  // readouts
+  const lbin=h.k*5.71015, Dw=S.D/S.d, Kw=(4*Dw-1)/(4*Dw-4)+.615/Dw, tau=Kw*8*h.F*S.D/(Math.PI*S.d**3);
+  $('bigH').textContent=H.toFixed(0)+' mm';
+  $('hudF').textContent=`Force ${(h.F/1000).toFixed(2)} kN · ${(h.F/4.448).toFixed(0)} lbf`;
+  $('hudK').textContent=`Rate ${h.k.toFixed(1)} N/mm · ${lbin.toFixed(0)} lb/in`;
+  $('hudC').textContent=`Deflection ${Math.min(h.defl,h.maxDefl).toFixed(0)} mm`;
+  $('spec').innerHTML=[
+    ['Rate',`${h.k.toFixed(1)} N/mm`],['Rate (imperial)',`${lbin.toFixed(0)} lb/in`],
+    ['Outer diameter',`${(S.D+S.d).toFixed(0)} mm`],['Inner diameter',`${(S.D-S.d).toFixed(0)} mm`],
+    ['Total coils',`${(S.n+2).toFixed(2)}`],['Solid height',`${solid().toFixed(0)} mm`],
+    ['Travel to coil bind',`${h.maxDefl.toFixed(0)} mm`],['Spring index D/d',Dw.toFixed(1)],
+    ['Shear stress',`<span class="${tau>1000?'warn':''}">${tau.toFixed(0)} MPa</span>`],
+    ['Status',h.bind?'<span class="warn">Coil bind</span>':`${(100*h.defl/h.maxDefl).toFixed(0)}% of travel`]
+  ].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+}
+
+// ---- controls ----
+const fmt={kg:v=>`${v} kg · ${(v*2.2046).toFixed(0)} lb`,d:v=>`${(+v).toFixed(1)} mm`,D:v=>`${v} mm`,n:v=>(+v).toFixed(2),L:v=>`${v} mm`};
+function sync(){Object.keys(fmt).forEach(k=>{$(k).value=S[k];$(k+'O').textContent=fmt[k](S[k])});
+  document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.kg===S.kg));build()}
+Object.keys(fmt).forEach(k=>$(k).addEventListener('input',e=>{S[k]=+e.target.value;sync()}));
+document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>{S.kg=+b.dataset.kg;sync()});
+$('reset').onclick=()=>{Object.assign(S,DEF);sync()};
+$('ctx').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);ctx.visible=on;tube.visible=pumpkin.visible=cover.visible=pinion.visible=on;axle.children.forEach(c=>{if(c.geometry&&c.geometry.type==='CylinderGeometry'&&c!==tube&&c!==pinion&&c!==cover)c.visible=on||sides.some(o=>o.lower===c)})};
+$('fin').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);springMat.color.set(on?0x1b1d20:0xe8251a);springMat.roughness=on?.55:.38};
+
+function size(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  const dist=2700/Math.min(1.25,cam.aspect);cam.position.copy(ctr.target).addScaledVector(camDir,dist)}
+const ro=new ResizeObserver(size);ro.observe(view);
+sync();size();
+(function loop(){ctr.update();renderer.render(scene,cam);requestAnimationFrame(loop)})();
+}
+</script>
