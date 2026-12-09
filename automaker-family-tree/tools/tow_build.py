@@ -307,7 +307,7 @@ def collect_research(emap, data, problems, cover, only=None):
                 continue
             rv = reviewed(r)
             act = (rv or {}).get('action', '') or 'drop'
-            if rv and act != 'note' and not act.startswith(('map ', 'set ')):
+            if rv and act != 'note' and not act.startswith(('map ', 'set ', 'trim ')):
                 held += 1
                 continue
             if rv and act.startswith('set '):     # review.tsv corrects a misread figure (checked against the source)
@@ -356,7 +356,9 @@ def collect_research(emap, data, problems, cover, only=None):
             nl = [x for x in [m.get('note', '') if m else ''] + [fmt(t) for t in n['note']] + [sx.get('note', ''), rv.get('reason', '') if rv and act == 'note' else ''] if x]
             note = nl[0] if len(nl) == 1 else (nl or '')
             ax = r.get('axle', '')
-            trim = ', '.join(x for x in [r.get('trim_or_package', '').replace('; ', ', '), (ax + ' axle') if ax else '', xtrim] if x)
+            ptrim = act[5:].strip() if rv and act.startswith('trim ') else r.get('trim_or_package', '')   # review.tsv supplies package text the research row left out (checked against the source)
+            parts = [fmt(t).strip() for x in [ptrim.replace('; ', ', '), (ax + ' axle') if ax else '', xtrim] if x for t in x.split(', ')]
+            trim = ', '.join(t for i, t in enumerate(parts) if t and t.lower() not in [u.lower() for u in parts[:i]])   # a GCWR given in both the trim and the notes shows once
             cab = r.get('cab', '')
             out.append({'e': ids, 'l': r['engine'], 't': trim, 'c': CABN.get(cab.lower(), cab), 'b': bed_of(r.get('bed', '')),
                         'd': r.get('drive', ''), 'x': 0, 'w': tow, 'n': note})

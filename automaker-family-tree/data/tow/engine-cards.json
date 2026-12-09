@@ -1400,6 +1400,10 @@
   ],
   "2019": [
    [
+    "ford:boss62",
+    "6.2L Boss truck V8"
+   ],
+   [
     "ford:ps",
     "6.7L Power Stroke turbodiesel V8"
    ]
@@ -3133,6 +3137,253 @@
     "gm:l6p",
     "8.3L Duramax L6P V8 diesel"
    ]
+  ]
+ },
+ "gm|GMC|Canyon": {
+  "2004": [
+   [
+    "gm:atlas42",
+    "4.2L inline-6 (Atlas)"
+   ]
+  ],
+  "2005": [
+   [
+    "gm:atlas42",
+    "4.2L inline-6 (Atlas)"
+   ]
+  ],
+  "2006": [
+   [
+    "gm:lk5",
+    "2.8L Vortec 2800 Atlas I4"
+   ],
+   [
+    "gm:atlas42",
+    "4.2L inline-6 (Atlas)"
+   ],
+   [
+    "gm:l52",
+    "3.5L Vortec 3500 Atlas I5"
+   ]
+  ],
+  "2007": [
+   [
+    "gm:llv",
+    "2.9L LLV I4 (Colorado / Canyon)"
+   ],
+   [
+    "gm:llr37",
+    "3.7L Atlas inline-five"
+   ]
+  ],
+  "2008": [
+   [
+    "gm:llv",
+    "2.9L LLV I4 (Colorado / Canyon)"
+   ],
+   [
+    "gm:llr37",
+    "3.7L Atlas inline-five"
+   ]
+  ],
+  "2009": [
+   [
+    "gm:llv",
+    "2.9L LLV I4 (Colorado / Canyon)"
+   ],
+   [
+    "gm:llr37",
+    "3.7L Atlas inline-five"
+   ],
+   [
+    "gm:lh8",
+    "5.3L LH8 Vortec V8"
+   ]
+  ],
+  "2010": [
+   [
+    "gm:llv",
+    "2.9L LLV I4 (Colorado / Canyon)"
+   ],
+   [
+    "gm:llr37",
+    "3.7L Atlas inline-five"
+   ],
+   [
+    "gm:lh8",
+    "5.3L LH8 Vortec V8"
+   ]
+  ],
+  "2011": [
+   [
+    "gm:llv",
+    "2.9L LLV I4 (Colorado / Canyon)"
+   ],
+   [
+    "gm:llr37",
+    "3.7L Atlas inline-five"
+   ],
+   [
+    "gm:lh8",
+    "5.3L LH8 Vortec V8"
+   ]
+  ],
+  "2012": [
+   [
+    "gm:llv",
+    "2.9L LLV I4 (Colorado / Canyon)"
+   ],
+   [
+    "gm:llr37",
+    "3.7L Atlas inline-five"
+   ],
+   [
+    "gm:lh8",
+    "5.3L LH8 Vortec V8"
+   ]
+  ],
+  "2015": [
+   [
+    "gm:lcv",
+    "2.5L LCV Ecotec I4"
+   ],
+   [
+    "gm:hfv6",
+    "3.6L V6"
+   ]
+  ],
+  "2016": [
+   [
+    "gm:lwn",
+    "2.8L Duramax turbodiesel I4"
+   ],
+   [
+    "gm:lcv",
+    "2.5L LCV Ecotec I4"
+   ],
+   [
+    "gm:hfv6",
+    "3.6L V6"
+   ]
+  ],
+  "2017": [
+   [
+    "gm:lwn",
+    "2.8L Duramax turbodiesel I4"
+   ],
+   [
+    "gm:lcv",
+    "2.5L LCV Ecotec I4"
+   ],
+   [
+    "gm:hfv6",
+    "3.6L V6"
+   ]
+  ],
+  "2018": [
+   [
+    "gm:lwn",
+    "2.8L Duramax turbodiesel I4"
+   ],
+   [
+    "gm:lcv",
+    "2.5L LCV Ecotec I4"
+   ],
+   [
+    "gm:hfv6",
+    "3.6L V6"
+   ]
+  ],
+  "2019": [
+   [
+    "gm:lwn",
+    "2.8L Duramax turbodiesel I4"
+   ],
+   [
+    "gm:lcv",
+    "2.5L LCV Ecotec I4"
+   ],
+   [
+    "gm:hfv6",
+    "3.6L V6"
+   ]
+  ],
+  "2020": [
+   [
+    "gm:lwn",
+    "2.8L Duramax turbodiesel I4"
+   ],
+   [
+    "gm:lcv",
+    "2.5L LCV Ecotec I4"
+   ],
+   [
+    "gm:hfv6",
+    "3.6L V6"
+   ]
+  ],
+  "2021": [
+   [
+    "gm:lwn",
+    "2.8L Duramax turbodiesel I4"
+   ],
+   [
+    "gm:lcv",
+    "2.5L LCV Ecotec I4"
+   ],
+   [
+    "gm:hfv6",
+    "3.6L V6"
+   ]
+  ],
+  "2022": [
+   [
+    "gm:lwn",
+    "2.8L Duramax turbodiesel I4"
+   ],
+   [
+    "gm:lcv",
+    "2.5L LCV Ecotec I4"
+   ],
+   [
+    "gm:hfv6",
+    "3.6L V6"
+   ]
+  ],
+  "2023": [
+   [
+    "gm:l3b",
+    "2.7L TurboMax I4"
+   ]
+  ],
+  "2024": [
+   [
+    "gm:l3b",
+    "2.7L TurboMax I4"
+   ]
+  ],
+  "2025": [
+   [
+    "gm:l3b",
+    "2.7L TurboMax I4"
+   ]
+  ],
+  "2026": [
+   [
+    "gm:l3b",
+    "2.7L TurboMax I4"
+   ]
+  ],
+  "2027": [
+   [
+    "gm:l3b",
+    "2.7L TurboMax I4"
+   ]
+  ],
+  "_twin": [
+   "2006",
+   "2005",
+   "2004"
   ]
  },
  "gm|GMC|Sierra 1500": {
