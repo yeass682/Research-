@@ -145,6 +145,11 @@ Rows from one document (same `source_name` without its "p. NN", same URL without
 - Ford's 2000–01 Super Duty charts have a clean text layer: each data line is `engine axle GCWR` then 18 cells (Regular Cab, SuperCab, Crew Cab × F-250 4x2 / 4x4, F-350 4x2 SRW / DRW, 4x4 SRW / DRW), with '–' for combinations not offered. Match on the `axle GCWR` pattern anywhere in the line, because a two-page spread puts other text before it. The 2004–05 charts must be read from the rendered page.
 - A new engine card (`addRows` plus an entry in the engine list) makes held research rows attach on the next `tow_cards.js` run; v182's `gm:l8s` released the 24 held 2027 gas rows.
 
+### Package text and repeated clauses (v184)
+- A `review.tsv` row with the action `trim <text>` replaces the research row's `trim_or_package` (use `(none)` in that column to match a blank one). Use it when the row leaves out a package the source requires, such as GM's Trailering Package (Z82), or to reword odd text ("SRW; Unmarked tire rating" → "SRW, standard tires").
+- The trim is built from the package text, the axle and the trims mapped from notes, split on commas; a clause that appears twice (a GCWR given in both the trim and the notes) shows once.
+- Where GM's own hosts refuse, check GMC rows against the Chevrolet twin's charts (Colorado for Canyon), and read the footnotes: a package footnote can cover more cells than the research row marks.
+
 ### Super Duty 2006–17 charts (v183)
 - From 2008 the chart's SRW columns are shared: check the guide's note for whose figure is printed (F-350 in 2006–07, F-250 in 2008–11) and keep only that model's rows.
 - Rows printed without an axle ratio (a second GCWR line) belong to the axle above them; check odd cases on the rendered page (`pdftotext -bbox` gives each word's position).

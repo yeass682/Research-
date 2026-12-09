@@ -44,3 +44,10 @@ gm|GMC|Sierra 2500HD	2027	Duramax 8.3L Turbo-Diesel V8					Denali Ultimate	18500
 ford|Ford|F-150	2010	6.2L V-8					Raptor	6000	MotorTrend	drop	Secondary source (motortrend.com refuses automated fetches). Ford's 2010 guide prints the same 6,000 lb for the Raptor but a GCWR of 12,300 lb, not the 12,500 lb in this row
 re:gm\|(?:Chevrolet\|Silverado|GMC\|Sierra) 2500HD	2008	6.6L Duramax Diesel	Crew Cab	Long Box	4WD	3.73		12500	GM 2008 Duramax	drop	Unconfirmed: GMC's 2008 Sierra brochure and 2008 trailering guide give 13,000 lb for the Duramax Crew Cab long box 4WD, and the supplement's host (manuals.plus) refuses automated fetches
 gm|Chevrolet|Silverado 2500HD	2010	Vortec 6.0L V8 (LY6)	Crew Cab		2WD	4.10		12600		note	Sources differ: for the 6.0L Crew Cab standard box 2WD with a 4.10 axle, Chevrolet Canada's 2010 brochure gives 12,600 lb; the US 2010 Silverado brochure gives 12,500 lb.
+gm|GMC|Canyon	re:(?:2015|201[789])	3.6L V6	Extended Cab	Long Bed	2WD	3.42	(none)	7000		trim Trailering Package (Z82)	The research row leaves out the package: GM's charts (GMC 2016 trailering guide; Chevrolet's 2015, 2017 and 2018 Colorado charts) give the 3.6L V6 7,000 lb only with the Trailering Package (Z82), 3,500 lb without.
+gm|GMC|Canyon	re:201[789]	2.8L Duramax Turbo Diesel	Crew Cab		4WD	3.42	(none)			trim Trailering Package (Z82)	The research row leaves out the package that its 2WD twin rows carry; GMC's 2016 trailering guide footnotes the Duramax 4WD rating 'Requires Trailering Package (Z82)'.
+ford|Ford|F-350 Super Duty	2019						SRW; Unmarked tire rating			trim SRW, standard tires	Ford's cell prints this figure first, with an 18- or 20-inch-tire figure after it.
+re:ford\|Ford\|F-[34]50 Super Duty	2019						SRW; 18 in tires			trim SRW, 18-inch tires	wording
+re:ford\|Ford\|F-[34]50 Super Duty	2019						SRW; 18 or 20 in tires			trim SRW, 18- or 20-inch tires	wording
+gm|GMC|Canyon	2007		Regular Cab				Excludes separately listed Mid-box			trim Standard box	wording: the chart lists the Mid-box separately
+gm|GMC|Canyon	2026						Excludes AT4X and AT4X AEV Edition			trim All trims except AT4X and AT4X AEV Edition	wording
