@@ -145,6 +145,11 @@ Rows from one document (same `source_name` without its "p. NN", same URL without
 - Ford's 2000–01 Super Duty charts have a clean text layer: each data line is `engine axle GCWR` then 18 cells (Regular Cab, SuperCab, Crew Cab × F-250 4x2 / 4x4, F-350 4x2 SRW / DRW, 4x4 SRW / DRW), with '–' for combinations not offered. Match on the `axle GCWR` pattern anywhere in the line, because a two-page spread puts other text before it. The 2004–05 charts must be read from the rendered page.
 - A new engine card (`addRows` plus an entry in the engine list) makes held research rows attach on the next `tow_cards.js` run; v182's `gm:l8s` released the 24 held 2027 gas rows.
 
+### Years whose source can't be read (v185)
+- Where a guide link is dead (Ford's 2021 and 2022 guides return 404), compare the rows with the nearest checked year by configuration; report how many match and what changed, and say the year is unchecked.
+- An odd figure that can't be checked (a GCWR of 11,607 lb where every other chart says 11,600) keeps the research value and gets a `review.tsv` `note` row saying so, rather than a silent correction.
+- `review.tsv` rows with a blank `model_year` match every year; widen a wording row that way once the same text turns up in another year.
+
 ### Package text and repeated clauses (v184)
 - A `review.tsv` row with the action `trim <text>` replaces the research row's `trim_or_package` (use `(none)` in that column to match a blank one). Use it when the row leaves out a package the source requires, such as GM's Trailering Package (Z82), or to reword odd text ("SRW; Unmarked tire rating" → "SRW, standard tires").
 - The trim is built from the package text, the axle and the trims mapped from notes, split on commas; a clause that appears twice (a GCWR given in both the trim and the notes) shows once.
