@@ -6659,6 +6659,66 @@ const b171x=(k,extra)=>b82x(k,Object.assign({note:'Verified December 2026 (v171)
 
 
 (function(Y){window.YEAR_NOTES=window.YEAR_NOTES||{};for(const k in Y)window.YEAR_NOTES[k]=(window.YEAR_NOTES[k]||[]).concat(Y[k]);})({"toyota|Toyota|Tacoma": [[2026, 2026, "Towing: 6,400 lb with the turbo four on every 4WD Double Cab trim, SR to Limited (KBB Double Cab spec table). DIFFER: Cars.com's trim table gives the SR 3,500 lb.", "tw171_0"], [2017, 2017, "Towing: 3,500 lb with the 2.7 four; 3,500–6,500 lb with the 3.5 V6: 6,400 on every 4WD Double Cab, 6,500 on the 4WD Access Cabs, 3,500 on one 2WD Access Cab column (KBB Double Cab and Access Cab spec tables). DIFFER: Cars.com's trim table shows 3,500 lb on every row it covers, V6 included.", "tw171_2"]], "toyota|Toyota|Tundra": [[2026, 2026, "Towing: 8,300–11,110 lb with the twin-turbo V6 on the 4WD CrewMax: SR 8,300, SR5 11,010, Limited 11,110, Platinum and 1794 Edition 10,890, in line with Cars.com's 8,300–12,000 lb range (KBB CrewMax spec table).", "tw171_1"]], "gm|GMC|Canyon": [[2015, 2015, "Towing: 3,500 lb with the 2.5 four on the extended-cab SL; 7,000 lb with the 3.6 V6 on every crew-cab and extended-cab column (KBB spec tables). DIFFER: Cars.com's trim table gives its four-cylinder rows 7,000 lb.", "tw171_3"]], "ford|Ford|Ranger": [[2022, 2022, "Towing: 7,500 lb with the turbo four on every SuperCrew trim, XL to Lariat (KBB SuperCrew spec table). DIFFER: Cars.com's trim table shows 3,500 lb on every row.", "tw171_4"]]});
+/* ---- Batch 202 (v202): disagreements resolved by year-by-year second sources (KBB, Cars.com, BMW / Audi U.S. figures) ---- */
+Object.assign(B82SRC,{kbbq520:'https://www.kbb.com/audi/q5/2020/specs/',kbb4s17:'https://www.kbb.com/bmw/4-series/2017/specs/'});
+(function(){
+const V='Checked December 2026 (v202).';
+function rnote(r,t){r[7]=Object.assign({},r[7]||{});r[7].note=((r[7].note||'')+' '+t).trim();}
+const fx=(eid,k,y1,hp,fn)=>fixRows(eid,r=>r[0]===k&&r[1]===y1&&r[3]===hp,fn);
+/* Audi A4 B9: 252/273 and 190/236 for 2017-18; 248 / 188 from 2019 */
+fx('vw:ea888','Audi|A4',2017,252,r=>{r[2]=2018;rnote(r,V+' KBB\'s 2017 and 2018 A4 pages give 252 hp / 273 lb-ft; its 2019 page and Audi\'s 2019 U.S. brochure give 248, so this rating ends with 2018.');});
+fx('vw:ea888','Audi|A4',2017,190,r=>{r[2]=2018;rnote(r,V+' KBB\'s 2017 and 2018 A4 pages give 190 hp / 236 lb-ft; its 2019 page and Audi\'s 2019 U.S. brochure give 188, so this rating ends with 2018.');});
+fx('vw:ea888','Audi|A4',2019,248,r=>rnote(r,V+' KBB\'s 2019 A4 page agrees (248 hp / 273 lb-ft).'));
+fx('vw:ea888','Audi|A4',2019,188,r=>rnote(r,V+' KBB\'s 2019 A4 page agrees (188 hp / 236 lb-ft).'));
+/* Audi Q7 4M: 252 and 333 for 2017-18; 248 and 329 for 2019 */
+fx('vw:ea888','Audi|Q7',2017,252,r=>{r[2]=2018;rnote(r,V+' KBB\'s 2018 Q7 page gives 252 hp / 273 lb-ft; its 2019 page gives 248, so this rating ends with 2018.');});
+fx('vw:ea837','Audi|Q7',2017,333,r=>{r[2]=2018;rnote(r,V+' KBB\'s 2018 Q7 page gives 333 hp / 325 lb-ft; its 2019 page gives 329, so this rating ends with 2018.');});
+fx('vw:ea888','Audi|Q7',2019,248,r=>rnote(r,V+' KBB\'s 2019 Q7 page agrees (248 hp / 273 lb-ft).'));
+fx('vw:ea837','Audi|Q7',2019,329,r=>rnote(r,V+' KBB\'s 2019 Q7 page agrees (329 hp / 325 lb-ft).'));
+/* Audi S5 / SQ5 3.0T: 354 for 2018, 349 from 2019 */
+fx('vw:v6','Audi|S5',2018,349,r=>{r[1]=2019;rnote(r,V+' KBB gives the S5 354 hp for 2018 and 349 hp for 2019 and 2020, so this rating starts with 2019.');});
+fx('vw:v6','Audi|SQ5',2018,349,r=>{r[1]=2019;rnote(r,V+' KBB gives the SQ5 354 hp for 2018 and 349 hp for 2019 and 2020, so this rating starts with 2019.');});
+fx('vw:v6','Audi|S5',2018,354,r=>rnote(r,V+' KBB\'s 2018 S5 page agrees (354 hp / 369 lb-ft).'));
+fx('vw:v6','Audi|SQ5',2018,354,r=>rnote(r,V+' KBB\'s 2018 SQ5 page agrees (354 hp).'));
+/* Audi Q5 FY: 252 for 2018-19, 248 for 2020 */
+fx('vw:ea888','Audi|Q5',2018,252,r=>{r[2]=2019;rnote(r,V+' KBB\'s 2018 and 2019 Q5 pages and Audi\'s 2019 order guide give 252 hp; Audi\'s 2019 consumer brochure prints 248. KBB\'s 2020 page gives 248, so this rating ends with 2019.');});
+dropRows('vw:ea888',r=>r[0]==='Audi|Q5'&&r[1]===2019&&r[2]===2019&&r[3]===248);
+addRows('vw:ea888','',[["Audi|Q5",2020,2020,248,273,"45 TFSI quattro (Premium / Premium Plus / Prestige) · 2.0L turbo four",'',b82x('kbbq520',{note:V+' KBB\'s 2020 Q5 page gives 248 hp / 273 lb-ft.'})]]);
+/* BMW 440i: 320/330 for 2017 and 2020, 322/332 for 2018-19 */
+fx('bmw:b58','BMW|4 Series',2017,322,r=>{r[1]=2018;r[2]=2019;rnote(r,V+' KBB\'s 2019 4 Series page agrees (322 hp / 332 lb-ft); KBB and Carvana give 320 / 330 for 2017, and KBB gives 320 / 330 for 2020.');});
+addRows('bmw:b58','',[["BMW|4 Series",2017,2017,320,330,"440i (F32/F33/F36) · 3.0L B58",'',b82x('kbb4s17',{note:V+' KBB\'s 2017 4 Series page gives the 440i 320 hp / 330 lb-ft; Carvana\'s 2017 table agrees.'})]]);
+fx('bmw:b58','BMW|4 Series',2020,320,r=>rnote(r,V+' The uploaded batch\'s 2020 BMW figures agree.'));
+/* BMW M550i: 456 for 2018-19 (KBB 2019: 455 / 480), 523 / 553 from 2020 */
+fx('bmw:n63','BMW|5 Series',2018,456,r=>{r[2]=2019;rnote(r,V+' KBB\'s 2019 5 Series page gives the M550i 455 hp / 480 lb-ft; its 2020 page gives 523 / 553, so this rating ends with 2019.');});
+fx('bmw:n63','BMW|5 Series',2020,523,r=>rnote(r,V+' KBB\'s 2020 5 Series page agrees (523 hp / 553 lb-ft).'));
+/* BMW X4 M40i: 355 for 2019, 382 for 2020-21 */
+fx('bmw:b58','BMW|X4',2019,355,r=>{r[2]=2019;rnote(r,V+' KBB gives the X4 M40i 355 hp / 365 lb-ft for 2019 and 382 hp for 2020 and 2021, so this rating covers 2019 only.');});
+fx('bmw:b58','BMW|X4',2020,382,r=>rnote(r,V+' KBB\'s 2020 X4 page agrees (382 hp / 365 lb-ft); its 2021 page gives 368 lb-ft.'));
+/* BMW X5 xDrive45e: rating basis, not a conflict */
+fx('bmw:bphev','BMW|X5',2021,389,r=>rnote(r,V+' 443 lb-ft is BMW\'s combined system torque. KBB\'s 2021 and 2022 pages print 331 lb-ft, the engine\'s own torque; both are correct on their own basis.'));
+fx('bmw:bphev','BMW|X5',2022,389,r=>rnote(r,V+' 331 lb-ft is the engine\'s own torque (KBB\'s 2021 and 2022 pages agree). BMW quotes 443 lb-ft combined system torque.'));
+/* BMW X3 M 2020-21: BMW's MY2020 tech specs and Carvana give 442 lb-ft */
+fixRows('bmw:s58',r=>r[0]==='BMW|X3 M'&&r[1]===2020&&r[4]===443,r=>{r[4]=442;rnote(r,V+' Torque set to 442 lb-ft per BMW\'s MY2020 X3 M / X4 M technical specifications (via the uploaded batch) and Carvana\'s 2020 table; 443 is a rounded conversion of 600 N·m.');});
+/* BMW M4 CS: BMW USA's own figures replace the metric conversion */
+fixRows('bmw:s55',r=>r[0]==='BMW|M4'&&r[1]===2017&&r[3]===453,r=>{r[3]=454;r[4]=442;r[7]=Object.assign({},r[7]||{},{source:'https://newsroom.bmwgroup.com/americas/the-first-ever-bmw-m4-cs-sporting-appeal-high-performance-for-the-road-and-track-proven-dynamics'});rnote(r,V+' Set to BMW USA\'s release figures, 454 hp / 442 lb-ft; Wikipedia\'s 453 / 443 is converted from 338 kW / 600 N·m.');});
+/* Audi RS 7 performance: overboost basis */
+fx('vw:v8','Audi|RS 6',2016,605,r=>rnote(r,V+' 516 lb-ft is the continuous rating; Audi\'s 2017 U.S. brochure quotes 553 lb-ft with overboost.'));
+/* Ford Fusion 2.5: 175/175 in 2018 too */
+dropRows('ford:duratec25i4',r=>r[0]==='Ford|Fusion'&&r[1]===2018&&r[2]===2018&&r[3]===173);
+fx('ford:duratec25i4','Ford|Fusion',2017,175,r=>{r[2]=2018;rnote(r,V+' KBB\'s and Cars.com\'s 2018 Fusion pages give the 2.5 175 hp / 175 lb-ft, as do Ford\'s 2017 and 2019 brochures; only Ford\'s 2018 brochure prints 173 / 174.');});
+/* Buick Enclave 2018: Cars.com gives 310 / 266 */
+dropRows('gm:hfv6',r=>r[0]==='Buick|Enclave'&&r[1]===2018&&r[2]===2018&&r[3]===305);
+fx('gm:hfv6','Buick|Enclave',2019,310,r=>{r[1]=2018;rnote(r,V+' Cars.com\'s 2018 Enclave specs give 310 hp / 266 lb-ft. KBB\'s 2018 page prints 305 / 260, the same figures it prints for the 2018 Traverse, which other sources rate at 310 / 266.');});
+/* GMC Acadia 2021: Cars.com gives 310 / 271 */
+dropRows('gm:hfv6',r=>r[0]==='GMC|Acadia'&&r[1]===2021&&r[2]===2021&&r[3]===308);
+fx('gm:hfv6','GMC|Acadia',2022,310,r=>{r[1]=2021;rnote(r,V+' Cars.com\'s 2021 Acadia Denali specs give 310 hp / 271 lb-ft; KBB\'s 2021 page alone prints 308 / 270.');});
+/* Buick Envista 2024: Cars.com gives 137 */
+dropRows('gm:e3',r=>r[0]==='Buick|Envista'&&r[1]===2024&&r[2]===2024&&r[3]===136);
+fx('gm:e3','Buick|Envista',2025,137,r=>{r[1]=2024;rnote(r,V+' Cars.com\'s 2024 Envista specs give 137 hp / 162 lb-ft; KBB\'s 2024 page alone prints 136.');});
+/* Confirmations */
+fx('gm:ltg','Buick|Envision',2020,252,r=>rnote(r,V+' Cars.com\'s 2020 Envision specs and KBB\'s 2019 page also give 295 lb-ft; the Envision\'s version of the 2.0 turbo is rated higher than the Equinox\'s 260.'));
+fx('stellantis:atlas7','Jeep|Renegade',2019,177,r=>rnote(r,V+' Cars.com\'s 2019 Renegade specs also give 200 lb-ft (at 1,750 rpm); the 210 lb-ft rating starts with 2020.'));
+})();
 const NOW=2026;
 const PW=[]; // normalized rows
 Object.entries(POWER).forEach(([eid,p])=>{const e=EI[eid];if(!e){console.warn("power: no engine",eid);return;}
@@ -8640,6 +8700,7 @@ Object.assign(DIFFER,{"gm:hfv6|Enclave|2018|305": "Sources differ: KBB's 2018 En
 Object.assign(DIFFER,{"gm:e3|Envista|2024|136": "KBB differs year to year: its 2024 Envista page gives the 1.2 turbo 136 hp; its 2025 page, and the Trax, Trailblazer and Encore GX rows with the same engine, give 137 hp."});
 Object.assign(DIFFER,{"ford:duratec25i4|Fusion|2018|173": "Sources differ: Ford's 2018 brochure gives the 2.5 173 hp / 174 lb-ft; KBB's 2018 page, and Ford's 2017 and 2019 brochures, give 175 / 175.", "vw:ea888|A4|2019|248": "Sources differ: Audi's 2019 U.S. figures (and KBB's 2019 page) give the 2.0T 248 hp; the 2017–19 row gives 252 hp.", "vw:ea888|A4|2019|188": "Sources differ: the 2019 40 TFSI figures (and KBB's 2019 page) give 188 hp; the 2017–19 row gives 190 hp.", "vw:ea888|Q5|2019|248": "Sources differ: the 2019 45 TFSI figures give 248 hp; the 2018–20 row gives 252 hp.", "vw:ea888|Q7|2019|248": "Sources differ: the 2019 45 TFSI figures give 248 hp; the 2017–19 row gives 252 hp.", "vw:ea837|Q7|2019|329": "Sources differ: the 2019 55 TFSI figures give 329 hp; the 2017–19 3.0T row gives 333 hp.", "vw:v6|S5|2018|354": "Sources differ: the 2018 figures give the S5 354 hp; the 2018–24 row gives 349 hp.", "vw:v6|SQ5|2018|354": "Sources differ: the 2018 figures give the SQ5 354 hp; the 2018–24 row gives 349 hp.", "bmw:b58|4 Series|2020|320": "Sources differ: the 2020 440i figures give 320 hp / 330 lb-ft; the 2017–20 row gives 322 / 332.", "bmw:n63|5 Series|2020|523": "Sources differ: the 2020 M550i figures give 523 hp / 553 lb-ft; the 2018–20 row gives 456 / 479.", "bmw:b58|X4|2020|382": "Sources differ: the 2020–21 X4 M40i figures give 382 hp; the 2019–21 row gives 355 hp.", "bmw:bphev|X5|2021|389": "Sources differ on torque: the 2021 xDrive45e figures give 443 lb-ft combined; the 2022–23 row gives 331 lb-ft.", "bmw:s55|M4|2020|454": "Sources differ: BMW's US release gives the M4 CS 454 hp / 442 lb-ft; the 2017 CS row gives 453 / 443."});
 Object.entries({"vw:ea888|A4|2017|252": "The uploaded batch's 2019 figures (and KBB's 2019 page) give 248 hp for that year.", "vw:ea888|A4|2017|190": "The uploaded batch's 2019 figures (and KBB's 2019 page) give 188 hp for that year.", "vw:ea888|Q5|2018|252": "The uploaded batch's 2019 figures give 248 hp for that year.", "vw:ea888|Q7|2017|252": "The uploaded batch's 2019 figures give 248 hp for that year.", "vw:ea837|Q7|2017|333": "The uploaded batch's 2019 figures give 329 hp for that year.", "vw:v6|S5|2018|349": "The uploaded batch's 2018 figures give 354 hp for that year.", "vw:v6|SQ5|2018|349": "The uploaded batch's 2018 figures give 354 hp for that year.", "bmw:b58|4 Series|2017|322": "The uploaded batch's 2020 figures also give 320 / 330.", "bmw:n63|5 Series|2018|456": "The uploaded batch's 2020 M550i figures give 523 hp / 553 lb-ft for that year.", "bmw:b58|X4|2019|355": "The uploaded batch's 2020–21 figures give 382 hp.", "bmw:b58|5 Series|2017|335": "The uploaded batch's 2020 540i figures give 331 lb-ft.", "bmw:bphev|X5|2022|389": "The uploaded batch's 2021 figures give 443 lb-ft combined.", "ford:eb10fiesta|Fiesta|2016|123": "Ford's brochures (via the uploaded batch) give 125 lb-ft.", "ford:eb10fiesta|Focus|2015|123": "Ford's brochures (via the uploaded batch) also give 125 lb-ft.", "vw:v8|RS 6|2016|605": "Audi's 2017 U.S. A7/S7/RS 7 brochure (via the uploaded batch) gives the RS 7 performance 553 lb-ft, which it states is the overboost figure.", "bmw:s55|M4|2017|453": "BMW's US M4 CS release prints 454 hp / 442 lb-ft."}).forEach(([k,t])=>{DIFFER[k]=DIFFER[k]?DIFFER[k]+' '+t:t;});
+/* v202: disagreements resolved */ ["vw:ea888|A4|2019|248", "vw:ea888|A4|2019|188", "vw:ea888|A4|2017|252", "vw:ea888|A4|2017|190", "vw:ea888|Q5|2019|248", "vw:ea888|Q5|2018|252", "vw:ea888|Q7|2019|248", "vw:ea888|Q7|2017|252", "vw:ea837|Q7|2019|329", "vw:ea837|Q7|2017|333", "vw:v6|S5|2018|354", "vw:v6|S5|2018|349", "vw:v6|SQ5|2018|354", "vw:v6|SQ5|2018|349", "bmw:b58|4 Series|2017|322", "bmw:b58|4 Series|2020|320", "bmw:n63|5 Series|2020|523", "bmw:n63|5 Series|2018|456", "bmw:b58|X4|2020|382", "bmw:b58|X4|2019|355", "bmw:bphev|X5|2021|389", "bmw:bphev|X5|2022|389", "ford:duratec25i4|Fusion|2018|173", "gm:hfv6|Enclave|2018|305", "gm:hfv6|Acadia|2021|308", "gm:e3|Envista|2024|136", "gm:ltg|Envision|2020|252", "stellantis:atlas7|Renegade|2019|177", "bmw:s58|X3 M|2020|473", "bmw:s58|X3 M|2020|503", "vw:v8|RS 6|2016|605", "bmw:s55|M4|2020|454", "bmw:s55|M4|2017|453"].forEach(k=>{delete DIFFER[k];});
 function aboutHTML(v){const a=VEH_ABOUT[vkey(v)];if(!a)return '';
  return `<section class="v-about" aria-label="About this vehicle"><p class="va-sum">${esc(a.s)}</p>${a.note?`<p class="va-note">${esc(a.note)}</p>`:''}${a.st?`<p class="va-id va-st"><b>Standing:</b> ${esc(a.st)}</p>`:''}${a.g?`<details class="field-notes va-gens"><summary><h4>Generations</h4></summary><ol>${a.g.map(([y,n,t])=>`<li><b>${esc(y)}</b><span><i>${esc(n)}</i>${esc(t)}</span></li>`).join('')}</ol></details>`:''}${a.id?`<p class="va-id"><b>Identify it:</b> ${esc(a.id)}</p>`:''}</section>`;}
 
