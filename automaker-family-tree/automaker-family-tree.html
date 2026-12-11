@@ -8835,7 +8835,7 @@ const SPEC={};
   let disp=null,dispMin=null,m;const n=e.n;const all=[...n.matchAll(/(\d+(?:\.\d+)?)\s?L\b/g)].map(x=>+x[1]);
   if(all.length){disp=Math.max(...all);dispMin=Math.min(...all);}
   else if((m=n.match(/(\d{3})\s?cu ?in/i)))disp=Math.round(+m[1]*0.0163871*10)/10;
-  else if((m=n.match(/(\d{3,4})\s?cc\b/i)))disp=+m[1]/1000;
+  else if(/\bcc\b/i.test(n)){/* v209: '1,103 cc' and '1,299 / 1,340 cc' read as whole numbers */const ccs=[...n.slice(0,n.search(/\bcc\b/i)).matchAll(/(\d{1,2},\d{3}|\d{3,4})/g)].map(x=>Math.round(+x[1].replace(',','')/100)/10);if(ccs.length){disp=Math.max(...ccs);dispMin=Math.min(...ccs);}}
   const cuin=(m=n.match(/(\d{3})\s?cu ?in/i))?+m[1]:null; // only when the name states it: 5.0L is 302 for Ford but 305 for Chevy
   const rows=byE[e.id]||[];const hp=rows.map(r=>r.hp).filter(Boolean),tq=rows.map(r=>r.tq).filter(Boolean);
   const y1=rows.length?Math.min(...rows.map(r=>r.y1)):null,y2=rows.length?Math.max(...rows.map(r=>r.y2)):null,open=rows.some(r=>r.open);
@@ -10037,6 +10037,7 @@ input[type=checkbox]{accent-color:var(--accent)}
 <style id="v209-polish">
 .yc-gen.yc-two .yc-head+.yc-head{margin-top:4px}
 .yc-gen.yc-two .yc-head:first-of-type .yc-name{opacity:.82}
+@media(min-width:900px){.ix-row{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(8.5rem,max-content)!important}}
 @media (min-width:1280px){#stats{grid-template-columns:repeat(4,auto)}#stats>*>span{white-space:nowrap}}
 </style>
 <style id="v159-polish">
