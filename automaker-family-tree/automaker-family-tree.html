@@ -9644,7 +9644,7 @@ function lineupYearHTML(v,rows,y){
   const seen=new Set();const trims=trimsHTML||rs.sort((a,b)=>a.hp-b.hp||(chk(b)-chk(a))||a.t.length-b.t.length).map(r=>{const variant=r.key!==vkey(v)?r.m.replace(v.m,'').trim():'';const t=variant?r.t.split(' · ').filter(x=>!x.includes(variant)&&!variant.includes(x.trim())).join(' · '):r.t;const label=[variant,t].filter(Boolean).join(' · ')||'Rated';const k=variant+'|'+label.toLowerCase()+'|'+r.hp+'|'+r.tq;if(seen.has(k))return '';seen.add(k);
    const mark=chk(r)?'<span class="ok" title="Source-linked">✓</span>':r.earlier?'<span class="ok earlier" title="Checked in an earlier pass">✓</span>':'';
    return `<li><span>${esc(label)}</span><b>${r.hp.toLocaleString()}${esc((r.hpQualifier||'').trim())} hp${r.tq?' · '+r.tq.toLocaleString()+' lb-ft':''}${mark}</b></li>`;}).join('');
-  const isNew=y>first&&!prev.has(eid),isLast=y<last&&!next.has(eid);
+  const isNew=y>first&&years.includes(y-1)&&!prev.has(eid),isLast=y<last&&years.includes(y+1)&&!next.has(eid); // v218: no flag across an unrated gap year
   const pk=ENGINE_NOTES[eid]?.pk;
   return `<article class="ly-eng"><header><button class="lnk" data-xe="${esc(eid)}">${esc(e.n)}</button>${isNew?'<span class="ly-flag new">New for '+y+'</span>':''}${isLast?'<span class="ly-flag gone" title="No rating recorded for this engine in '+(y+1)+'. Older model years are not fully covered, so check before assuming it was dropped.">Last rated year</span>':''}</header>
   <p class="ly-sum"><i class="f-${e.f}"></i>${esc(SPEC[eid].layout)}${SPEC[eid].disp&&e.f!=='e'?' · '+esc(dispShort(SPEC[eid])):''} · ${esc(SPEC[eid].ind)} · <b>${hpT} hp</b>${tqT?' · '+tqT:''}</p>
