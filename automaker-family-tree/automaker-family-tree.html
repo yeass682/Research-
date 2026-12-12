@@ -274,6 +274,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
 .tl-b.g{--c:var(--gas)}.tl-b.d{--c:var(--diesel)}.tl-b.h{--c:var(--hybrid)}.tl-b.e{--c:var(--ev)}.tl-b.o{--c:var(--other)}
 .tl-axis{grid-column:2;position:relative;height:22px;border-top:1px solid var(--line-2)}
 @media(max-width:600px){.tl-axis span:nth-child(even){display:none}}
+/* v220: names line up under bubbles of different sizes */ .groups{align-items:flex-start}.gcard{display:grid;grid-template-rows:var(--bm,auto) auto auto auto;justify-items:center;align-content:start}.gcard>.bub{align-self:center}
 .tl-axis.top{border-top:0;border-bottom:1px solid var(--line-2);height:20px}.tl-axis.top span{top:1px!important}
 .tl-axis span{position:absolute;top:4px;transform:translateX(-50%);font-family:var(--f-mono);font-size:10.5px;color:var(--ink-3)}
 .tl-mark{position:absolute;top:0;bottom:22px;width:2px;background:var(--accent);pointer-events:none;z-index:3}
@@ -790,7 +791,7 @@ function renderLandscape(){
       const br=g.br.length?g.br.slice(0,6).join(" · ")+(g.br.length>6?` +${g.br.length-6}`:""):g.e.map(e=>e[1]).slice(0,2).join(" · ");
       return `<button class="gcard" data-g="${g.id}" aria-label="${esc(g.n)}: trace brands and engines"><span class="bub${sm?" sm":""}" style="width:${d}px;height:${d}px"></span><span class="gname">${esc(g.n)}</span><span class="gsales">${g.s==null?(g.cat==="supply"?"supplier":g.cat==="moto"?"motorcycles":"pre-production"):fmtS(g.s)+" sold"}</span><span class="gbrands">${esc(br)}</span></button>`;
     }).join("");
-    return `<div class="cat"><div><h2>${esc(c.n)}</h2><div class="cd">${esc(c.d)}</div>${c.id!=="supply"&&c.id!=="moto"?`<div class="ct">≈ ${tot>=1?tot.toFixed(1)+"M":Math.round(tot*1000)+"k"} vehicles / yr</div>`:""}</div><div class="groups">${cards}</div></div>`;
+    return `<div class="cat"><div><h2>${esc(c.n)}</h2><div class="cd">${esc(c.d)}</div>${c.id!=="supply"&&c.id!=="moto"?`<div class="ct">≈ ${tot>=1?tot.toFixed(1)+"M":Math.round(tot*1000)+"k"} vehicles / yr</div>`:""}</div><div class="groups" style="--bm:${Math.ceil(Math.max(...gs.map(g=>g.s==null?minD:Math.max(minD,Math.sqrt(g.s/maxS)*maxD))))}px">${cards}</div></div>`;
   }).join("");
   $("#cats").querySelectorAll(".gcard").forEach(b=>b.onclick=()=>go("trace-"+b.dataset.g));
 }
