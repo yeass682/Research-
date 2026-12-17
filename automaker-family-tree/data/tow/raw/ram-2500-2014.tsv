@@ -1,0 +1,53 @@
+# source: cars.com
+# url: https://www.cars.com/research/ram-2500-2014/
+# page_year: 2014
+# complete: yes
+title	engine	drivetrain	payload	towing
+2WD Reg Cab 140.5" Tradesman	Regular Unleaded V-8	Rear Wheel Drive	3,034 lbs	11,860 lbs
+4WD Reg Cab 140.5" Tradesman	Regular Unleaded V-8	Four Wheel Drive	2,660 lbs	11,490 lbs
+2WD Crew Cab 149" Tradesman	Regular Unleaded V-8	Rear Wheel Drive	2,663 lbs	11,490 lbs
+2WD Crew Cab 169" Tradesman	Regular Unleaded V-8	Rear Wheel Drive	2,488 lbs	11,320 lbs
+2WD Reg Cab 140.5" SLT	Regular Unleaded V-8	Rear Wheel Drive	2,939 lbs	11,770 lbs
+4WD Crew Cab 149" Tradesman	Regular Unleaded V-8	Four Wheel Drive	2,368 lbs	11,200 lbs
+4WD Crew Cab 149" Tradesman Power Wagon	Regular Unleaded V-8	Four Wheel Drive	1,453 lbs	10,810 lbs
+4WD Crew Cab 169" Tradesman	Regular Unleaded V-8	Four Wheel Drive	2,160 lbs	10,990 lbs
+4WD Reg Cab 140.5" SLT	Regular Unleaded V-8	Four Wheel Drive	2,601 lbs	11,430 lbs
+2WD Crew Cab 149" SLT	Regular Unleaded V-8	Rear Wheel Drive	2,592 lbs	11,420 lbs
+2WD Crew Cab 149" Lone Star	Regular Unleaded V-8	Rear Wheel Drive	2,584 lbs	11,420 lbs
+2WD Crew Cab 149" Big Horn	Regular Unleaded V-8	Rear Wheel Drive	2,584 lbs	11,420 lbs
+2WD Crew Cab 169" SLT	Regular Unleaded V-8	Rear Wheel Drive	2,385 lbs	11,220 lbs
+2WD Crew Cab 169" Lone Star	Regular Unleaded V-8	Rear Wheel Drive	2,377 lbs	11,220 lbs
+2WD Crew Cab 169" Big Horn	Regular Unleaded V-8	Rear Wheel Drive	2,377 lbs	11,220 lbs
+2WD Mega Cab 160.5" SLT	Regular Unleaded V-8	Rear Wheel Drive	2,211 lbs	11,040 lbs
+2WD Mega Cab 160.5" Lone Star	Regular Unleaded V-8	Rear Wheel Drive	2,202 lbs	11,040 lbs
+2WD Mega Cab 160.5" Big Horn	Regular Unleaded V-8	Rear Wheel Drive	2,202 lbs	11,040 lbs
+4WD Crew Cab 149" SLT	Regular Unleaded V-8	Four Wheel Drive	2,233 lbs	11,060 lbs
+4WD Crew Cab 149" Outdoorsman	Regular Unleaded V-8	Four Wheel Drive	2,189 lbs	11,060 lbs
+4WD Crew Cab 149" Lone Star	Regular Unleaded V-8	Four Wheel Drive	2,225 lbs	11,060 lbs
+4WD Crew Cab 149" Big Horn	Regular Unleaded V-8	Four Wheel Drive	2,225 lbs	11,060 lbs
+4WD Crew Cab 169" SLT	Regular Unleaded V-8	Four Wheel Drive	2,044 lbs	10,870 lbs
+4WD Crew Cab 169" Outdoorsman	Regular Unleaded V-8	Four Wheel Drive	2,000 lbs	10,870 lbs
+4WD Crew Cab 169" Lone Star	Regular Unleaded V-8	Four Wheel Drive	2,036 lbs	10,870 lbs
+4WD Crew Cab 169" Big Horn	Regular Unleaded V-8	Four Wheel Drive	2,036 lbs	10,870 lbs
+4WD Mega Cab 160.5" SLT	Regular Unleaded V-8	Four Wheel Drive	1,921 lbs	10,750 lbs
+4WD Mega Cab 160.5" Lone Star	Regular Unleaded V-8	Four Wheel Drive	1,912 lbs	10,750 lbs
+4WD Mega Cab 160.5" Big Horn	Regular Unleaded V-8	Four Wheel Drive	1,912 lbs	10,750 lbs
+2WD Crew Cab 149" Laramie	Regular Unleaded V-8	Rear Wheel Drive	2,552 lbs	11,380 lbs
+2WD Crew Cab 169" Laramie	Regular Unleaded V-8	Rear Wheel Drive	2,347 lbs	11,180 lbs
+2WD Mega Cab 160.5" Laramie	Regular Unleaded V-8	Rear Wheel Drive	2,255 lbs	11,080 lbs
+4WD Crew Cab 149" Laramie	Regular Unleaded V-8	Four Wheel Drive	2,203 lbs	11,030 lbs
+4WD Crew Cab 149" Laramie Power Wagon	Regular Unleaded V-8	Four Wheel Drive	1,360 lbs	10,700 lbs
+4WD Crew Cab 169" Laramie	Regular Unleaded V-8	Four Wheel Drive	1,971 lbs	10,800 lbs
+4WD Mega Cab 160.5" Laramie	Regular Unleaded V-8	Four Wheel Drive	1,881 lbs	10,710 lbs
+2WD Crew Cab 149" Longhorn	Regular Unleaded V-8	Rear Wheel Drive	2,422 lbs	11,250 lbs
+2WD Crew Cab 149" Longhorn Limited	Regular Unleaded V-8	Rear Wheel Drive	2,422 lbs	11,250 lbs
+2WD Crew Cab 169" Longhorn	Regular Unleaded V-8	Rear Wheel Drive	2,237 lbs	11,070 lbs
+2WD Crew Cab 169" Longhorn Limited	Regular Unleaded V-8	Rear Wheel Drive	2,237 lbs	11,070 lbs
+2WD Mega Cab 160.5" Longhorn	Regular Unleaded V-8	Rear Wheel Drive	2,176 lbs	11,010 lbs
+2WD Mega Cab 160.5" Longhorn Limited	Regular Unleaded V-8	Rear Wheel Drive	2,176 lbs	11,010 lbs
+4WD Crew Cab 149" Longhorn Limited	Regular Unleaded V-8	Four Wheel Drive	2,087 lbs	10,920 lbs
+4WD Crew Cab 149" Longhorn	Regular Unleaded V-8	Four Wheel Drive	2,087 lbs	10,920 lbs
+4WD Crew Cab 169" Longhorn	Regular Unleaded V-8	Four Wheel Drive	1,883 lbs	10,710 lbs
+4WD Crew Cab 169" Longhorn Limited	Regular Unleaded V-8	Four Wheel Drive	1,883 lbs	10,710 lbs
+4WD Mega Cab 160.5" Longhorn	Regular Unleaded V-8	Four Wheel Drive	1,793 lbs	10,620 lbs
+4WD Mega Cab 160.5" Longhorn Limited	Regular Unleaded V-8	Four Wheel Drive	1,793 lbs	10,620 lbs

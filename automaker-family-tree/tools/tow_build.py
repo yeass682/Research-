@@ -388,8 +388,24 @@ def collect_research(emap, data, problems, cover, only=None):
         cover.append((key, y, 'rsrch', len(G['rows']), len(out), held, G['file']))
 
 
+def load_rowreview():
+    """data/tow/rowreview.tsv: file  title  action  reason. Holds back (drop) or annotates (note) one raw-page row
+    whose figure doesn't fit the page (checked against the source). The reason is kept for the record."""
+    path = os.path.join(DATA, 'rowreview.tsv')
+    rv = {}
+    if os.path.exists(path):
+        for ln in open(path, encoding='utf-8'):
+            if ln.startswith('#') or not ln.strip() or ln.startswith('file\t'):
+                continue
+            f = (ln.rstrip('\n').split('\t') + ['', '', '', ''])[:4]
+            rv[(f[0], f[1])] = (f[2].strip(), f[3].strip())
+    return rv
+
+
 def collect(pages, emap, research=True, only=None):
     data, problems, cover = {}, [], []
+    RV = load_rowreview()
+    used = set()
     for p in pages:
         if p.get('skip'):
             cover.append((p['key'], int(p['year']), 'skip', 0, 0, 0, 'left out: ' + p['skip'][:60]))
@@ -413,6 +429,11 @@ def collect(pages, emap, research=True, only=None):
         for r in rows:
             label = r.get('engine', '')
             tow = num(r.get('towing', ''))
+            rvx = RV.get((p['file'], r.get('title', '')))
+            if rvx:
+                used.add((p['file'], r.get('title', '')))
+                if rvx[0] == 'drop':
+                    continue
             if 'cab' in r:   # engine-specific table: engine cab bed drive [axle] [trim] towing
                 r = {k: ('' if v in ('-', 'N/A') else v) for k, v in r.items()}
                 bm = re.match(r'(\d+(?:\.\d+)?)\s*(?:feet|ft)', r.get('bed', '') or '')
@@ -439,7 +460,7 @@ def collect(pages, emap, research=True, only=None):
                 continue
             ids = [x for x in m['engines'].split('|') if x]
             out.append({'e': ids, 'l': label, 't': cfg['trim'], 'c': cfg['cab'], 'b': cfg['bed'] or cfg['wb'], 'd': cfg['drive'],
-                        'x': 1 if cfg['chassis'] else 0, 'w': tow, 'n': m.get('note', '')})
+                        'x': 1 if cfg['chassis'] else 0, 'w': tow, 'n': ' '.join(x for x in [m.get('note', ''), rvx[1] if rvx and rvx[0] == 'note' else ''] if x)})
         for u in sorted(unm):
             problems.append('%s %d %s: unmapped engine label %r' % (key, year, source, u))
         blk = data.setdefault(key, {}).setdefault(str(year), [])
@@ -448,6 +469,9 @@ def collect(pages, emap, research=True, only=None):
         blk.append({'s': source, 'sn': sn, 'sw': sw, 'u': url, 'ok': meta.get('complete', 'yes'), 'inf': meta.get('trim mapping inferred from', ''),
                     'bn': ' '.join(x for x in [p.get('basis') or meta.get('basis', ''), ('GM\'s chart names each truck only by its model code (C = 2WD, K = 4WD).' if meta.get('model codes') else '')] if x), 'r': out})
         cover.append((key, year, source, len(rows), len(out), sum(1 for o in out if o['w'] is None), meta.get('complete', '?')))
+    for k in RV:
+        if k not in used and any(p['file'] == k[0] for p in pages):
+            problems.append('rowreview.tsv: no row titled %r in %s' % (k[1], k[0]))
     if research:
         collect_research(emap, data, problems, cover, only)
     return data, problems, cover

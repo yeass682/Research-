@@ -63,6 +63,15 @@ A page with no tow figure on any row is left out automatically. That vehicle-yea
 - **Blocked sources:** GM Authority and some gm.com PDFs refuse automated fetches. Don't work around that. Use another copy (dealer-hosted GM PDFs have worked) or leave the year out.
 - **Agent scratch space:** give each agent its own scratch folder. In v172, two agents sharing `/tmp/claude-0/s` wrote F-150 rows into Ram files. A cross-check against each model's trim names caught it.
 
+### `data/tow/rowreview.tsv` (v221)
+
+Columns: `file  title  action  reason`. The title is the style name exactly as in the raw file.
+
+- `drop`: the row is left out. Use it for a figure that doesn't fit the listed engine, after a second read confirms the page prints it (2024 Ram 2500/3500 gas rows with diesel-level towing).
+- `note`: the reason is added to the row's note.
+
+`report` lists an entry whose title matches no row in its file.
+
 ### `data/tow/engine-map.tsv`
 
 Columns: `key  years  source  label  engines  note`.

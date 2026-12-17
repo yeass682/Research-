@@ -78,3 +78,46 @@ gmtt-gmc-sierra_1500-2019.tsv	gm|GMC|Sierra 1500	2019			GM's trailering chart: m
 gmtt-gmc-sierra_1500-2020.tsv	gm|GMC|Sierra 1500	2020			GM's trailering chart: maximum trailer weight on a ball hitch for a standard-equipped truck with automatic transmission. Rows with a higher-than-base axle ratio need the Max Trailering Package; AT4 figures come from the chart's footnotes.
 gmtt-gmc-sierra_1500-2021.tsv	gm|GMC|Sierra 1500	2021			GM's trailering chart: maximum trailer weight on a ball hitch for a standard-equipped truck with automatic transmission. Rows with a higher-than-base axle ratio need the Max Trailering Package; AT4 figures come from the chart's footnotes.
 gmtt-gmc-sierra_1500-2022.tsv	gm|GMC|Sierra 1500	2022			GM's trailering chart: maximum trailer weight on a ball hitch for a standard-equipped truck with automatic transmission. Rows with a higher-than-base axle ratio need the Max Trailering Package; AT4 figures come from the chart's footnotes.
+ford-maverick-2022.tsv	ford|Ford|Maverick	2022			Cars.com's trim table gives every style 2,000 lb and lists no payload figures.
+ford-maverick-2023.tsv	ford|Ford|Maverick	2023			Cars.com's trim table gives every style 2,000 lb and lists no payload figures.
+ford-maverick-2024.tsv	ford|Ford|Maverick	2024			Cars.com's trim table gives every style 2,000 lb and lists no payload figures.
+ford-maverick-2025.tsv	ford|Ford|Maverick	2025			Cars.com's trim table gives every style 2,000 lb and lists no payload figures.
+ford-maverick-2026.tsv	ford|Ford|Maverick	2026			Cars.com's trim table gives every style 2,000 lb and lists no payload figures.
+ford-ranger-2019.tsv	ford|Ford|Ranger	2019			Cars.com's trim table gives every style 3,500 lb and does not say whether that is with or without Ford's optional trailer tow package.
+ford-ranger-2020.tsv	ford|Ford|Ranger	2020			Cars.com's trim table gives every style 3,500 lb and does not say whether that is with or without Ford's optional trailer tow package.
+ford-ranger-2021.tsv	ford|Ford|Ranger	2021			Cars.com's trim table gives every style 3,500 lb and does not say whether that is with or without Ford's optional trailer tow package.
+ford-ranger-2025.tsv	ford|Ford|Ranger	2025			
+ford-ranger-2026.tsv	ford|Ford|Ranger	2026			
+ram-2500-2014.tsv	stellantis|Ram|2500	2014			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel.
+ram-2500-2015.tsv	stellantis|Ram|2500	2015			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel.
+ram-2500-2016.tsv	stellantis|Ram|2500	2016			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel.
+ram-2500-2022.tsv	stellantis|Ram|2500	2022			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel.
+ram-2500-2023.tsv	stellantis|Ram|2500	2023			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel.
+ram-2500-2024.tsv	stellantis|Ram|2500	2024			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel. Three gas rows at 17,970–20,000 lb are left out: their figures do not fit the listed gas engine.
+ram-3500-2017.tsv	stellantis|Ram|3500	2017			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel.
+ram-3500-2018.tsv	stellantis|Ram|3500	2018			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel.
+ram-3500-2019.tsv	stellantis|Ram|3500	2019			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel.
+ram-3500-2020.tsv	stellantis|Ram|3500	2020			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel.
+ram-3500-2025.tsv	stellantis|Ram|3500	2025			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel. This year Cars.com shows N/A on most styles; only the Tradesman rows and the Laramie Mega Cab diesel carry figures.
+ram-3500-2026.tsv	stellantis|Ram|3500	2026			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel.
+toyota-tundra-2022.tsv	toyota|Toyota|Tundra	2022			Cars.com's trim table lists each style with its standard engine; it shows no payload figures.
+ford-ranger-2022.tsv	ford|Ford|Ranger	2022			Sources differ: Cars.com's trim table gives every style 3,500 lb, while KBB's 2022 Ranger SuperCrew spec table gives 7,500 lb.
+ford-ranger-2024.tsv	ford|Ford|Ranger	2024			
+ram-2500-2017.tsv	stellantis|Ram|2500	2017			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel.
+ram-2500-2018.tsv	stellantis|Ram|2500	2018			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel.
+ram-2500-2019.tsv	stellantis|Ram|2500	2019			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel.
+ram-2500-2020.tsv	stellantis|Ram|2500	2020			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel.
+ram-2500-2021.tsv	stellantis|Ram|2500	2021			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel.
+ram-2500-2025.tsv	stellantis|Ram|2500	2025			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel. This year Cars.com shows N/A on most styles; only the Tradesman rows and the Laramie Mega Cab diesel carry figures.
+ram-2500-2026.tsv	stellantis|Ram|2500	2026			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel.
+ram-3500-2014.tsv	stellantis|Ram|3500	2014			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel.
+ram-3500-2015.tsv	stellantis|Ram|3500	2015			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel.
+ram-3500-2016.tsv	stellantis|Ram|3500	2016			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel.
+ram-3500-2021.tsv	stellantis|Ram|3500	2021			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel.
+ram-3500-2022.tsv	stellantis|Ram|3500	2022			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel.
+ram-3500-2023.tsv	stellantis|Ram|3500	2023			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel. Cars.com's Longhorn and Limited diesel rows (14,280–14,520 lb) sit close to its gas figures; they are shown as printed.
+ram-3500-2024.tsv	stellantis|Ram|3500	2024			Cars.com lists each style with its standard engine only, so Cummins figures appear only on styles whose standard engine is the diesel. Two Regular Cab 4x2 gas rows at 20,980 and 23,000 lb are left out: their figures do not fit the listed gas engine. Cars.com's Longhorn and Limited diesel rows (14,290–14,700 lb) sit close to its gas figures; they are shown as printed.
+toyota-tundra-2023.tsv	toyota|Toyota|Tundra	2023			Cars.com's trim table lists each style with its standard engine; it shows no payload figures.
+toyota-tundra-2024.tsv	toyota|Toyota|Tundra	2024			Cars.com's trim table lists each style with its standard engine; it shows no payload figures.
+toyota-tundra-2025.tsv	toyota|Toyota|Tundra	2025			Cars.com's trim table lists each style with its standard engine; it shows no payload figures.
+toyota-tundra-2026.tsv	toyota|Toyota|Tundra	2026			Cars.com's trim table lists each style with its standard engine; it shows no payload figures.

@@ -141,3 +141,20 @@ ford|Ford|F-150	2009	research	4.6L 2V	ford:triton462v
 ford|Ford|F-150	2009	research	4.6L 3V	ford:truck463v	
 ford|Ford|F-150	2010	research	4.6L 2-Valve V8	ford:triton462v	
 ford|Ford|F-150	2010	research	4.6L 3-Valve V8	ford:truck463v	
+ford|Ford|Ranger	2026	cars	Intercooled Turbo Regular Gasoline I-4	ford:eb23	Sources differ: Cars.com's 2026 trim table gives the turbo-four styles 3,500 lb, but the review on the same page says the Ranger tows up to 7,500 lb with the optional Trailer Tow Package (its 2024 and 2025 tables give 7,500).
+ford|Ford|Ranger	2019-2025	cars	Intercooled Turbo Regular Gasoline I-4	ford:eb23	
+ford|Ford|Ranger	2024-2026	cars	Twin Turbo Premium Gasoline V-6	ford:eb27	Cars.com lists this engine only on the Raptor, whose engine is the 3.0L twin-turbo EcoBoost V6.
+ford|Ford|Maverick	2022-2026	cars	Intercooled Turbo Premium Gasoline I-4	ford:eb20	
+ford|Ford|Maverick	2022-2026	cars	Gas/Electric I-4	ford:hy25	Cars.com labels the hybrid 'Gas/Electric I-4'; this is the 2.5L hybrid four.
+stellantis|Ram|2500	2019-2026	cars	Regular Gasoline V-8	stellantis:hemi64hd	
+stellantis|Ram|2500	2019-2026	cars	Regular Unleaded V-8	stellantis:hemi64hd	
+stellantis|Ram|2500	2014-2026	cars	Intercooled Turbo Diesel I-6	cummins:c67	
+stellantis|Ram|3500	2019-2026	cars	Regular Gasoline V-8	stellantis:hemi64hd	
+stellantis|Ram|3500	2019-2026	cars	Regular Unleaded V-8	stellantis:hemi64hd	
+stellantis|Ram|3500	2014-2026	cars	Intercooled Turbo Diesel I-6	cummins:c67	
+toyota|Toyota|Tundra	2022-2026	cars	Twin Turbo Regular Gasoline V-6	toyota:v35	
+toyota|Toyota|Tundra	2022-2026	cars	Twin Turbo Gas/Electric V-6	toyota:atlas6	Cars.com labels the i-FORCE MAX hybrid 'Twin Turbo Gas/Electric V-6'.
+stellantis|Ram|2500	2014-2018	cars	Regular Gasoline V-8	stellantis:ram57hd|stellantis:hemi64hd	Cars.com labels both HEMIs 'Regular Gasoline V-8' (2014: 'Regular Unleaded V-8'). Its spec pages give the Tradesman the 5.7L, and the Power Wagon came with the 6.4L, but the table does not say which engine each other style has, so the row is shown under both.
+stellantis|Ram|2500	2014-2018	cars	Regular Unleaded V-8	stellantis:ram57hd|stellantis:hemi64hd	Cars.com labels both HEMIs 'Regular Gasoline V-8' (2014: 'Regular Unleaded V-8'). Its spec pages give the Tradesman the 5.7L, and the Power Wagon came with the 6.4L, but the table does not say which engine each other style has, so the row is shown under both.
+stellantis|Ram|3500	2014-2018	cars	Regular Gasoline V-8	stellantis:ram57hd|stellantis:hemi64hd	Cars.com labels both HEMIs 'Regular Gasoline V-8' (2014: 'Regular Unleaded V-8'). Its spec pages give the Tradesman the 5.7L, but the table does not say which engine each other style has, so the row is shown under both.
+stellantis|Ram|3500	2014-2018	cars	Regular Unleaded V-8	stellantis:ram57hd|stellantis:hemi64hd	Cars.com labels both HEMIs 'Regular Gasoline V-8' (2014: 'Regular Unleaded V-8'). Its spec pages give the Tradesman the 5.7L, but the table does not say which engine each other style has, so the row is shown under both.

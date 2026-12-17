@@ -1,0 +1,49 @@
+# source: cars.com
+# url: https://www.cars.com/research/ram-3500-2018/
+# page_year: 2018
+# complete: yes
+title	engine	drivetrain	payload	towing
+Tradesman 4x2 Reg Cab 8' Box	Regular Gasoline V-8	Rear Wheel Drive	4,078 lbs	11,910 lbs
+Tradesman 4x4 Reg Cab 8' Box	Regular Gasoline V-8	Four Wheel Drive	3,929 lbs	11,560 lbs
+Tradesman 4x2 Crew Cab 6'4" Box	Regular Gasoline V-8	Rear Wheel Drive	4,088 lbs	11,520 lbs
+Tradesman 4x2 Crew Cab 8' Box	Regular Gasoline V-8	Rear Wheel Drive	4,477 lbs	11,410 lbs
+SLT 4x2 Reg Cab 8' Box	Regular Gasoline V-8	Rear Wheel Drive	4,047 lbs	11,880 lbs
+Tradesman 4x4 Crew Cab 6'4" Box	Regular Gasoline V-8	Four Wheel Drive	3,969 lbs	11,200 lbs
+Tradesman 4x4 Crew Cab 8' Box	Regular Gasoline V-8	Four Wheel Drive	4,391 lbs	11,020 lbs
+SLT 4x4 Reg Cab 8' Box	Regular Gasoline V-8	Four Wheel Drive	3,916 lbs	11,550 lbs
+Big Horn 4x2 Crew Cab 6'4" Box	Regular Gasoline V-8	Rear Wheel Drive	4,040 lbs	11,470 lbs
+Lone Star 4x2 Crew Cab 6'4" Box	Regular Gasoline V-8	Rear Wheel Drive	4,040 lbs	11,470 lbs
+SLT 4x2 Crew Cab 6'4" Box	Regular Gasoline V-8	Rear Wheel Drive	4,042 lbs	11,470 lbs
+Lone Star 4x2 Crew Cab 8' Box	Regular Gasoline V-8	Rear Wheel Drive	4,443 lbs	11,380 lbs
+SLT 4x2 Crew Cab 8' Box	Regular Gasoline V-8	Rear Wheel Drive	4,445 lbs	11,380 lbs
+Big Horn 4x2 Crew Cab 8' Box	Regular Gasoline V-8	Rear Wheel Drive	4,443 lbs	11,380 lbs
+Big Horn 4x2 Mega Cab 6'4" Box	Regular Gasoline V-8	Rear Wheel Drive	4,337 lbs	11,270 lbs
+SLT 4x2 Mega Cab 6'4" Box	Regular Gasoline V-8	Rear Wheel Drive	4,339 lbs	11,270 lbs
+Lone Star 4x2 Mega Cab 6'4" Box	Regular Gasoline V-8	Rear Wheel Drive	4,337 lbs	11,270 lbs
+Big Horn 4x4 Crew Cab 6'4" Box	Regular Gasoline V-8	Four Wheel Drive	3,914 lbs	11,150 lbs
+SLT 4x4 Crew Cab 6'4" Box	Regular Gasoline V-8	Four Wheel Drive	3,916 lbs	11,150 lbs
+Lone Star 4x4 Crew Cab 6'4" Box	Regular Gasoline V-8	Four Wheel Drive	3,914 lbs	11,150 lbs
+Lone Star 4x4 Crew Cab 8' Box	Regular Gasoline V-8	Four Wheel Drive	4,347 lbs	10,980 lbs
+Big Horn 4x4 Crew Cab 8' Box	Regular Gasoline V-8	Four Wheel Drive	4,347 lbs	10,980 lbs
+SLT 4x4 Crew Cab 8' Box	Regular Gasoline V-8	Four Wheel Drive	4,349 lbs	10,980 lbs
+SLT 4x4 Mega Cab 6'4" Box	Regular Gasoline V-8	Four Wheel Drive	4,355 lbs	10,990 lbs
+Lone Star 4x4 Mega Cab 6'4" Box	Regular Gasoline V-8	Four Wheel Drive	4,353 lbs	10,990 lbs
+Big Horn 4x4 Mega Cab 6'4" Box	Regular Gasoline V-8	Four Wheel Drive	4,353 lbs	10,990 lbs
+Laramie 4x2 Crew Cab 6'4" Box	Regular Gasoline V-8	Rear Wheel Drive	3,948 lbs	12,880 lbs
+Laramie 4x2 Crew Cab 8' Box	Regular Gasoline V-8	Rear Wheel Drive	4,452 lbs	12,780 lbs
+Laramie 4x2 Mega Cab 6'4" Box	Regular Gasoline V-8	Rear Wheel Drive	4,420 lbs	12,650 lbs
+Laramie 4x4 Crew Cab 6'4" Box	Regular Gasoline V-8	Four Wheel Drive	3,875 lbs	12,510 lbs
+Laramie 4x4 Crew Cab 8' Box	Regular Gasoline V-8	Four Wheel Drive	4,329 lbs	12,360 lbs
+Laramie 4x4 Mega Cab 6'4" Box	Regular Gasoline V-8	Four Wheel Drive	4,291 lbs	12,320 lbs
+Laramie Longhorn 4x2 Crew Cab 6'4" Box	Regular Gasoline V-8	Rear Wheel Drive	3,914 lbs	12,840 lbs
+Limited 4x2 Crew Cab 6'4" Box	Regular Gasoline V-8	Rear Wheel Drive	3,769 lbs	12,840 lbs
+Limited 4x2 Crew Cab 8' Box	Regular Gasoline V-8	Rear Wheel Drive	4,353 lbs	12,680 lbs
+Laramie Longhorn 4x2 Crew Cab 8' Box	Regular Gasoline V-8	Rear Wheel Drive	4,353 lbs	12,680 lbs
+Laramie Longhorn 4x2 Mega Cab 6'4" Box	Regular Gasoline V-8	Rear Wheel Drive	4,303 lbs	12,530 lbs
+Limited 4x2 Mega Cab 6'4" Box	Regular Gasoline V-8	Rear Wheel Drive	4,158 lbs	12,530 lbs
+Limited 4x4 Crew Cab 6'4" Box	Regular Gasoline V-8	Four Wheel Drive	3,794 lbs	12,420 lbs
+Laramie Longhorn 4x4 Crew Cab 6'4" Box	Regular Gasoline V-8	Four Wheel Drive	3,794 lbs	12,420 lbs
+Limited 4x4 Crew Cab 8' Box	Regular Gasoline V-8	Four Wheel Drive	4,248 lbs	12,280 lbs
+Laramie Longhorn 4x4 Crew Cab 8' Box	Regular Gasoline V-8	Four Wheel Drive	4,248 lbs	12,280 lbs
+Laramie Longhorn 4x4 Mega Cab 6'4" Box	Regular Gasoline V-8	Four Wheel Drive	4,183 lbs	12,210 lbs
+Limited 4x4 Mega Cab 6'4" Box	Regular Gasoline V-8	Four Wheel Drive	4,038 lbs	12,210 lbs
