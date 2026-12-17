@@ -1,0 +1,12 @@
+# source: cars.com
+# url: https://www.cars.com/research/ford-ranger-2024/
+# page_year: 2024
+# complete: yes
+title	engine	drivetrain	payload	towing
+XL 2WD SuperCrew 5' Box	Intercooled Turbo Regular Gasoline I-4	Rear Wheel Drive	1,818 lbs	7,500 lbs
+XLT 2WD SuperCrew 5' Box	Intercooled Turbo Regular Gasoline I-4	Rear Wheel Drive	1,818 lbs	7,500 lbs
+XL 4WD SuperCrew 5' Box	Intercooled Turbo Regular Gasoline I-4	Four Wheel Drive	1,729 lbs	7,500 lbs
+XLT 4WD SuperCrew 5' Box	Intercooled Turbo Regular Gasoline I-4	Four Wheel Drive	1,729 lbs	7,500 lbs
+LARIAT 2WD SuperCrew 5' Box	Intercooled Turbo Regular Gasoline I-4	Rear Wheel Drive	1,818 lbs	7,500 lbs
+LARIAT 4WD SuperCrew 5' Box	Intercooled Turbo Regular Gasoline I-4	Four Wheel Drive	1,729 lbs	7,500 lbs
+Raptor 4WD SuperCrew 5' Box	Twin Turbo Premium Gasoline V-6	Four Wheel Drive	2,349 lbs	5,510 lbs

@@ -1,0 +1,7 @@
+# One raw-page row held back (drop) or given a note (note). Columns: file  title  action  reason. The title is the style name exactly as in the raw file.
+file	title	action	reason
+ram-3500-2024.tsv	Big Horn 4x2 Reg Cab 8' Box	drop	Cars.com lists the gas V-8 but 23,000 lb towing with 3,580 lb payload; the 4x2 Tradesman Regular Cab 8' gas row on the same page shows 15,570 / 4,643, so the figure fits a diesel truck, not the listed engine (checked with a second read).
+ram-3500-2024.tsv	Lone Star 4x2 Reg Cab 8' Box	drop	Cars.com lists the gas V-8 but 20,980 lb towing with 3,759 lb payload, far above the 15,130–15,570 lb on the page's other Regular Cab 8' gas rows, so the figure does not fit the listed engine (checked with a second read).
+ram-2500-2024.tsv	Lone Star 4x4 Reg Cab 8' Box	drop	Cars.com lists the gas V-8 but 20,000 lb towing with 2,773 lb payload; its Big Horn 4x4 Regular Cab 8' gas rows show 15,100–15,190 / about 3,570, so the figure does not fit the listed engine.
+ram-2500-2024.tsv	Big Horn 4x4 Crew Cab 8' Box	drop	Cars.com lists the gas V-8 but 17,970 lb towing with 2,171 lb payload, against 14,570 / 3,042 for the same style on its 2023 page, so the figure does not fit the listed engine.
+ram-2500-2024.tsv	Lone Star 4x4 Crew Cab 8' Box	drop	Cars.com lists the gas V-8 but 17,970 lb towing with 2,171 lb payload, against 14,570 / 3,042 for the same style on its 2023 page, so the figure does not fit the listed engine.

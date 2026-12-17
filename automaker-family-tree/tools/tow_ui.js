@@ -46,7 +46,7 @@
    h+='<ul>'+head.map(li).join('')+'</ul>';
    if(rest.length)h+='<details class="tc-more"><summary>Show '+rest.length+' more configuration'+(rest.length===1?'':'s')+'</summary><ul>'+rest.map(li).join('')+'</ul></details>';
    if(bl.ok==='no')h+='<p class="tc-note">'+(bl.s==='cars'||bl.s==='kbb'?'The copy of this table that was read stopped before its last rows.':'The source gives figures only for the configurations it names; others aren\'t listed.')+'</p>';
-   if(bl.bn)h+='<p class="tc-note">'+E(bl.bn)+'</p>';
+   if(bl.bn){const df=/^Sources differ:\s*/.test(bl.bn);h+='<p class="tc-note">'+(df?'<b>Differ:</b> ':'')+E(bl.bn.replace(/^Sources differ:\s*/,''))+'</p>';}
    if(bl.inf)h+='<p class="tc-note">KBB prints no column headers; trims are matched to columns from '+E(bl.inf)+'.</p>';});
   notes.forEach(n=>{const df=/^Sources differ:\s*/.test(n);h+='<p class="tc-note"><b>'+(df?'Differ:':'Note:')+'</b> '+E(n.replace(/^Sources differ:\s*/,''))+'</p>';});
   return any?'<h5>Towing by configuration · '+y+'</h5>'+h:'';}

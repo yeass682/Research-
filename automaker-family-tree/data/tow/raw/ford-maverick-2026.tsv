@@ -1,0 +1,13 @@
+# source: cars.com
+# url: https://www.cars.com/research/ford-maverick-2026/
+# page_year: 2026
+# complete: yes
+title	engine	drivetrain	payload	towing
+XL AWD SuperCrew	Gas/Electric I-4	All Wheel Drive	N/A	2,000 lbs
+XL FWD SuperCrew	Gas/Electric I-4	Front Wheel Drive	N/A	2,000 lbs
+XLT FWD SuperCrew	Gas/Electric I-4	Front Wheel Drive	N/A	2,000 lbs
+XLT AWD SuperCrew	Gas/Electric I-4	All Wheel Drive	N/A	2,000 lbs
+Lobo Standard AWD SuperCrew	Intercooled Turbo Premium Gasoline I-4	All Wheel Drive	N/A	2,000 lbs
+LARIAT AWD SuperCrew	Gas/Electric I-4	All Wheel Drive	N/A	2,000 lbs
+Tremor AWD SuperCrew	Intercooled Turbo Premium Gasoline I-4	All Wheel Drive	N/A	2,000 lbs
+Lobo High AWD SuperCrew	Intercooled Turbo Premium Gasoline I-4	All Wheel Drive	N/A	2,000 lbs
