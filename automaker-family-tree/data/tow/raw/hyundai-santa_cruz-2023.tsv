@@ -1,0 +1,12 @@
+# source: cars.com
+# url: https://www.cars.com/research/hyundai-santa_cruz-2023/
+# page_year: 2023
+# complete: yes
+title	engine	drivetrain	payload	towing
+SE FWD	Regular Gasoline I-4	Front Wheel Drive	N/A	5,000 lbs
+SE AWD	Regular Gasoline I-4	All Wheel Drive	N/A	5,000 lbs
+SEL FWD	Regular Gasoline I-4	Front Wheel Drive	N/A	5,000 lbs
+SEL AWD	Regular Gasoline I-4	All Wheel Drive	N/A	5,000 lbs
+NIGHT AWD	Intercooled Turbo Regular Gasoline I-4	All Wheel Drive	N/A	5,000 lbs
+SEL Premium AWD	Intercooled Turbo Regular Gasoline I-4	All Wheel Drive	N/A	5,000 lbs
+Limited AWD	Intercooled Turbo Regular Gasoline I-4	All Wheel Drive	N/A	5,000 lbs

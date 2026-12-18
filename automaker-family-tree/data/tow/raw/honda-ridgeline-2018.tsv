@@ -1,0 +1,14 @@
+# source: cars.com
+# url: https://www.cars.com/research/honda-ridgeline-2018/
+# page_year: 2018
+# complete: yes
+title	engine	drivetrain	payload	towing
+RT 2WD	Regular Gasoline V-6	Front Wheel Drive	N/A	3,500 lbs
+Sport 2WD	Regular Gasoline V-6	Front Wheel Drive	N/A	3,500 lbs
+RTL 2WD	Regular Gasoline V-6	Front Wheel Drive	N/A	3,500 lbs
+Sport AWD	Regular Gasoline V-6	All Wheel Drive	N/A	5,000 lbs
+RTL AWD	Regular Gasoline V-6	All Wheel Drive	N/A	5,000 lbs
+RTL-T 2WD	Regular Gasoline V-6	Front Wheel Drive	N/A	3,500 lbs
+RTL-T AWD	Regular Gasoline V-6	All Wheel Drive	N/A	5,000 lbs
+RTL-E AWD	Regular Gasoline V-6	All Wheel Drive	N/A	5,000 lbs
+Black Edition AWD	Regular Gasoline V-6	All Wheel Drive	N/A	5,000 lbs

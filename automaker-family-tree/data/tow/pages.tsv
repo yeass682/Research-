@@ -121,3 +121,45 @@ toyota-tundra-2023.tsv	toyota|Toyota|Tundra	2023			Cars.com's trim table lists e
 toyota-tundra-2024.tsv	toyota|Toyota|Tundra	2024			Cars.com's trim table lists each style with its standard engine; it shows no payload figures.
 toyota-tundra-2025.tsv	toyota|Toyota|Tundra	2025			Cars.com's trim table lists each style with its standard engine; it shows no payload figures.
 toyota-tundra-2026.tsv	toyota|Toyota|Tundra	2026			Cars.com's trim table lists each style with its standard engine; it shows no payload figures.
+honda-ridgeline-2014.tsv	honda|Honda|Ridgeline	2014			Cars.com's style names say 4x2 / 4x4, but its drivetrain column gives front-wheel or all-wheel drive, which is what is shown here. It shows no payload figures.
+honda-ridgeline-2017.tsv	honda|Honda|Ridgeline	2017			Cars.com's style names say 4x2 / 4x4, but its drivetrain column gives front-wheel or all-wheel drive, which is what is shown here. It shows no payload figures.
+honda-ridgeline-2018.tsv	honda|Honda|Ridgeline	2018			Cars.com's style names say 4x2 / 4x4, but its drivetrain column gives front-wheel or all-wheel drive, which is what is shown here. It shows no payload figures.
+honda-ridgeline-2019.tsv	honda|Honda|Ridgeline	2019			Cars.com's style names say 4x2 / 4x4, but its drivetrain column gives front-wheel or all-wheel drive, which is what is shown here. It shows no payload figures.
+honda-ridgeline-2020.tsv	honda|Honda|Ridgeline	2020			Cars.com's style names say 4x2 / 4x4, but its drivetrain column gives front-wheel or all-wheel drive, which is what is shown here. It shows no payload figures.
+honda-ridgeline-2021.tsv	honda|Honda|Ridgeline	2021			Cars.com's style names say 4x2 / 4x4, but its drivetrain column gives front-wheel or all-wheel drive, which is what is shown here. It shows no payload figures.
+honda-ridgeline-2022.tsv	honda|Honda|Ridgeline	2022			Cars.com's style names say 4x2 / 4x4, but its drivetrain column gives front-wheel or all-wheel drive, which is what is shown here. It shows no payload figures.
+honda-ridgeline-2023.tsv	honda|Honda|Ridgeline	2023			Cars.com's style names say 4x2 / 4x4, but its drivetrain column gives front-wheel or all-wheel drive, which is what is shown here. It shows no payload figures.
+honda-ridgeline-2024.tsv	honda|Honda|Ridgeline	2024			Cars.com's style names say 4x2 / 4x4, but its drivetrain column gives front-wheel or all-wheel drive, which is what is shown here. It shows no payload figures.
+honda-ridgeline-2025.tsv	honda|Honda|Ridgeline	2025			Cars.com's style names say 4x2 / 4x4, but its drivetrain column gives front-wheel or all-wheel drive, which is what is shown here. It shows no payload figures.
+honda-ridgeline-2026.tsv	honda|Honda|Ridgeline	2026			Cars.com's style names say 4x2 / 4x4, but its drivetrain column gives front-wheel or all-wheel drive, which is what is shown here. It shows no payload figures.
+hyundai-santa_cruz-2022.tsv	hyundai|Hyundai|Santa Cruz	2022			The site has one engine card for both 2.5L engines. In Cars.com's tables the SEL Premium, NIGHT, XRT and Limited have the 2.5L turbo and the other trims the non-turbo 2.5L. The tables show no payload figures.
+hyundai-santa_cruz-2023.tsv	hyundai|Hyundai|Santa Cruz	2023			The site has one engine card for both 2.5L engines. In Cars.com's tables the SEL Premium, NIGHT, XRT and Limited have the 2.5L turbo and the other trims the non-turbo 2.5L. The tables show no payload figures.
+hyundai-santa_cruz-2024.tsv	hyundai|Hyundai|Santa Cruz	2024			The site has one engine card for both 2.5L engines. In Cars.com's tables the SEL Premium, NIGHT, XRT and Limited have the 2.5L turbo and the other trims the non-turbo 2.5L. The tables show no payload figures.
+hyundai-santa_cruz-2025.tsv	hyundai|Hyundai|Santa Cruz	2025			The site has one engine card for both 2.5L engines. In Cars.com's tables the SEL Premium, NIGHT, XRT and Limited have the 2.5L turbo and the other trims the non-turbo 2.5L. The tables show no payload figures.
+hyundai-santa_cruz-2026.tsv	hyundai|Hyundai|Santa Cruz	2026			The site has one engine card for both 2.5L engines. In Cars.com's tables the SEL Premium, NIGHT, XRT and Limited have the 2.5L turbo and the other trims the non-turbo 2.5L. The tables show no payload figures.
+jeep-gladiator-2020.tsv	stellantis|Jeep|Gladiator	2020			
+jeep-gladiator-2021.tsv	stellantis|Jeep|Gladiator	2021			
+jeep-gladiator-2022.tsv	stellantis|Jeep|Gladiator	2022			
+jeep-gladiator-2023.tsv	stellantis|Jeep|Gladiator	2023			
+jeep-gladiator-2024.tsv	stellantis|Jeep|Gladiator	2024			
+jeep-gladiator-2025.tsv	stellantis|Jeep|Gladiator	2025			
+jeep-gladiator-2026.tsv	stellantis|Jeep|Gladiator	2026			
+nissan-frontier-2022.tsv	nissan|Nissan|Frontier	2022			Cars.com's trim table lists each style with its standard engine; it shows no payload figures.
+nissan-frontier-2023.tsv	nissan|Nissan|Frontier	2023			Cars.com's trim table lists each style with its standard engine; it shows no payload figures.
+nissan-frontier-2024.tsv	nissan|Nissan|Frontier	2024			Cars.com's trim table lists each style with its standard engine; it shows no payload figures.
+nissan-frontier-2014.tsv	nissan|Nissan|Frontier	2014			Cars.com's trim table lists each style with its standard engine; it shows no payload figures.
+nissan-frontier-2015.tsv	nissan|Nissan|Frontier	2015			Cars.com's trim table lists each style with its standard engine; it shows no payload figures.
+nissan-frontier-2016.tsv	nissan|Nissan|Frontier	2016			Cars.com's trim table lists each style with its standard engine; it shows no payload figures.
+nissan-frontier-2017.tsv	nissan|Nissan|Frontier	2017			Cars.com's trim table lists each style with its standard engine; it shows no payload figures.
+nissan-frontier-2018.tsv	nissan|Nissan|Frontier	2018			Cars.com's trim table lists each style with its standard engine; it shows no payload figures.
+nissan-frontier-2019.tsv	nissan|Nissan|Frontier	2019			Cars.com's trim table lists each style with its standard engine; it shows no payload figures.
+nissan-frontier-2020.tsv	nissan|Nissan|Frontier	2020			Cars.com's trim table lists each style with its standard engine; it shows no payload figures.
+nissan-frontier-2021.tsv	nissan|Nissan|Frontier	2021			Cars.com's trim table lists each style with its standard engine; it shows no payload figures.
+toyota-tundra-2014.tsv	toyota|Toyota|Tundra	2014			
+toyota-tundra-2015.tsv	toyota|Toyota|Tundra	2015			
+toyota-tundra-2016.tsv	toyota|Toyota|Tundra	2016			
+toyota-tundra-2017.tsv	toyota|Toyota|Tundra	2017			
+toyota-tundra-2018.tsv	toyota|Toyota|Tundra	2018			
+toyota-tundra-2019.tsv	toyota|Toyota|Tundra	2019			
+toyota-tundra-2020.tsv	toyota|Toyota|Tundra	2020			
+toyota-tundra-2021.tsv	toyota|Toyota|Tundra	2021			

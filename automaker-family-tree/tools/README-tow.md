@@ -80,7 +80,9 @@ Columns: `key  years  source  label  engines  note`.
 - `source`: `cars` or `kbb`.
 - `label`: the engine text exactly as it appears in the raw file.
 - `engines`: the site engine ids (`header [data-xe]` on each card) joined with `|`.
-- `note`: shown under the list whenever that label's rows are shown. Start it with `Sources differ:` to have it shown as a **Differ:** note.
+- `note`: shown under the list whenever that label's rows are shown.
+- `engines` can also pick by style name (v222): `title: 4\.6L=toyota:1urfe ; 5\.7L=toyota:3ur` puts each row on the card whose regular expression matches its title (on every listed card when none matches). The Tundra 2014–21 V8 rows use it.
+- Drive: when Cars.com's drivetrain column says front- or all-wheel drive, that wins over the 4x2 / 4x4 in the title (Ridgeline). Start it with `Sources differ:` to have it shown as a **Differ:** note.
 
 To list the engine ids for every year of a vehicle, run `node tools/tow_engids.js 'gm|GMC|Sierra 1500'`.
 
