@@ -1,0 +1,16 @@
+# source: cars.com
+# url: https://www.cars.com/research/nissan-frontier-2021/
+# page_year: 2021
+# complete: yes
+title	engine	drivetrain	payload	towing
+King Cab 4x2 S Auto	Regular Gasoline V-6	Rear Wheel Drive	N/A	6,620 lbs
+King Cab 4x2 SV Auto	Regular Gasoline V-6	Rear Wheel Drive	N/A	6,370 lbs
+Crew Cab 4x2 S Auto	Regular Gasoline V-6	Rear Wheel Drive	N/A	6,620 lbs
+Crew Cab 4x2 SV Auto	Regular Gasoline V-6	Rear Wheel Drive	N/A	6,640 lbs
+King Cab 4x4 S Auto	Regular Gasoline V-6	Four Wheel Drive	N/A	6,720 lbs
+King Cab 4x4 SV Auto	Regular Gasoline V-6	Four Wheel Drive	N/A	6,510 lbs
+Crew Cab 4x4 S Auto	Regular Gasoline V-6	Four Wheel Drive	N/A	6,370 lbs
+Crew Cab 4x2 SV Auto Long Bed	Regular Gasoline V-6	Rear Wheel Drive	N/A	6,500 lbs
+Crew Cab 4x4 SV Auto	Regular Gasoline V-6	Four Wheel Drive	N/A	6,380 lbs
+Crew Cab 4x4 SV Auto Long Bed	Regular Gasoline V-6	Four Wheel Drive	N/A	6,250 lbs
+Crew Cab 4x4 PRO-4X Auto	Regular Gasoline V-6	Four Wheel Drive	N/A	6,290 lbs

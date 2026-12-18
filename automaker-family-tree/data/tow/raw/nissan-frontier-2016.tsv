@@ -1,0 +1,31 @@
+# source: cars.com
+# url: https://www.cars.com/research/nissan-frontier-2016/
+# page_year: 2016
+# complete: yes
+title	engine	drivetrain	payload	towing
+2WD King Cab I4 Manual S	Regular Gasoline I-4	Rear Wheel Drive	N/A	3,500 lbs
+2WD King Cab I4 Auto S	Regular Gasoline I-4	Rear Wheel Drive	N/A	3,500 lbs
+2WD King Cab I4 Manual SV	Regular Gasoline I-4	Rear Wheel Drive	N/A	3,500 lbs
+2WD Crew Cab SWB Manual S	Regular Gasoline V-6	Rear Wheel Drive	N/A	6,300 lbs
+2WD King Cab I4 Auto SV	Regular Gasoline I-4	Rear Wheel Drive	N/A	3,500 lbs
+2WD King Cab V6 Auto SV	Regular Gasoline V-6	Rear Wheel Drive	N/A	6,500 lbs
+2WD Crew Cab SWB Auto S	Regular Gasoline V-6	Rear Wheel Drive	N/A	6,300 lbs
+2WD King Cab V6 Auto Desert Runner	Regular Gasoline V-6	Rear Wheel Drive	N/A	6,500 lbs
+2WD Crew Cab SWB Auto SV	Regular Gasoline V-6	Rear Wheel Drive	N/A	6,300 lbs
+2WD Crew Cab LWB Auto SV	Regular Gasoline V-6	Rear Wheel Drive	N/A	6,300 lbs
+2WD Crew Cab SWB Auto Desert Runner	Regular Gasoline V-6	Rear Wheel Drive	N/A	6,300 lbs
+4WD King Cab Auto SV	Regular Gasoline V-6	Four Wheel Drive	N/A	6,300 lbs
+4WD Crew Cab SWB Auto S	Regular Gasoline V-6	Four Wheel Drive	N/A	6,100 lbs
+4WD Crew Cab SWB Auto SV	Regular Gasoline V-6	Four Wheel Drive	N/A	6,100 lbs
+4WD Crew Cab LWB Auto SV	Regular Gasoline V-6	Four Wheel Drive	N/A	6,100 lbs
+4WD Crew Cab SWB Manual SV *Ltd Avail*	Regular Gasoline V-6	Four Wheel Drive	N/A	6,100 lbs
+4WD Crew Cab SWB Manual SV	Regular Gasoline V-6	Four Wheel Drive	N/A	6,100 lbs
+2WD Crew Cab SWB Auto SL *Ltd Avail*	Regular Gasoline V-6	Rear Wheel Drive	N/A	6,300 lbs
+2WD Crew Cab SWB Auto SL	Regular Gasoline V-6	Rear Wheel Drive	N/A	6,300 lbs
+4WD Crew Cab SWB Manual PRO-4X	Regular Gasoline V-6	Four Wheel Drive	N/A	6,100 lbs
+4WD King Cab Auto PRO-4X	Regular Gasoline V-6	Four Wheel Drive	N/A	6,300 lbs
+4WD Crew Cab SWB Auto PRO-4X	Regular Gasoline V-6	Four Wheel Drive	N/A	6,100 lbs
+4WD Crew Cab SWB Auto SL *Ltd Avail*	Regular Gasoline V-6	Four Wheel Drive	N/A	6,100 lbs
+4WD Crew Cab SWB Auto SL	Regular Gasoline V-6	Four Wheel Drive	N/A	6,100 lbs
+4WD Crew Cab LWB Auto SL *Ltd Avail*	Regular Gasoline V-6	Four Wheel Drive	N/A	6,100 lbs
+4WD Crew Cab LWB Auto SL	Regular Gasoline V-6	Four Wheel Drive	N/A	6,100 lbs

@@ -109,6 +109,15 @@ def parse_title(title, drivetrain=''):
             if re.search(rx, drivetrain or '', re.I):
                 out['drive'] = name
                 break
+    # A car-based pickup (Ridgeline, Santa Cruz, Maverick) is front-drive or AWD: Cars.com's titles still say 4x2 / 4x4,
+    # so the drivetrain column wins when it names front- or all-wheel drive.
+    if re.search(r'\bFront Wheel Drive\b', drivetrain or '', re.I):
+        out['drive'] = 'FWD'
+    elif re.search(r'\bAll Wheel Drive\b', drivetrain or '', re.I):
+        out['drive'] = 'AWD'
+    # Toyota-style titles spell out the powertrain ('5.7L FFV V8 6-Spd AT SR'): the card already says which engine,
+    # so keep only the trim (and FFV, which marks the flex-fuel version).
+    t = re.sub(r'\b\d\.\dL\s+(FFV\s+)?V[68]\s+\d-Spd\s+AT\b', lambda m: ' FFV ' if m.group(1) else ' ', t)
     trim = re.sub(r'\s+', ' ', re.sub(r'\b(?:w/|with)\s*$', '', t)).strip(' ,-/')
     out['trim'] = trim
     return out
@@ -388,6 +397,16 @@ def collect_research(emap, data, problems, cover, only=None):
         cover.append((key, y, 'rsrch', len(G['rows']), len(out), held, G['file']))
 
 
+def pick_ids(spec, title):
+    """engine-map 'engines' cell. Plain form: 'a|b'. Title form (v222): 'title: 4\\.6L=toyota:1urfe ; 5\\.7L=toyota:3ur'
+    picks the card(s) whose regular expression matches the style title (all of them when none matches)."""
+    if not spec.startswith('title:'):
+        return [x for x in spec.split('|') if x]
+    pairs = [p.strip().split('=', 1) for p in spec[6:].split(';') if '=' in p]
+    hit = [i for rx, ids in pairs if re.search(rx.strip(), title or '', re.I) for i in ids.split('|') if i]
+    return hit or [i for _, ids in pairs for i in ids.split('|') if i]
+
+
 def load_rowreview():
     """data/tow/rowreview.tsv: file  title  action  reason. Holds back (drop) or annotates (note) one raw-page row
     whose figure doesn't fit the page (checked against the source). The reason is kept for the record."""
@@ -458,7 +477,7 @@ def collect(pages, emap, research=True, only=None):
             if not m:
                 unm.add(label)
                 continue
-            ids = [x for x in m['engines'].split('|') if x]
+            ids = pick_ids(m['engines'], r.get('title', ''))
             out.append({'e': ids, 'l': label, 't': cfg['trim'], 'c': cfg['cab'], 'b': cfg['bed'] or cfg['wb'], 'd': cfg['drive'],
                         'x': 1 if cfg['chassis'] else 0, 'w': tow, 'n': ' '.join(x for x in [m.get('note', ''), rvx[1] if rvx and rvx[0] == 'note' else ''] if x)})
         for u in sorted(unm):
