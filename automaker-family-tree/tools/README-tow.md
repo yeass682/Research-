@@ -61,6 +61,7 @@ A page with no tow figure on any row is left out automatically. That vehicle-yea
 - **Ford and Ram:** Cars.com trim tables give each trim's figure with its listed standard engine. They are usable.
 - **GM (Sierra, Silverado):** Cars.com and KBB print each style's *top* rating with any engine it can have, not the listed engine. For example, the 2021 Sierra "V6" rows reach 9,900 lb, while GM's 2021 chart rates the V6 at 7,400–7,800 lb. Those pages are kept in `raw/` but skipped. For GM, use GM's trailering guides, charts or brochures (`gmtt-*` files), or a Cars.com editorial article that ties figures to engines.
 - **Blocked sources:** GM Authority and some gm.com PDFs refuse automated fetches. Don't work around that. Use another copy (dealer-hosted GM PDFs have worked) or leave the year out.
+- **Toyota (v223):** Cars.com has per-style Tacoma figures for 2014–26, but 2010–13 show "N/A" on every row. For 2014–17 its V6 rows give the rating *without* the V6 Tow Package (3,500 lb); `pages.tsv` says so on each year, and Toyota's own brochures (research batch 29) give the packaged figures. The 2024–26 tables leave out the i-FORCE MAX hybrid. The 4Runner (2010–26) and Sequoia (2010–26) pages have no towing column at all, so don't send agents to them. Toyota's own PDFs on toyota.com, toyotacertified.com and the dealereprocess CDN returned 403 in v223. Copies that worked: xr793.com brochure mirrors, a dealer-hosted S3 copy (2017 Tundra) and the engage.toyota.com source book (2026 Tundra).
 - **Agent scratch space:** give each agent its own scratch folder. In v172, two agents sharing `/tmp/claude-0/s` wrote F-150 rows into Ram files. A cross-check against each model's trim names caught it.
 
 ### `data/tow/rowreview.tsv` (v221)
@@ -71,6 +72,30 @@ Columns: `file  title  action  reason`. The title is the style name exactly as i
 - `note`: the reason is added to the row's note.
 
 `report` lists an entry whose title matches no row in its file.
+
+A title starting `re:` (v223) is a regular expression matched against `title @ drivetrain`. One line can then cover a style's regional copies, or only one drivetrain of a style whose name is the same for 2WD and 4WD. Example: `re:Limited Double Cab 5' Bed V6 AT \((GS|SE|Natl)\) @ Rear Wheel Drive`.
+
+### Regional copies (v223)
+
+Cars.com lists each Toyota style once per distribution region: `(Natl)`, `(GS)` for Gulf States and `(SE)` for Southeast. When the copies agree on everything else, the build merges them into one row without the suffix. Copies that disagree keep it. This cut the injected rows from 14,824 to 13,703 without dropping any configuration.
+
+### Fact-checking a table against its sources: `tools/tow_verify.py` (v223)
+
+`python3 -I tools/tow_verify.py CSV --src URL_PREFIX=FILE [--src ...] [--rows]`
+
+This works on a research CSV (`towing_lb`) or on an outside table such as an uploaded atlas (`config_max_tow_lb`, `model`, `grade`). For each row, the tool looks for the tow figure on the page the row cites (`#page=N`) in a local copy of the source (a PDF via `pdftotext -layout`, or a text file). Each row gets one of these grades:
+
+- `line`: the figure is on a line that also names the row's engine. Where the line holds 4x2/4x4 pairs, the figure is in the row's drive slot.
+- `col`: the figure sits in a spec-matrix column whose stacked header names the engine, the drive, the grade and hybrid or not (Toyota source books).
+- `slot?`: the figure is on an engine line, but in the other drive slot.
+- `page`: the figure appears somewhere on the cited page, but no engine line or column header ties it to the row.
+- `doc`: the figure appears only on another page of the same document.
+- `miss`: the figure doesn't appear in the document.
+- `nosrc`: there is no local copy of the source.
+
+The tool prints a per-source table and the share of rows confirmed at row level. `--rows` lists every row that isn't confirmed. Keep fetched PDFs in their own folder, and run the tool with `-I`.
+
+In v223, Toyota research batch 29 scored 177/178 at row level. The one exception is on a page whose column header sits at the foot of the page before, and it was checked by hand. In the uploaded atlas, 78 of the 99 rows whose source could be fetched were confirmed at row level; the other 21 rest on a dealer page that groups configurations. The remaining 489 rows cite pages that returned 403/404 or sit on hosts we don't fetch.
 
 ### `data/tow/engine-map.tsv`
 

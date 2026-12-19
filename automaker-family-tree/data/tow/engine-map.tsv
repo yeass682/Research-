@@ -174,3 +174,10 @@ nissan|Nissan|Frontier	2010-2019	cars	Regular Unleaded V-6	nissan:vq40
 toyota|Toyota|Tundra	2014-2014	cars	Regular Unleaded V-6	toyota:1gr	
 toyota|Toyota|Tundra	2014-2021	cars	Regular Unleaded V-8	title: 4\.6L=toyota:1urfe ; 5\.7L=toyota:3ur	Cars.com labels every V8 'Regular Gasoline V-8' (2014: 'Regular Unleaded V-8'); each row is placed by the engine its style name gives (4.6L or 5.7L). FFV styles are the flex-fuel 5.7L.
 toyota|Toyota|Tundra	2014-2021	cars	Regular Gasoline V-8	title: 4\.6L=toyota:1urfe ; 5\.7L=toyota:3ur	Cars.com labels every V8 'Regular Gasoline V-8' (2014: 'Regular Unleaded V-8'); each row is placed by the engine its style name gives (4.6L or 5.7L). FFV styles are the flex-fuel 5.7L.
+toyota|Toyota|Tacoma	2014-2015	cars	Regular Unleaded I-4	toyota:2tr	
+toyota|Toyota|Tacoma	2014-2015	cars	Regular Unleaded V-6	toyota:1gr	
+toyota|Toyota|Tacoma	2014-2015	cars	Regular Gasoline I-4	toyota:2tr	
+toyota|Toyota|Tacoma	2014-2015	cars	Regular Gasoline V-6	toyota:1gr	
+toyota|Toyota|Tacoma	2016-2023	cars	Regular Gasoline I-4	toyota:2tr	
+toyota|Toyota|Tacoma	2016-2023	cars	Regular Gasoline V-6	toyota:gr	
+toyota|Toyota|Tacoma	2024-2026	cars	Intercooled Turbo Regular Gasoline I-4	toyota:t24	Cars.com lists only the non-hybrid i-FORCE 2.4L turbo styles; the i-FORCE MAX hybrid (TRD Pro, Trailhunter, i-FORCE MAX trims) isn't in its table.

@@ -4562,5 +4562,663 @@
     "5.6L V8"
    ]
   ]
+ },
+ "toyota|Toyota|Tacoma": {
+  "1995": [
+   [
+    "toyota:2rz",
+    "2.4L 2RZ-FE truck I4"
+   ],
+   [
+    "toyota:3rz",
+    "2.7L 3RZ-FE truck I4"
+   ],
+   [
+    "toyota:5vz",
+    "3.4L 5VZ-FE V6"
+   ]
+  ],
+  "1996": [
+   [
+    "toyota:2rz",
+    "2.4L 2RZ-FE truck I4"
+   ],
+   [
+    "toyota:3rz",
+    "2.7L 3RZ-FE truck I4"
+   ],
+   [
+    "toyota:5vz",
+    "3.4L 5VZ-FE V6"
+   ]
+  ],
+  "1997": [
+   [
+    "toyota:2rz",
+    "2.4L 2RZ-FE truck I4"
+   ],
+   [
+    "toyota:3rz",
+    "2.7L 3RZ-FE truck I4"
+   ],
+   [
+    "toyota:5vz",
+    "3.4L 5VZ-FE V6"
+   ]
+  ],
+  "1998": [
+   [
+    "toyota:2rz",
+    "2.4L 2RZ-FE truck I4"
+   ],
+   [
+    "toyota:3rz",
+    "2.7L 3RZ-FE truck I4"
+   ],
+   [
+    "toyota:5vz",
+    "3.4L 5VZ-FE V6"
+   ]
+  ],
+  "1999": [
+   [
+    "toyota:2rz",
+    "2.4L 2RZ-FE truck I4"
+   ],
+   [
+    "toyota:3rz",
+    "2.7L 3RZ-FE truck I4"
+   ],
+   [
+    "toyota:5vz",
+    "3.4L 5VZ-FE V6"
+   ]
+  ],
+  "2000": [
+   [
+    "toyota:2rz",
+    "2.4L 2RZ-FE truck I4"
+   ],
+   [
+    "toyota:3rz",
+    "2.7L 3RZ-FE truck I4"
+   ],
+   [
+    "toyota:5vz",
+    "3.4L 5VZ-FE V6"
+   ]
+  ],
+  "2001": [
+   [
+    "toyota:2rz",
+    "2.4L 2RZ-FE truck I4"
+   ],
+   [
+    "toyota:3rz",
+    "2.7L 3RZ-FE truck I4"
+   ],
+   [
+    "toyota:5vz",
+    "3.4L 5VZ-FE V6"
+   ]
+  ],
+  "2002": [
+   [
+    "toyota:2rz",
+    "2.4L 2RZ-FE truck I4"
+   ],
+   [
+    "toyota:3rz",
+    "2.7L 3RZ-FE truck I4"
+   ],
+   [
+    "toyota:5vz",
+    "3.4L 5VZ-FE V6"
+   ]
+  ],
+  "2003": [
+   [
+    "toyota:2rz",
+    "2.4L 2RZ-FE truck I4"
+   ],
+   [
+    "toyota:3rz",
+    "2.7L 3RZ-FE truck I4"
+   ],
+   [
+    "toyota:5vz",
+    "3.4L 5VZ-FE V6"
+   ]
+  ],
+  "2004": [
+   [
+    "toyota:2rz",
+    "2.4L 2RZ-FE truck I4"
+   ],
+   [
+    "toyota:3rz",
+    "2.7L 3RZ-FE truck I4"
+   ],
+   [
+    "toyota:5vz",
+    "3.4L 5VZ-FE V6"
+   ]
+  ],
+  "2005": [
+   [
+    "toyota:2tr",
+    "2.7L naturally aspirated truck I4"
+   ],
+   [
+    "toyota:1gr",
+    "4.0L naturally aspirated V6"
+   ]
+  ],
+  "2006": [
+   [
+    "toyota:2tr",
+    "2.7L naturally aspirated truck I4"
+   ],
+   [
+    "toyota:1gr",
+    "4.0L naturally aspirated V6"
+   ]
+  ],
+  "2007": [
+   [
+    "toyota:2tr",
+    "2.7L naturally aspirated truck I4"
+   ],
+   [
+    "toyota:1gr",
+    "4.0L naturally aspirated V6"
+   ]
+  ],
+  "2008": [
+   [
+    "toyota:2tr",
+    "2.7L naturally aspirated truck I4"
+   ],
+   [
+    "toyota:1gr",
+    "4.0L naturally aspirated V6"
+   ]
+  ],
+  "2009": [
+   [
+    "toyota:2tr",
+    "2.7L naturally aspirated truck I4"
+   ],
+   [
+    "toyota:1gr",
+    "4.0L naturally aspirated V6"
+   ]
+  ],
+  "2010": [
+   [
+    "toyota:2tr",
+    "2.7L naturally aspirated truck I4"
+   ],
+   [
+    "toyota:1gr",
+    "4.0L naturally aspirated V6"
+   ]
+  ],
+  "2011": [
+   [
+    "toyota:2tr",
+    "2.7L naturally aspirated truck I4"
+   ],
+   [
+    "toyota:1gr",
+    "4.0L naturally aspirated V6"
+   ]
+  ],
+  "2012": [
+   [
+    "toyota:2tr",
+    "2.7L naturally aspirated truck I4"
+   ],
+   [
+    "toyota:1gr",
+    "4.0L naturally aspirated V6"
+   ]
+  ],
+  "2013": [
+   [
+    "toyota:2tr",
+    "2.7L naturally aspirated truck I4"
+   ],
+   [
+    "toyota:1gr",
+    "4.0L naturally aspirated V6"
+   ]
+  ],
+  "2014": [
+   [
+    "toyota:2tr",
+    "2.7L naturally aspirated truck I4"
+   ],
+   [
+    "toyota:1gr",
+    "4.0L naturally aspirated V6"
+   ]
+  ],
+  "2015": [
+   [
+    "toyota:2tr",
+    "2.7L naturally aspirated truck I4"
+   ],
+   [
+    "toyota:1gr",
+    "4.0L naturally aspirated V6"
+   ]
+  ],
+  "2016": [
+   [
+    "toyota:2tr",
+    "2.7L naturally aspirated truck I4"
+   ],
+   [
+    "toyota:gr",
+    "3.5L V6"
+   ]
+  ],
+  "2017": [
+   [
+    "toyota:2tr",
+    "2.7L naturally aspirated truck I4"
+   ],
+   [
+    "toyota:gr",
+    "3.5L V6"
+   ]
+  ],
+  "2018": [
+   [
+    "toyota:2tr",
+    "2.7L naturally aspirated truck I4"
+   ],
+   [
+    "toyota:gr",
+    "3.5L V6"
+   ]
+  ],
+  "2019": [
+   [
+    "toyota:2tr",
+    "2.7L naturally aspirated truck I4"
+   ],
+   [
+    "toyota:gr",
+    "3.5L V6"
+   ]
+  ],
+  "2020": [
+   [
+    "toyota:2tr",
+    "2.7L naturally aspirated truck I4"
+   ],
+   [
+    "toyota:gr",
+    "3.5L V6"
+   ]
+  ],
+  "2021": [
+   [
+    "toyota:2tr",
+    "2.7L naturally aspirated truck I4"
+   ],
+   [
+    "toyota:gr",
+    "3.5L V6"
+   ]
+  ],
+  "2022": [
+   [
+    "toyota:2tr",
+    "2.7L naturally aspirated truck I4"
+   ],
+   [
+    "toyota:gr",
+    "3.5L V6"
+   ]
+  ],
+  "2023": [
+   [
+    "toyota:2tr",
+    "2.7L naturally aspirated truck I4"
+   ],
+   [
+    "toyota:gr",
+    "3.5L V6"
+   ]
+  ],
+  "2024": [
+   [
+    "toyota:t24",
+    "2.4L turbo I4"
+   ],
+   [
+    "toyota:atlas4",
+    "2.4L turbo I4 hybrid"
+   ]
+  ],
+  "2025": [
+   [
+    "toyota:t24",
+    "2.4L turbo I4"
+   ],
+   [
+    "toyota:atlas4",
+    "2.4L turbo I4 hybrid"
+   ]
+  ],
+  "2026": [
+   [
+    "toyota:t24",
+    "2.4L turbo I4"
+   ],
+   [
+    "toyota:atlas4",
+    "2.4L turbo I4 hybrid"
+   ]
+  ]
+ },
+ "toyota|Toyota|Tundra": {
+  "2000": [
+   [
+    "toyota:5vz",
+    "3.4L 5VZ-FE V6"
+   ],
+   [
+    "toyota:2uz",
+    "4.7L 2UZ-FE truck V8"
+   ]
+  ],
+  "2001": [
+   [
+    "toyota:5vz",
+    "3.4L 5VZ-FE V6"
+   ],
+   [
+    "toyota:2uz",
+    "4.7L 2UZ-FE truck V8"
+   ]
+  ],
+  "2002": [
+   [
+    "toyota:5vz",
+    "3.4L 5VZ-FE V6"
+   ],
+   [
+    "toyota:2uz",
+    "4.7L 2UZ-FE truck V8"
+   ]
+  ],
+  "2003": [
+   [
+    "toyota:5vz",
+    "3.4L 5VZ-FE V6"
+   ],
+   [
+    "toyota:2uz",
+    "4.7L 2UZ-FE truck V8"
+   ]
+  ],
+  "2004": [
+   [
+    "toyota:5vz",
+    "3.4L 5VZ-FE V6"
+   ],
+   [
+    "toyota:2uz",
+    "4.7L 2UZ-FE truck V8"
+   ]
+  ],
+  "2005": [
+   [
+    "toyota:1gr",
+    "4.0L naturally aspirated V6"
+   ],
+   [
+    "toyota:2uz",
+    "4.7L 2UZ-FE truck V8"
+   ]
+  ],
+  "2006": [
+   [
+    "toyota:1gr",
+    "4.0L naturally aspirated V6"
+   ],
+   [
+    "toyota:2uz",
+    "4.7L 2UZ-FE truck V8"
+   ]
+  ],
+  "2007": [
+   [
+    "toyota:1gr",
+    "4.0L naturally aspirated V6"
+   ],
+   [
+    "toyota:2uz",
+    "4.7L 2UZ-FE truck V8"
+   ],
+   [
+    "toyota:3ur",
+    "5.7L i-FORCE V8"
+   ]
+  ],
+  "2008": [
+   [
+    "toyota:1gr",
+    "4.0L naturally aspirated V6"
+   ],
+   [
+    "toyota:2uz",
+    "4.7L 2UZ-FE truck V8"
+   ],
+   [
+    "toyota:3ur",
+    "5.7L i-FORCE V8"
+   ]
+  ],
+  "2009": [
+   [
+    "toyota:1gr",
+    "4.0L naturally aspirated V6"
+   ],
+   [
+    "toyota:2uz",
+    "4.7L 2UZ-FE truck V8"
+   ],
+   [
+    "toyota:3ur",
+    "5.7L i-FORCE V8"
+   ]
+  ],
+  "2010": [
+   [
+    "toyota:1gr",
+    "4.0L naturally aspirated V6"
+   ],
+   [
+    "toyota:1urfe",
+    "4.6L 1UR-FE V8 (GX / Tundra)"
+   ],
+   [
+    "toyota:3ur",
+    "5.7L i-FORCE V8"
+   ]
+  ],
+  "2011": [
+   [
+    "toyota:1gr",
+    "4.0L naturally aspirated V6"
+   ],
+   [
+    "toyota:1urfe",
+    "4.6L 1UR-FE V8 (GX / Tundra)"
+   ],
+   [
+    "toyota:3ur",
+    "5.7L i-FORCE V8"
+   ]
+  ],
+  "2012": [
+   [
+    "toyota:1gr",
+    "4.0L naturally aspirated V6"
+   ],
+   [
+    "toyota:1urfe",
+    "4.6L 1UR-FE V8 (GX / Tundra)"
+   ],
+   [
+    "toyota:3ur",
+    "5.7L i-FORCE V8"
+   ]
+  ],
+  "2013": [
+   [
+    "toyota:1gr",
+    "4.0L naturally aspirated V6"
+   ],
+   [
+    "toyota:1urfe",
+    "4.6L 1UR-FE V8 (GX / Tundra)"
+   ],
+   [
+    "toyota:3ur",
+    "5.7L i-FORCE V8"
+   ]
+  ],
+  "2014": [
+   [
+    "toyota:1gr",
+    "4.0L naturally aspirated V6"
+   ],
+   [
+    "toyota:1urfe",
+    "4.6L 1UR-FE V8 (GX / Tundra)"
+   ],
+   [
+    "toyota:3ur",
+    "5.7L i-FORCE V8"
+   ]
+  ],
+  "2015": [
+   [
+    "toyota:1urfe",
+    "4.6L 1UR-FE V8 (GX / Tundra)"
+   ],
+   [
+    "toyota:3ur",
+    "5.7L i-FORCE V8"
+   ]
+  ],
+  "2016": [
+   [
+    "toyota:1urfe",
+    "4.6L 1UR-FE V8 (GX / Tundra)"
+   ],
+   [
+    "toyota:3ur",
+    "5.7L i-FORCE V8"
+   ]
+  ],
+  "2017": [
+   [
+    "toyota:1urfe",
+    "4.6L 1UR-FE V8 (GX / Tundra)"
+   ],
+   [
+    "toyota:3ur",
+    "5.7L i-FORCE V8"
+   ]
+  ],
+  "2018": [
+   [
+    "toyota:1urfe",
+    "4.6L 1UR-FE V8 (GX / Tundra)"
+   ],
+   [
+    "toyota:3ur",
+    "5.7L i-FORCE V8"
+   ]
+  ],
+  "2019": [
+   [
+    "toyota:1urfe",
+    "4.6L 1UR-FE V8 (GX / Tundra)"
+   ],
+   [
+    "toyota:3ur",
+    "5.7L i-FORCE V8"
+   ]
+  ],
+  "2020": [
+   [
+    "toyota:3ur",
+    "5.7L i-FORCE V8"
+   ]
+  ],
+  "2021": [
+   [
+    "toyota:3ur",
+    "5.7L i-FORCE V8"
+   ]
+  ],
+  "2022": [
+   [
+    "toyota:v35",
+    "3.4L twin-turbo V6"
+   ],
+   [
+    "toyota:atlas6",
+    "3.4L turbo V6 hybrid"
+   ]
+  ],
+  "2023": [
+   [
+    "toyota:v35",
+    "3.4L twin-turbo V6"
+   ],
+   [
+    "toyota:atlas6",
+    "3.4L turbo V6 hybrid"
+   ]
+  ],
+  "2024": [
+   [
+    "toyota:v35",
+    "3.4L twin-turbo V6"
+   ],
+   [
+    "toyota:atlas6",
+    "3.4L turbo V6 hybrid"
+   ]
+  ],
+  "2025": [
+   [
+    "toyota:v35",
+    "3.4L twin-turbo V6"
+   ],
+   [
+    "toyota:atlas6",
+    "3.4L turbo V6 hybrid"
+   ]
+  ],
+  "2026": [
+   [
+    "toyota:v35",
+    "3.4L twin-turbo V6"
+   ],
+   [
+    "toyota:atlas6",
+    "3.4L turbo V6 hybrid"
+   ]
+  ]
  }
 }
