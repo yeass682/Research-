@@ -1,0 +1,24 @@
+# source: cars.com
+# url: https://www.cars.com/research/toyota-tacoma-2015/
+# page_year: 2015
+# complete: yes
+title	engine	drivetrain	payload	towing
+2WD Access Cab I4 MT (Natl)	Regular Gasoline I-4	Rear Wheel Drive	N/A	3,500 lbs
+2WD Access Cab I4 AT (Natl)	Regular Gasoline I-4	Rear Wheel Drive	N/A	3,500 lbs
+2WD Access Cab I4 AT PreRunner (Natl)	Regular Gasoline I-4	Rear Wheel Drive	N/A	3,300 lbs
+2WD Double Cab I4 AT (Natl)	Regular Gasoline I-4	Rear Wheel Drive	N/A	3,400 lbs
+2WD Double Cab I4 AT PreRunner (Natl)	Regular Gasoline I-4	Rear Wheel Drive	N/A	3,500 lbs
+2WD Access Cab V6 AT PreRunner (Natl)	Regular Gasoline V-6	Rear Wheel Drive	N/A	3,500 lbs
+4WD Access Cab I4 MT (Natl)	Regular Gasoline I-4	Four Wheel Drive	N/A	3,500 lbs
+2WD Double Cab V6 AT PreRunner (Natl)	Regular Gasoline V-6	Rear Wheel Drive	N/A	3,500 lbs
+2WD Double Cab LB V6 AT PreRunner (Natl)	Regular Gasoline V-6	Rear Wheel Drive	N/A	3,500 lbs
+4WD Access Cab I4 AT (Natl)	Regular Gasoline I-4	Four Wheel Drive	N/A	3,500 lbs
+4WD Access Cab V6 MT (Natl)	Regular Gasoline V-6	Four Wheel Drive	N/A	3,500 lbs
+4WD Access Cab V6 AT (Natl)	Regular Gasoline V-6	Four Wheel Drive	N/A	3,500 lbs
+4WD Double Cab V6 MT (Natl)	Regular Gasoline V-6	Four Wheel Drive	N/A	3,500 lbs
+4WD Double Cab V6 AT (Natl)	Regular Gasoline V-6	Four Wheel Drive	N/A	3,500 lbs
+4WD Double Cab LB V6 AT (Natl)	Regular Gasoline V-6	Four Wheel Drive	N/A	3,500 lbs
+4WD Access Cab V6 MT TRD Pro (Natl)	Regular Gasoline V-6	Four Wheel Drive	N/A	3,500 lbs
+4WD Double Cab V6 MT TRD Pro (Natl)	Regular Gasoline V-6	Four Wheel Drive	N/A	3,500 lbs
+4WD Access Cab V6 AT TRD Pro (Natl)	Regular Gasoline V-6	Four Wheel Drive	N/A	3,500 lbs
+4WD Double Cab V6 AT TRD Pro (Natl)	Regular Gasoline V-6	Four Wheel Drive	N/A	3,500 lbs

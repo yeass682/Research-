@@ -407,9 +407,34 @@ def pick_ids(spec, title):
     return hit or [i for _, ids in pairs for i in ids.split('|') if i]
 
 
+REGION = re.compile(r'^(.*?)\s*\((Natl|GS|SE)\)$')
+
+def merge_regions(out):
+    """Cars.com repeats a Toyota style once per distribution region (Natl, GS = Gulf States, SE = Southeast).
+    Copies that agree on everything else become one row without the suffix; copies that disagree keep it."""
+    groups, order = {}, []
+    for o in out:
+        m = REGION.match(o.get('t') or '')
+        k = (m.group(1) if m else None, json.dumps({x: v for x, v in o.items() if x != 't'}, sort_keys=True))
+        if m is None:
+            k = (id(o), '')
+        if k not in groups:
+            groups[k] = []
+            order.append(k)
+        groups[k].append(o)
+    res = []
+    for k in order:
+        g = groups[k]
+        if k[1] and len(g) > 1:
+            res.append(dict(g[0], t=k[0]))
+        else:
+            res.extend(g)
+    return res
+
 def load_rowreview():
     """data/tow/rowreview.tsv: file  title  action  reason. Holds back (drop) or annotates (note) one raw-page row
-    whose figure doesn't fit the page (checked against the source). The reason is kept for the record."""
+    whose figure doesn't fit the page (checked against the source). The reason is kept for the record.
+    A title starting 're:' is a regular expression matched against 'title @ drivetrain' (e.g. the GS/SE/Natl copies of one style)."""
     path = os.path.join(DATA, 'rowreview.tsv')
     rv = {}
     if os.path.exists(path):
@@ -448,9 +473,13 @@ def collect(pages, emap, research=True, only=None):
         for r in rows:
             label = r.get('engine', '')
             tow = num(r.get('towing', ''))
-            rvx = RV.get((p['file'], r.get('title', '')))
+            rk = (p['file'], r.get('title', ''))
+            if rk not in RV:   # 're:' titles: a regular expression over 'title @ drivetrain' (covers regional copies of one style)
+                rk = next((k for k in RV if k[0] == p['file'] and k[1].startswith('re:')
+                           and re.fullmatch(k[1][3:], '%s @ %s' % (r.get('title', ''), r.get('drivetrain', '')))), rk)
+            rvx = RV.get(rk)
             if rvx:
-                used.add((p['file'], r.get('title', '')))
+                used.add(rk)
                 if rvx[0] == 'drop':
                     continue
             if 'cab' in r:   # engine-specific table: engine cab bed drive [axle] [trim] towing
@@ -485,6 +514,7 @@ def collect(pages, emap, research=True, only=None):
         blk = data.setdefault(key, {}).setdefault(str(year), [])
         sn = meta.get('source name') or {'cars': 'Cars.com', 'kbb': 'KBB'}.get(source, meta.get('source', source))
         sw = meta.get('table') or {'cars': 'trim table', 'kbb': 'spec table'}.get(source, 'towing table')
+        out = merge_regions(out)
         blk.append({'s': source, 'sn': sn, 'sw': sw, 'u': url, 'ok': meta.get('complete', 'yes'), 'inf': meta.get('trim mapping inferred from', ''),
                     'bn': ' '.join(x for x in [p.get('basis') or meta.get('basis', ''), ('GM\'s chart names each truck only by its model code (C = 2WD, K = 4WD).' if meta.get('model codes') else '')] if x), 'r': out})
         cover.append((key, year, source, len(rows), len(out), sum(1 for o in out if o['w'] is None), meta.get('complete', '?')))
