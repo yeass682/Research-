@@ -172,3 +172,4 @@ Without Tow Package.			without Tow Package
 Tow Package (standard on 5.7L V8 models).			Tow Package (standard on 5.7L V8 models)
 Sources differ: Cars.com's 2026 Tundra towing guide lists 11,175 lb.		Sources differ: Cars.com's 2026 Tundra towing guide (February 2026) lists 11,175 lb for the TRD Pro; Toyota's source book gives 11,130 lb.	
 Sources differ: Cars.com's 2026 Tundra towing guide lists 10,340 lb.		Sources differ: Cars.com's 2026 Tundra towing guide (February 2026) lists 10,340 lb for the Capstone; Toyota's source book gives 10,290 lb.	
+re:Unbraked (\d)(\d{3}) lb\.	Without trailer brakes the limit is \1,\2 lb for either engine.		

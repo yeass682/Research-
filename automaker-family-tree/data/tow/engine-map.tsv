@@ -158,7 +158,7 @@ stellantis|Ram|2500	2014-2018	cars	Regular Gasoline V-8	stellantis:ram57hd|stell
 stellantis|Ram|2500	2014-2018	cars	Regular Unleaded V-8	stellantis:ram57hd|stellantis:hemi64hd	Cars.com labels both HEMIs 'Regular Gasoline V-8' (2014: 'Regular Unleaded V-8'). Its spec pages give the Tradesman the 5.7L, and the Power Wagon came with the 6.4L, but the table does not say which engine each other style has, so the row is shown under both.
 stellantis|Ram|3500	2014-2018	cars	Regular Gasoline V-8	stellantis:ram57hd|stellantis:hemi64hd	Cars.com labels both HEMIs 'Regular Gasoline V-8' (2014: 'Regular Unleaded V-8'). Its spec pages give the Tradesman the 5.7L, but the table does not say which engine each other style has, so the row is shown under both.
 stellantis|Ram|3500	2014-2018	cars	Regular Unleaded V-8	stellantis:ram57hd|stellantis:hemi64hd	Cars.com labels both HEMIs 'Regular Gasoline V-8' (2014: 'Regular Unleaded V-8'). Its spec pages give the Tradesman the 5.7L, but the table does not say which engine each other style has, so the row is shown under both.
-hyundai|Hyundai|Santa Cruz	2022-2023	cars	Regular Gasoline I-4	hyundai:g25	Sources differ: Cars.com's 2022 and 2023 tables give the non-turbo 2.5 5,000 lb, but its 2024–2026 tables give it 3,500 lb, and the review on its 2022 page says front-drive versions tow 3,500 lb.
+hyundai|Hyundai|Santa Cruz	2022-2023	cars	Regular Gasoline I-4	hyundai:g25	Sources differ: Cars.com's 2022 and 2023 tables give the non-turbo 2.5 5,000 lb; Hyundai's owner's manual for the year (the Hyundai source in this list) rates it 3,500 lb, as KBB's 2022 table and Cars.com's own 2024–26 tables do.
 hyundai|Hyundai|Santa Cruz	2024-2026	cars	Regular Gasoline I-4	hyundai:g25	
 hyundai|Hyundai|Santa Cruz	2022-2026	cars	Intercooled Turbo Regular Gasoline I-4	hyundai:g25	
 honda|Honda|Ridgeline	2014-2026	cars	Regular Gasoline V-6	honda:j35	
@@ -181,3 +181,5 @@ toyota|Toyota|Tacoma	2014-2015	cars	Regular Gasoline V-6	toyota:1gr
 toyota|Toyota|Tacoma	2016-2023	cars	Regular Gasoline I-4	toyota:2tr	
 toyota|Toyota|Tacoma	2016-2023	cars	Regular Gasoline V-6	toyota:gr	
 toyota|Toyota|Tacoma	2024-2026	cars	Intercooled Turbo Regular Gasoline I-4	toyota:t24	Cars.com lists only the non-hybrid i-FORCE 2.4L turbo styles; the i-FORCE MAX hybrid (TRD Pro, Trailhunter, i-FORCE MAX trims) isn't in its table.
+hyundai|Hyundai|Santa Cruz	2022-2026	research	Smartstream G2.5 GDI	hyundai:g25	
+hyundai|Hyundai|Santa Cruz	2022-2026	research	Smartstream G2.5 T-GDI	hyundai:g25	
