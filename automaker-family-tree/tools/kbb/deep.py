@@ -1,0 +1,130 @@
+# deep(): adds trims, equipment, towing, missing ratings and "sources differ" notes to vehicles the atlas already had
+import json,re
+import core,auto as A
+from auto import *
+PWX={}
+for r in json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v225/pw.json')): PWX.setdefault(r[0],[]).append(r)
+ENM,OLDDIFF=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v225/en.json'));OLDDIFF=set(OLDDIFF)
+OLDX={'ford/bronco-sport/2021':['Base','Big Bend','Outer Banks'],'ford/edge/2011':['SE','SEL','Limited'],'ford/fusion/2006':['SE','SEL'],
+'chevrolet/trailblazer/2006':['LS','LS (extended)','LT','LT (extended)'],'chevrolet/impala/2006':['LS','LT'],'chevrolet/impala/2000':['Base'],'chevrolet/equinox/2018':['L','LS','LT','Premier'],
+'gmc/acadia/2017':['SL','SLE-1','SLE-2','SLT-1'],'gmc/acadia/2020':['SL','SLE','SLT'],'jeep/cherokee/2017':['Sport','Latitude','75th Anniversary','Limited'],'jeep/compass/2017':['Sport','Latitude','High Altitude Edition'],
+'jeep/cherokee/1996':['Country','Sport'],'jeep/cherokee/1999':['Sport','Classic','Limited'],'lincoln/nautilus/2019':['Base','Select','Reserve'],'mitsubishi/outlander/2019':['ES','SE','LE','SEL'],'hyundai/tucson/2019':['SE','Value'],
+'kia/sorento/2021':['LX','S'],'subaru/outback/2015':['2.5i','2.5i Premium','2.5i Limited'],'volvo/xc60/2022':['B5 Momentum','B5 R-Design','B5 Inscription'],'volkswagen/touareg/2011':['VR6','VR6 Lux','VR6 Executive'],
+'honda/accord/2018':['LX','Sport','EX','EX-L','Touring'],'honda/accord/1998':['DX'],'honda/civic/2012':['Natural Gas'],'honda/civic/2016':['LX','EX'],'honda/cr-v/2017':['LX'],'toyota/camry/2007':['CE','LE','SE','XLE'],
+'chevrolet/traverse/2018':['L','LS','LT','Premier','High Country'],'dodge/grand-caravan/2008':['SXT']}
+LOG=[];SEENDEEP=[]
+def lab(e):
+    """'4-Cyl, EcoBoost, Turbo, 2.0 Liter' -> '2.0L EcoBoost turbo four'"""
+    if not e: return ''
+    d=re.search(r'(\d\.\d)',e);d=d[1]+'L ' if d else ''
+    n='four' if '4-Cyl' in e else 'three' if '3-Cyl' in e else 'five' if '5-Cyl' in e else 'V6' if 'V6' in e else 'V8' if 'V8' in e else 'V10' if 'V10' in e else 'boxer six' if 'H6' in e else 'six' if '6-Cyl' in e else ''
+    q=[]
+    if re.search('EcoBoost',e): q.append('EcoBoost')
+    if re.search('Diesel|Dsl',e): q.append('turbo-diesel')
+    elif re.search(r'T(win|T)\b.*?T(ur|r)b|, TT\b|Twin',e): q.append('twin-turbo')
+    elif re.search(r'Turbo|Trb|\d\.\d ?T\b',e): q.append('turbo')
+    if re.search('S(u)?pr?c?h?a?r?ge?d|Sprchgd',e): q.append('supercharged')
+    if re.search('Hybrid',e): q.append('hybrid')
+    if 'eAssist' in e: q.append('eAssist')
+    if 'NGV' in e: q.append('natural-gas')
+    s=(d+' '.join(q+[n])).strip()
+    return s if n else ('electric motor' if 'lectric' in e else s)
+def deep(key,slugs,new=(),eras=(),skip=None,strip=None,skipy=(),drop=(),force={},wag=True,notow=(),trimsub=None,old={}):
+    if isinstance(slugs,str): slugs=[slugs]
+    core.cur=dict(key=key,kbb=slugs[0],wiki=None);SEENDEEP.append(key)
+    m=key.split('|')[2];strip=strip or [m];R=PWX.get(key,[]);assert R,key
+    P={};pages=set();NEWR={};DF={}
+    for sl in slugs:
+        for k,v in KD.items():
+            s,y=k.rsplit('/',1);y=int(y)
+            if s!=sl or y in skipy: continue
+            pages.add(y)
+            for c in v['cols']:
+                hp,tq=num(c['hp']),num(c['tq'])
+                if not hp or (skip and re.search(skip,'%s h%d y%d'%(c['e'],hp,y))): continue
+                if v.get('old'):
+                    tl=OLDX.get(k) or old.get(y,v['names'] if len({(r[1],r[4]) for r in R if r[2]<=y<=r[3]})<=1 and not old.get(y) else [])
+                    names=[t if k in OLDX else clean(t,strip) for t in tl if t and t!='See Details' and not re.match(r'^(Sport Utility|Sedan|Coupe|Hatchback|Minivan|Convertible|Wagon|Pickup) ?\w*$',t)]
+                else: names=[clean(c['t'] or '',strip)] if c['t'] else []
+                names=[n for n in names if n not in drop]
+                if not wag: names=[re.sub(r' (Wagon|Convertible)$','',t) for t in names]
+                if trimsub: names=[trimsub(t) for t in names]
+                L=lab(c['e'])
+                # rating check
+                rs=[r for r in R if r[2]<=y<=r[3]]
+                same=[r for r in rs if r[4]==hp]
+                eid=None
+                if same:
+                    eid=same[0][1]
+                    if tq and all(r[5] and abs(r[5]-tq)>2 for r in same) and 'ybrid' not in c['e']: DF.setdefault((eid,same[0][2],hp),{}).setdefault((hp,tq),set()).add(y)
+                else:
+                    n=[q for q in new if re.search(q[2],'%s h%d'%(c['e'],hp)) and (len(q)<4 or q[3][0]<=y<=q[3][1])]
+                    d=re.search(r'\d\.\d',c['e'] or '')
+                    HY=re.compile(r':(ths|hy|ehev|vep4phev|t8)')
+                    cand=[r for r in rs if bool(HY.search(r[1]))==('ybrid' in (c['e'] or '')) and (abs(r[4]-hp)<=.055*hp) and (d and d[0] in (r[6] or '')+' '+ENM.get(r[1],''))]
+                    if (y,hp) in force: cand=[r for r in rs if r[1]==force[(y,hp)]]
+                    if cand:
+                        r=min(cand,key=lambda r:abs(r[4]-hp));eid=r[1];DF.setdefault((r[1],r[2],r[4]),{}).setdefault((hp,tq),set()).add(y)
+                    elif n:
+                        eid=n[0][0];L=n[0][1];NEWR.setdefault((eid,n[0][1],hp,tq),{}).setdefault(y,([],sl))[0].extend(names)
+                    else: LOG.append('MISS %s %d %d/%d %s'%(key,y,hp,tq,c['e']))
+                if L:
+                    for t in names or []: P.setdefault(y,[]).append((eid or '',L,hp,tq,t,num(c['tow']),sl))
+                    if not names: P.setdefault(y,[]).append((eid or '',L,hp,tq,None,num(c['tow']),sl))
+    ys=sorted(pages)
+    def era(y):
+        for a,b in eras:
+            if a<=y<=b: return a,b
+        return y,y
+    for (eid,lb,hp,tq),d in NEWR.items():
+        out=[]
+        for y in sorted(d):
+            a,b=era(y);i=ys.index(y);prv=[p for p in ys[:i] if p>=a];nx=[p for p in ys[i+1:] if p<=b]
+            y1=y if prv else a
+            y2=(nx[0]-1 if nx[0] in d else y) if nx else b
+            ts=list(dict.fromkeys(d[y][0]))
+            # never run over an existing row for the same engine
+            for r in R:
+                if r[1]==eid:
+                    if r[2]>y and r[2]<=y2: y2=r[2]-1
+                    if r[3]<y and r[3]>=y1: y1=r[3]+1
+            if out and out[-1][2]==ts and out[-1][1]==y1-1: out[-1][1]=y2;out[-1][3].append(y)
+            else: out.append([y1,y2,ts,[y],d[y][1]])
+        for y1,y2,ts,pg,sl in out: row(eid,y1,y2,hp,tq,' / '.join(ts) if ts else m,lb,pg,slug=sl)
+    for (eid,y1,h),q in DF.items():
+        k='%s|%s|%d|%d'%(eid,m,y1,h)
+        if any(o.startswith(eid+'|') and m.startswith(o.split('|')[1]) and o.endswith('|%d|%d'%(y1,h)) for o in OLDDIFF): continue
+        a=[r for r in R if r[1]==eid and r[2]==y1 and r[4]==h][0]
+        if all(abs(hh-h)<2 and (not a[5] or not tt or abs(tt-a[5])<4) for hh,tt in q): continue
+        DIFF[k]="The figure shown is %d hp%s. KBB's spec tables print %s."%(h,' / %d lb-ft'%a[5] if a[5] else '','; '.join('%d hp%s for %s'%(hh,' / %d lb-ft'%tt if tt else '',rng(yy)) for (hh,tt),yy in q.items()))
+    # towing
+    T={}
+    for y in sorted(P):
+        if y in notow: continue
+        g={}
+        for r in P[y]:
+            if r[5] and r[5]<=7800: g.setdefault(r[5],[]).append(r)
+        if not g: continue
+        parts=[]
+        for t,rs in sorted(g.items(),reverse=True):
+            labs={r[1] for r in rs};other={r[1] for tt,q in g.items() if tt!=t for r in q}
+            if len(g)==1 and len(rs)==len(P[y]): parts.append('{:,} lb'.format(t))
+            elif not labs&other: parts.append('{:,} lb with the {}'.format(t,' or '.join(sorted(labs))))
+            else:
+                tn=list(dict.fromkeys(r[4] for r in rs if r[4]));on=[r[4] or '' for tt,q in g.items() if tt!=t for r in q]
+                tok=[k for k in ('4Motion','4MOTION','SH-AWD','AWD') if len(tn)>3 and all(k in n for n in tn) and not any(k in n for n in on)]
+                if tok: parts.append('{:,} lb for the {} trims'.format(t,tok[0]));continue
+                if len(tn)>5: tn=list(dict.fromkeys(re.sub(r'(?<=.) (w/.*|\(.*)$','',n) for n in tn))
+                parts.append('{:,} lb for the {}'.format(t,', '.join(tn[:8])) if tn else '{:,} lb'.format(t))
+        T[y]=('; '.join(parts),P[y][0][6])
+    out=[]
+    for y in sorted(T):
+        tx,sl=T[y]
+        if out and out[-1][2]==tx and era(out[-1][1])==era(y)!=(y,y): out[-1][1]=y;continue
+        out.append([y,y,tx,sl])
+    for q in out: NOTES.setdefault(key,[]).append([q[0],q[1],'Towing: '+q[2]+' (KBB spec table).',core._key(kurl(q[0],q[3]))])
+    first={}
+    for y in sorted(P):
+        for r in P[y]:
+            if r[4]: first.setdefault(r[4],[]).append((y,r))
+    if first: A.AT[key]=first;A.ASTRIP[key]=(strip,slugs,wag,trimsub)
