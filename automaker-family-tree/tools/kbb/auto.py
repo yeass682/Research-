@@ -4,9 +4,35 @@ import core
 from core import *
 KD=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v225/kbb.json'))
 FE=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v225/feat.json'))
+CABS=r'(crew-cab|quad-cab|double-cab|extended-cab|xtracab|king-cab|access-cab|crewmax|supercrew|super-cab|cab-plus|spacecab|cargo|passenger|passenger-van|van)'
+TAG={'chevrolet/express-1500-passenger':'1500 Passenger','chevrolet/express-1500-cargo':'1500 Cargo','chevrolet/express-2500-cargo':'2500 Cargo','chevrolet/express-2500-passenger':'2500 Passenger','chevrolet/express-3500-cargo':'3500 Cargo','gmc/savana-1500-cargo':'1500 Cargo','gmc/savana-2500-cargo':'2500 Cargo',
+'ford/e150-cargo':'E-150 Cargo','ford/econoline-e150-cargo':'E-150 Cargo','ford/transit-150-van':'150 Van','ford/transit-250-van':'250 Van','ford/transit-350-passenger-van':'350 Passenger','mercedes-benz/sprinter-2500-cargo':'2500 Cargo','ram/promaster-1500-cargo':'1500 Cargo','ford/transit-connect-passenger':'Passenger'}
+def _pre(sl):
+    m=sl.split('/')[1];a=[m]
+    q=m
+    while re.search('-'+CABS+'$',q): q=re.sub('-'+CABS+'$','',q);a.append(q)
+    return [re.compile('^'+re.escape(x).replace(r'\-','[ -]?')+r'(?= |$)',re.I) for x in a]
+def fixname(t,sl):
+    if not t or t=='See Details': return t
+    o=t
+    for r in _pre(sl):
+        if r.match(t): t=r.sub('',t,1).strip();break
+    t=re.sub(r'^(Crew Cab|Quad Cab|Double Cab|CrewMax) ','',t)
+    t=re.sub(r' \((\d{4})\.5\)',r'',t)
+    if sl in TAG:
+        q=re.sub(r'( ?\bVan)?( \dD)?$','',t);q=re.sub(r' ?w/ ?(RWB|LWB|\d+" WB)','',q)
+        t=(TAG[sl]+' '+q).strip()
+    return t or 'Sport Utility'
+SPLIT=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v226/newslugs.json'))
+for _k,_v in KD.items():
+    _s=_k.rsplit('/',1)[0]
+    if _s not in SPLIT: continue
+    _v['names']=[fixname(t,_s) for t in _v['names']]
+    for c in _v['cols']:
+        if c['t'] and c['t']!='ALL': c['t']=fixname(c['t'],_s)
 def num(x):
     m=re.match(r'([\d,]+)',x or '');return int(m[1].replace(',','')) if m else 0
-BODY=r'(Sport Utility Pickup|Sport Utility|SUV|Sedan|Coupe|Hatchback Coupe|Hatchback|Minivan|Minvan|Van|Pickup|Wagon|Convertible|Spyder Convertible)( \dD)?( \d( 1/2)? ?ft)?$'
+BODY=r'(Sport Utility Pickup|Sport Utility Pick|Pick|Sport Utility|SUV|Sedan|Coupe|Hatchback Coupe|Hatchback|Minivan|Minvan|Van|Pickup|Wagon|Convertible|Spyder Convertible)( \dD)?( \d( \d/\d)? ?ft)?$'
 def clean(n,strip):
     n=n.strip();b=''
     n=re.sub(r'\s+',' ',n)
@@ -23,6 +49,7 @@ def auto(key,slugs,wiki,about,engines,eras,note=None,gens=None,ident=None,strip=
     if isinstance(slugs,str): slugs=[slugs]
     veh(key,slugs[0],wiki,about,note,gens,ident)
     m=key.split('|')[2]; strip=strip or [m]
+    LST=[]
     P={}  # year -> list of (eid,etxt,hp,tq,trim,tow,slug)
     for sl in slugs:
         for k,v in KD.items():
@@ -43,6 +70,13 @@ def auto(key,slugs,wiki,about,engines,eras,note=None,gens=None,ident=None,strip=
                     elif isinstance(tl,str): tl=[tl]
                     names=[('' if re.match(r'^(Sport Utility|Sedan|Coupe|Hatchback|Minivan|Convertible|Wagon|Pickup) ?\w*$',t) else t) if t!='See Details' else None for t in tl]
                     names=[clean(t,strip) for t in names if t is not None]
+                    if y in old: #LISTED: names on the page whose engine it does not say
+                        for t in v['names']:
+                            if not t or t=='See Details' or re.match(r'^(Sport Utility|Sedan|Coupe|Hatchback|Minivan|Convertible|Wagon|Pickup|Van) ?\w*$',t): continue
+                            t=clean(t,strip)
+                            if not wag: t=re.sub(r' (Wagon|Convertible)$','',t)
+                            if trimsub: t=trimsub(t)
+                            if t and t not in names and t not in drop and t!='Base' and t!=m: LST.append((y,('','',0,0,t,0,sl)))
                 else: names=[clean(c['t'] or '',strip)]
                 for t in names:
                     if not wag: t=re.sub(r' (Wagon|Convertible)$','',t)
@@ -106,6 +140,8 @@ def auto(key,slugs,wiki,about,engines,eras,note=None,gens=None,ident=None,strip=
     first={}
     for y in ys:
         for r in P[y]: first.setdefault(r[4],[]).append((y,r))
+    for y,r in LST:
+        if r[4] not in first or first[r[4]][0][1][2]==0: first.setdefault(r[4],[]).append((y,r))
     AT[key]={t:v for t,v in first.items()};ASTRIP[key]=(strip,slugs,wag,trimsub)
     core.cur['P']=P
 AT={};ASTRIP={}
@@ -129,6 +165,9 @@ def finish_trims():
                 q=mt[0]
                 if eq and 'eq' not in q: q['eq'],q['es']=eq
                 continue
+            if all(r[2]==0 for _,r in v):
+                yy=sorted({y for y,_ in v});TRIMS.setdefault(key,[]).append({'t':t,'y':[yy[0],yy[-1]],'d':"On KBB's %s trim list."%rng(yy),'s':core._key(kurl(yy[0],sl))});n+=1;continue
+            v=[q for q in v if q[1][2]]
             # engine phrase
             by={}
             for y,r in v: by.setdefault((short(r[1]),r[2]),[]).append(y)

@@ -11,6 +11,9 @@ for f in sorted(glob.glob('pages/kbb*specs*')):
         o=re.search(r'\n(\d{4}) [^\n]+ (?:Price, Value|Price, Cost|Depreciation|Prices)',t[:3000])
         cr=re.search(r'\nUsed (\d{4}) |\n(\d{4}) [^\n]*Overview',t)
         yy=int((o.group(1) if o else 0) or 0)
+        if not yy:
+            o=re.search(r'\n(?:Used )?(\d{4}) [^\n]+? Price, (?:Reviews|Cost-to-Own)',t[:1500]);hd=re.findall(r'\nUsed (\d{4}) |\n(\d{4}) [A-Z][^\n]{3,60}\n',t[1500:])
+            if o and hd and all(int(p or q)==int(o.group(1)) for p,q in hd[:2]): yy=int(o.group(1))
         g=lambda k:(re.search(r'\|\s*\|\s*'+k+r'\s*\|\s*([^|\n]*?)\s*\|',t) or [0,''])[1]
         st=list(dict.fromkeys(re.findall(r'\|  \| \[([^\]]+)\]\(/',t)))
         if yy!=y or not g('Horsepower'): bad.append((slug,y,yy,g('Horsepower')));continue
