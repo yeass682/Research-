@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wrist and hand</title>
+<meta name="claude:search" content="Interactive 3D model of the right wrist and fingers for beginners, made for iPhone. Turn it by touch, tap any bone, ligament, tendon or muscle to read about it in plain words, filter which parts are shown, and watch how the wrist and fingers move.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a2427">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" data-mode="explore">
+  <canvas id="gl" role="img" aria-label="3D model of a right wrist and hand. Use the Find button for a list of every part."></canvas>
+  <div id="names" aria-hidden="true"></div>
+
+  <header>
+    <h1>Wrist and hand</h1>
+    <button id="findBtn" class="round">Find</button>
+    <button id="helpBtn" class="round">About</button>
+  </header>
+
+  <nav id="views" aria-label="Turn the model">
+    <button data-view="palm">Palm</button>
+    <button data-view="back">Back</button>
+    <button data-view="thumb">Thumb side</button>
+    <button data-view="little">Little side</button>
+  </nav>
+  <div id="tools">
+    <button id="namesBtn" aria-pressed="false">Names</button>
+    <button id="resetBtn">Reset</button>
+  </div>
+  <button id="banner" hidden></button>
+
+  <div id="hint" hidden>
+    <p><b>Drag</b> to turn. <b>Pinch</b> to zoom. <b>Tap</b> any part to see what it does.</p>
+    <button id="hintOk">Got it</button>
+  </div>
+
+  <section id="dock">
+    <div id="tabs" role="group" aria-label="What to do">
+      <button data-mode="explore" aria-pressed="true">Look at parts</button>
+      <button data-mode="move" aria-pressed="false">See it move</button>
+    </div>
+    <div id="explore">
+      <div id="presets" class="rail" role="group" aria-label="Quick picks"></div>
+      <div id="layers" role="group" aria-label="Show or hide"></div>
+    </div>
+    <div id="move" hidden>
+      <div id="moves" class="rail" role="group" aria-label="Pick a movement"></div>
+      <p id="say"><span></span> <button id="moreBtn" aria-expanded="false">More</button></p>
+      <div id="moreMove" hidden></div>
+      <div id="player">
+        <button id="play" aria-label="Play"></button>
+        <input id="amount" type="range" min="0" max="1000" value="0" aria-label="How far">
+        <output id="deg"></output>
+      </div>
+      <div id="team" class="rail" role="group" aria-label="Parts at work"></div>
+    </div>
+  </section>
+
+  <section id="info" class="sheet" aria-labelledby="iName" hidden>
+    <div class="grab" aria-hidden="true"></div>
+    <button class="close" aria-label="Close">Close</button>
+    <div class="scroll">
+      <h2 id="iName" tabindex="-1"></h2>
+      <p id="iMed"></p>
+      <p id="iBranch" hidden></p>
+      <p id="iWhat"></p>
+      <p id="iDoes"></p>
+      <div id="iActs"></div>
+      <dl id="iMore"></dl>
+      <p id="iBuilt" class="small" hidden></p>
+      <p id="iSrc" class="small"></p>
+    </div>
+  </section>
+
+  <section id="find" class="sheet tall" aria-labelledby="fTitle" hidden>
+    <div class="grab" aria-hidden="true"></div>
+    <button class="close" aria-label="Close">Close</button>
+    <h2 id="fTitle" tabindex="-1">Find and filter</h2>
+    <div class="scroll">
+      <input id="q" type="search" placeholder="Try &ldquo;thumb&rdquo; or &ldquo;lunate&rdquo;" aria-label="Search parts" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div id="filters">
+        <h3 id="fw">Where</h3><div id="region" class="seg" role="group" aria-labelledby="fw"></div>
+        <h3 id="fs">Which side</h3><div id="side" class="seg" role="group" aria-labelledby="fs"></div>
+        <button id="clear" class="plain">Show everything again</button>
+      </div>
+      <div id="list"></div>
+    </div>
+  </section>
+
+  <section id="about" class="sheet tall" aria-labelledby="aTitle" hidden>
+    <div class="grab" aria-hidden="true"></div>
+    <button class="close" aria-label="Close">Close</button>
+    <h2 id="aTitle" tabindex="-1">About this model</h2>
+    <div class="scroll" id="aBody"></div>
+  </section>
+
+  <div id="load">
+    <p>Loading the hand</p>
+    <div id="bar"><i></i></div>
+    <p id="loadNote">27 bones, and the straps, cords and muscles that move them.</p>
+  </div>
+  <p id="live" class="sr" aria-live="polite"></p>
+</div>
+<script src="pose.js"></script>
+<script src="gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
