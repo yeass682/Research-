@@ -1,7 +1,7 @@
 """Turn the merged atlas into the web model.
-usage: 3_build.py DATA_DIR WEB_DIR   reads zb.pkl + WEB_DIR/anatomy.json, writes model.bin + model.json
+usage: 3_build.py DATA_DIR WEB_DIR   reads zb.pkl + WEB_DIR/anatomy.json, writes model-data.json (vertex data as base64, so any web host serves it) + model.json
 Units: cm. Origin: centre of the capitate head (the wrist's pivot, Youm 1978). +Y to fingertips, +Z out of the palm, +X to the thumb."""
-import pickle,json,sys,re,numpy as np,trimesh,mapbox_earcut as earcut,fast_simplification
+import base64,pickle,json,sys,re,numpy as np,trimesh,mapbox_earcut as earcut,fast_simplification
 from scipy.spatial import cKDTree,ConvexHull
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
@@ -325,7 +325,7 @@ for o in out:
     assert np.isfinite(v).all() and np.isfinite(o['n']).all(),o['id']
     pos=np.c_[np.round(v*S),np.clip(np.round(o['g']*S),0,32767)].astype(np.int16);nr=np.c_[np.round(o['n']*127),np.round(np.clip(o['ao'],0,1)*127)].astype(np.int8);fb=np.c_[np.round(o['fd']*127),np.round(np.clip(o['bulge'],0,1)*127)].astype(np.int8)
     idx.append(dict(id=o['id'],layer=o['layer'],n=N,t=len(o['t']),pos=add(pos),nrm=add(nr),fib=add(fb),si=add(top.astype(np.uint8)),sw=add(q.astype(np.uint8)),ix=add(o['t'].astype(np.uint16)),c=np.round(v.mean(0),2).tolist(),lo=np.round(v.min(0),2).tolist(),hi=np.round(v.max(0),2).tolist()))
-open(f'{W}/model.bin','wb').write(buf);js=lambda x:np.round(x,4).tolist() if isinstance(x,np.ndarray) else round(float(x),2)
+json.dump(base64.b64encode(buf).decode(),open(f'{W}/model-data.json','w'));js=lambda x:np.round(x,4).tolist() if isinstance(x,np.ndarray) else round(float(x),2)
 rig['joints']={k:{a:js(b) for a,b in j.items()} for k,j in rig['joints'].items()};rig['restWrist']=round(float(ax_deg),1)
 json.dump(dict(scale=1/S,rig=rig,meshes=idx,bytes=len(buf)),open(f'{W}/model.json','w'),separators=(',',':'))
 tot=lambda L:(sum(i['n'] for i in idx if i['layer']==L),sum(i['t'] for i in idx if i['layer']==L))

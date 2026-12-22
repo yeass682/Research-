@@ -10,12 +10,16 @@
   try {
     const json = f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
     [A, model] = await Promise.all([json('anatomy.json'), json('model.json')]);
-    const r = await fetch('model.bin'); if (!r.ok) throw new Error('model.bin');
+    const r = await fetch('model-data.json'); if (!r.ok) throw new Error('model-data.json');
+    const size = Math.ceil(model.bytes / 3) * 4 + 2, text = new Uint8Array(size); let n = 0;
     if (r.body && r.body.getReader) {
-      const out = new Uint8Array(model.bytes), rd = r.body.getReader(); let n = 0;
-      for (;;) { const { done, value } = await rd.read(); if (done) break; out.set(value, n); n += value.length; $('#bar i').style.transform = `scaleX(${n / model.bytes})`; }
-      bin = out.buffer;
-    } else bin = await r.arrayBuffer();
+      const rd = r.body.getReader();
+      for (;;) { const { done, value } = await rd.read(); if (done) break; text.set(value, n); n += value.length; $('#bar i').style.transform = `scaleX(${n / size})`; }
+    } else { const a = new Uint8Array(await r.arrayBuffer()); text.set(a); n = a.length; }
+    if (n !== size) throw new Error('incomplete');
+    const code = new Uint8Array(128), out = new Uint8Array(model.bytes); [...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'].forEach((c, i) => { code[c.charCodeAt(0)] = i; });
+    for (let i = 1, o = 0; i < size - 1; i += 4) { const v = code[text[i]] << 18 | code[text[i + 1]] << 12 | code[text[i + 2]] << 6 | code[text[i + 3]]; out[o++] = v >> 16; if (o < out.length) out[o++] = v >> 8; if (o < out.length) out[o++] = v; }
+    bin = out.buffer;
   } catch (e) { return fail('Check your connection, then open the page again.'); }
   let R; try { R = new HandGL(canvas); R.load(bin, model.meshes); } catch (e) { return fail('This browser can\u2019t draw 3D. On iPhone, update to iOS 15 or later.'); }
   const rig = model.rig, meshes = model.meshes;

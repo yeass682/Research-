@@ -25,7 +25,7 @@ Check it: `node tests/check.js`
 ## Sources and licence
 Facts: listed with links in `web/anatomy.json` and on the page under About.
 
-Shapes (`web/model.bin`, `web/model.json`) are adapted from:
+Shapes (`web/model-data.json`, `web/model.json`) are adapted from:
 - Z-Anatomy, the libre 3D atlas of anatomy, CC BY-SA 4.0, https://www.z-anatomy.com
 - BodyParts3D, © The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan, https://lifesciencedb.jp/bp3d/
 

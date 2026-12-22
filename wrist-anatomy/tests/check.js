@@ -3,7 +3,7 @@
 // 3 muscles: every wrist mover gets shorter in the movements it is listed for. 4 brakes: every ligament listed as a brake gets longer in that movement.
 // 5 joints: neighbouring bones stay close and do not sink into each other.
 const fs = require('fs'), path = require('path'), W = path.join(__dirname, '../web'), J = f => JSON.parse(fs.readFileSync(path.join(W, f)));
-const A = J('anatomy.json'), M = J('model.json'), b = fs.readFileSync(path.join(W, 'model.bin')), { Pose } = require(path.join(W, 'pose.js')), rig = M.rig; let bad = 0, n = 0;
+const A = J('anatomy.json'), M = J('model.json'), b = Buffer.from(J('model-data.json'), 'base64'), { Pose } = require(path.join(W, 'pose.js')), rig = M.rig; let bad = 0, n = 0;
 const ok = (c, t) => { n++; if (!c) { bad++; } console.log((c ? 'ok    ' : 'FAIL  ') + t); };
 const mesh = id => { const m = M.meshes.find(x => x.id === id); if (!m) return null; const v = [], g = [], w = []; for (let i = 0; i < m.n; i++) { const o = m.pos + i * 8; v.push([0, 2, 4].map(k => b.readInt16LE(o + k) / 1000)); g.push(b.readInt16LE(o + 6) / 1000); w.push([0, 1, 2, 3].map(k => [b[m.si + i * 4 + k], b[m.sw + i * 4 + k] / 255])); } return { v, g, w }; };
 const at = (mm, i, P) => { let q = [0, 0, 0]; for (const [k, x] of mm.w[i]) if (x) { const p = Pose.apply(P[k], mm.v[i]); q = q.map((y, j) => y + p[j] * x); } return q; };

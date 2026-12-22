@@ -1,11 +1,11 @@
 """Work out joint angles for the hand poses so thumb and fingers really meet. Adds rig.poses to model.json.
 usage: 4_poses.py WEB_DIR
 Finger totals follow published ranges (knuckle ~90, middle joint ~100, end joint ~80); thumb angles are solved so the pads touch."""
-import json,sys,numpy as np
+import base64,json,sys,numpy as np
 from scipy.optimize import minimize
 from scipy.spatial import cKDTree
 from scipy.spatial.transform import Rotation as Ro
-W=sys.argv[1];M=json.load(open(f'{W}/model.json'));b=open(f'{W}/model.bin','rb').read();rig=M['rig'];J=rig['joints'];BN=rig['bones'];P={}
+W=sys.argv[1];M=json.load(open(f'{W}/model.json'));b=base64.b64decode(json.load(open(f'{W}/model-data.json')));rig=M['rig'];J=rig['joints'];BN=rig['bones'];P={}
 for m in M['meshes']:
     if m['layer']!='bone':continue
     v=np.frombuffer(b,np.int16,m['n']*4,m['pos']).reshape(-1,4)[:,:3]*M['scale'];s=np.frombuffer(b,np.uint8,m['n']*4,m['si']).reshape(-1,4)[:,0]
