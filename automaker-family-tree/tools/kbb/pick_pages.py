@@ -1,0 +1,88 @@
+import os,re
+L='''ford/explorer 2002 2006 2011 2013 2016 2018 2020 2023 2025
+ford/escape 2001 2005 2009 2013 2017 2020 2023
+ford/edge 2007 2011 2015 2019 2023
+ford/flex 2009 2013 2018
+ford/bronco-sport 2021 2024
+lincoln/aviator 2003 2020 2023
+lincoln/corsair 2020 2023
+lincoln/nautilus 2019 2021 2024
+chevrolet/traverse 2009 2013 2018 2021 2024
+chevrolet/equinox 2005 2008 2010 2013 2018 2022 2025
+chevrolet/trailblazer 2002 2006 2009 2021 2024
+chevrolet/blazer 2019 2021 2024
+chevrolet/trax 2015 2018 2022 2024
+gmc/acadia 2007 2010 2013 2017 2020 2024
+gmc/terrain 2010 2013 2018 2022 2025
+gmc/envoy 2002 2005 2008
+buick/enclave 2008 2013 2018 2022 2025
+buick/envision 2016 2019 2021 2024
+buick/encore-gx 2020 2024
+cadillac/xt5 2017 2020 2024
+cadillac/xt6 2020 2023
+jeep/cherokee 1996 1999 2014 2017 2019 2022
+jeep/compass 2007 2011 2014 2017 2020 2023
+jeep/renegade 2015 2018 2020 2023
+jeep/grand-cherokee-l 2021 2024
+jeep/wagoneer 2022 2024
+dodge/journey 2009 2011 2015 2019
+dodge/grand-caravan 2005 2008 2011 2015 2019
+toyota/rav4 2001 2004 2006 2009 2013 2016 2019 2022
+toyota/highlander 2001 2004 2008 2011 2014 2017 2020 2023
+toyota/sienna 1998 2001 2004 2006 2011 2015 2017 2021
+toyota/fj-cruiser 2007 2010 2014
+toyota/venza 2009 2013 2021
+toyota/grand-highlander 2024
+lexus/rx 2004 2007 2010 2013 2016 2020 2023
+lexus/gx 2003 2010 2014 2020 2024
+lexus/nx 2015 2018 2022
+honda/pilot 2003 2006 2009 2012 2016 2019 2023
+honda/cr-v 2002 2005 2007 2010 2012 2015 2017 2020 2023
+honda/odyssey 1999 2002 2005 2008 2011 2014 2018 2021
+honda/element 2003 2007 2011
+honda/passport 2019 2022
+honda/hr-v 2016 2019 2023
+acura/mdx 2001 2004 2007 2010 2014 2017 2022
+acura/rdx 2007 2010 2013 2016 2019 2022
+nissan/pathfinder 2001 2005 2008 2013 2017 2022
+nissan/xterra 2000 2002 2005 2009 2015
+nissan/murano 2003 2009 2011 2015 2019
+nissan/rogue 2008 2011 2014 2017 2021 2023
+nissan/armada 2005 2008 2012 2017 2021
+nissan/quest 2004 2007 2011 2015
+infiniti/qx80 2014 2018 2022
+infiniti/qx60 2014 2017 2022
+hyundai/santa-fe 2001 2004 2007 2010 2013 2017 2019 2021 2024
+hyundai/tucson 2005 2010 2014 2016 2019 2022
+hyundai/palisade 2020 2023
+kia/sorento 2003 2007 2011 2014 2016 2019 2021 2024
+kia/sportage 2005 2011 2017 2020 2023
+mazda/cx-9 2007 2010 2013 2016 2019 2022
+mazda/cx-5 2013 2016 2017 2019 2022
+mazda/cx-7 2007 2010
+mazda/tribute 2001 2005 2008
+subaru/forester 2003 2006 2009 2011 2014 2017 2019 2022
+subaru/outback 2005 2010 2013 2015 2018 2020 2023
+subaru/ascent 2019 2023
+volkswagen/atlas 2018 2021 2024
+volkswagen/tiguan 2009 2012 2018 2022
+volkswagen/touareg 2004 2008 2011 2015
+volvo/xc90 2003 2007 2012 2016 2020 2023
+volvo/xc60 2010 2014 2018 2022
+mitsubishi/outlander 2003 2007 2010 2014 2019 2022
+mitsubishi/outlander-sport 2011 2016 2020
+ford/fusion 2006 2010 2013 2017 2020
+ford/taurus 2004 2008 2010 2013 2018
+chevrolet/malibu 2004 2008 2013 2016 2022
+chevrolet/impala 2000 2006 2010 2014 2019
+toyota/camry 2002 2007 2012 2018 2023
+honda/accord 1998 2003 2008 2013 2018 2023
+honda/civic 2001 2006 2012 2016 2022
+nissan/altima 2002 2007 2013 2019 2023'''
+U=[]
+for l in L.split('\n'):
+    p=l.split();
+    for y in p[1:]:
+        if not os.path.exists('pages/kbb.com_%s_%s_specs_.txt'%(p[0].replace('/','_'),y)): U.append('https://www.kbb.com/%s/%s/specs/'%(p[0],y))
+print(len(U));n=16
+for i in range(n): open('r3/%d.txt'%i,'w').write(' '.join(U[i::n]))
