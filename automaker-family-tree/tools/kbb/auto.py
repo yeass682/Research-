@@ -23,7 +23,7 @@ def fixname(t,sl):
         q=re.sub(r'( ?\bVan)?( \dD)?$','',t);q=re.sub(r' ?w/ ?(RWB|LWB|\d+" WB)','',q)
         t=(TAG[sl]+' '+q).strip()
     return t or 'Sport Utility'
-SPLIT=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v228/newslugs.json'))
+SPLIT=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v229/newslugs.json'))
 for _k,_v in KD.items():
     _s=_k.rsplit('/',1)[0]
     if _s not in SPLIT: continue
