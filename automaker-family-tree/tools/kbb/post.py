@@ -1,6 +1,6 @@
-# v230: tidy the trim names found on KBB pages, drop bed names and names the atlas already has
+# v231: tidy the trim names found on KBB pages, drop bed names and names the atlas already has
 import re,json,core,deep
-S='/tmp/claude-0/s/476234644542/scratchpad/v230/'
+S='/tmp/claude-0/s/476234644542/scratchpad/v231/'
 BT={k:[t for t in v] for k,v in json.load(open(S+'btrims.json')).items()}
 SUBS=[(r'^All New ',''),(r' \(JK\)$',''),(r'"Sport"','Sport'),(r'^(2|4) Door ',''),(r'^Unlimited (4xe )?',r'\1'),(r'^4xe (\w.*) 4xe$',r'\1 4xe'),('TrailHawk','Trailhawk'),('Prem Lux Platinum','Premium Luxury Platinum'),('AT4-X','AT4X'),('SRT8 Superbee','SRT8 Super Bee'),(r'^All New ','')]
 def nz(t):
