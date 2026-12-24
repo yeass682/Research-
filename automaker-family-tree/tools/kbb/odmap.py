@@ -2,15 +2,15 @@
 import json,re,collections,sys
 S='/tmp/claude-0/s/476234644542/scratchpad/'
 import od
-D=json.load(open(S+'v232/pw_base.json'));D=json.loads(D) if isinstance(D,str) else D;R=D['rows']
+D=json.load(open(S+'v233/pw1.json'));D=json.loads(D) if isinstance(D,str) else D;R=D['rows']
 G='gm|Chevrolet|';F='ford|Ford|';M='ford|Mercury|';P='stellantis|Plymouth|';DD='stellantis|Dodge|'
 MAP=[('195[5-8]-chevrolet-full',[G+'Bel Air',G+'Impala']),('chevrolet-corvette|corvette',[G+'Corvette']),('19(54|55|56|57|58)-ford-cars',[F+'Fairlane']),('dodge-lancer',[DD+'Lancer']),('19(60|61|64)-plymouth-valiant',[P+'Valiant']),('chrysler',['stellantis|Chrysler|300 letter series','stellantis|Chrysler|New Yorker','stellantis|Chrysler|Newport']),('packard',['independents|Packard|Caribbean','independents|Packard|Clipper']),('hudson',['stellantis|Hudson|Hornet','stellantis|Hudson|Jet','stellantis|Hudson|Wasp']),('chevrolet-mid-size|chevelle',[G+'Chevelle',G+'El Camino']),('chevy-ii|chevrolet-nova',[G+'Chevy II / Nova']),('camaro',[G+'Camaro']),
- ('chevrolet-pickup',[G+'C/K (1960–91)',G+'Suburban']),('gmc-pickup',['gm|GMC|C/K (1960–91)','gm|GMC|Suburban']),('19(59|60)-chevrolet-full',[G+'Impala',G+'El Camino']),('chevrolet-full',[G+'Impala',G+'Bel Air']),
+ ('chevrolet-pickup',[G+'C/K (1960–91)',G+'Suburban']),('gmc-pickup',['gm|GMC|C/K (1960–91)','gm|GMC|Suburban']),('19(59|60)-chevrolet-full',[G+'Impala',G+'El Camino']),('chevrolet-full',[G+'Impala',G+'Bel Air',G+'Caprice']),
  ('ford-mustang',[F+'Mustang']),('ford-fairlane',[F+'Fairlane',F+'Torino',F+'Ranchero']),('(comet|montego)-cyclone',[M+'Cyclone',M+'Comet']),('cougar',[M+'Cougar']),('ford-full-size|1959-ford-cars',[F+'Galaxie']),
  ('thunderbird',[F+'Thunderbird']),('falcon',[F+'Falcon',F+'Ranchero']),('bronco',[F+'Bronco']),('pontiac-mid',['gm|Pontiac|GTO','gm|Pontiac|Tempest / LeMans']),('firebird',['gm|Pontiac|Firebird']),
  ('oldsmobile-mid',['gm|Oldsmobile|4-4-2','gm|Oldsmobile|Cutlass']),('toronado',['gm|Oldsmobile|Toronado']),('buick-mid',['gm|Buick|Gran Sport','gm|Buick|Skylark']),
  ('dodge-mid',[DD+'Charger',DD+'Coronet R/T',DD+'Super Bee',DD+'Charger Daytona']),('dodge-challenger',[DD+'Challenger']),('dodge-dart',[DD+'Dart (classic A-body)',DD+'Demon']),
- ('plymouth-mid',[P+'Satellite',P+'Road Runner',P+'GTX',P+'Superbird']),('barracuda',[P+'Barracuda']),('valiant-duster',[P+'Duster']),('chrysler-(cars-)?fact',['stellantis|Chrysler|300 letter series','stellantis|Chrysler|New Yorker']),
+ ('plymouth-mid',[P+'Satellite',P+'Road Runner',P+'GTX',P+'Superbird']),('barracuda',[P+'Barracuda']),('valiant-duster',[P+'Duster',P+'Valiant']),('chrysler-(cars-)?fact',['stellantis|Chrysler|300 letter series','stellantis|Chrysler|New Yorker']),
  ('amc-javelin',['stellantis|AMC|Javelin']),('amc-amx',['stellantis|AMC|AMX']),('amc-rebel',['stellantis|AMC|Rebel']),('hudson',['stellantis|Hudson|Hornet']),('packard',['independents|Packard|Caribbean']),('avanti',['independents|Studebaker|Avanti']),('lark',['independents|Studebaker|Lark'])]
 def cid(r):
     s=r['t']+' '; q=[int(x) for x in re.findall(r'(?<![\d,$.])(\d{3})(?= ?(?:cu|cid|CID|V8|V-8|six|Six|HO|Hi|Turbo|Windsor|Cleveland|Cobra|two|four|2|4|single|dual|Mark|small|big|HEMI|Hemi|Magnum|wedge|Super|Boss|Police|Rocket|Marauder|inline|\(|,|·| ·|$))',s)]
