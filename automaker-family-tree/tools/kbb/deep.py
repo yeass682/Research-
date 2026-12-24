@@ -3,9 +3,10 @@ import json,re
 import core,auto as A
 from auto import *
 PWX={}
-PWX_ALL=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v227/pw.json'))
-for r in json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v227/pw.json')): PWX.setdefault(r[0],[]).append(r)
-ENM,OLDDIFF=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v227/en.json'));OLDDIFF=set(OLDDIFF)
+BEF=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v228/kbb_before.json'));NEWKD={k:v for k,v in KD.items() if k not in BEF}
+PWX_ALL=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v228/pw.json'))
+for r in json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v228/pw.json')): PWX.setdefault(r[0],[]).append(r)
+ENM,OLDDIFF=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v228/en.json'))[:2];OLDDIFF=set(OLDDIFF)
 OLDX={'ford/bronco-sport/2021':['Base','Big Bend','Outer Banks'],'ford/edge/2011':['SE','SEL','Limited'],'ford/fusion/2006':['SE','SEL'],
 'chevrolet/trailblazer/2006':['LS','LS (extended)','LT','LT (extended)'],'chevrolet/impala/2006':['LS','LT'],'chevrolet/impala/2000':['Base'],'chevrolet/equinox/2018':['L','LS','LT','Premier'],
 'gmc/acadia/2017':['SL','SLE-1','SLE-2','SLT-1'],'gmc/acadia/2020':['SL','SLE','SLT'],'jeep/cherokee/2017':['Sport','Latitude','75th Anniversary','Limited'],'jeep/compass/2017':['Sport','Latitude','High Altitude Edition'],
@@ -13,7 +14,7 @@ OLDX={'ford/bronco-sport/2021':['Base','Big Bend','Outer Banks'],'ford/edge/2011
 'kia/sorento/2021':['LX','S'],'subaru/outback/2015':['2.5i','2.5i Premium','2.5i Limited'],'volvo/xc60/2022':['B5 Momentum','B5 R-Design','B5 Inscription'],'volkswagen/touareg/2011':['VR6','VR6 Lux','VR6 Executive'],
 'honda/accord/2018':['LX','Sport','EX','EX-L','Touring'],'honda/accord/1998':['DX'],'honda/civic/2012':['Natural Gas'],'honda/civic/2016':['LX','EX'],'honda/cr-v/2017':['LX'],'toyota/camry/2007':['CE','LE','SE','XLE'],
 'chevrolet/traverse/2018':['L','LS','LT','Premier','High Country'],'dodge/grand-caravan/2008':['SXT']}
-LOG=[];SEENDEEP=[];OVER=[]
+LOG=[];LINK=[];SEENDEEP=[];OVER=[]
 def lab(e):
     """'4-Cyl, EcoBoost, Turbo, 2.0 Liter' -> '2.0L EcoBoost turbo four'"""
     if not e: return ''
@@ -36,7 +37,7 @@ def deep(key,slugs,new=(),eras=(),skip=None,strip=None,skipy=(),drop=(),force={}
     m=key.split('|')[2];strip=strip or [m];R=PWX.get(key,[]);assert R,key
     P={};pages=set();NEWR={};DF={};LISTED={}
     for sl in slugs:
-        for k,v in KD.items():
+        for k,v in NEWKD.items():
             s,y=k.rsplit('/',1);y=int(y)
             if s!=sl or y in skipy: continue
             pages.add(y)
@@ -62,6 +63,12 @@ def deep(key,slugs,new=(),eras=(),skip=None,strip=None,skipy=(),drop=(),force={}
                 # rating check
                 rs=[r for r in R if r[2]<=y<=r[3]]
                 same=[r for r in rs if r[4]==hp]
+                if len({r[1] for r in same})>1:
+                    d_=re.search(r'\d\.\d',c['e'] or '');dz=bool(re.search('Diesel|Dsl',c['e'] or ''))
+                    s2=[r for r in same if d_ and d_[0] in (r[6] or '')+' '+ENM.get(r[1],'')]
+                    if len({r[1] for r in s2})==1: same=s2
+                    elif s2: LOG.append('AMB %s %d %d %s %s'%(key,y,hp,c['e'],sorted({r[1] for r in s2})));same=s2
+                    else: LOG.append('AMB0 %s %d %d %s %s'%(key,y,hp,c['e'],sorted({r[1] for r in same})))
                 eid=None
                 if same:
                     eid=same[0][1]
@@ -77,6 +84,8 @@ def deep(key,slugs,new=(),eras=(),skip=None,strip=None,skipy=(),drop=(),force={}
                     elif n:
                         eid=n[0][0];L=n[0][1] or L;NEWR.setdefault((eid,L,hp,tq),{}).setdefault(y,([],sl))[0].extend(names)
                     else: LOG.append('MISS %s %d %d/%d %s'%(key,y,hp,tq,c['e']))
+                if eid and hp:
+                    for t in names or []: LINK.append((key,y,eid,hp,t,sl))
                 if L:
                     for t in names or []: P.setdefault(y,[]).append((eid or '',L,hp,tq,t,num(c['tow']),sl))
                     if not names: P.setdefault(y,[]).append((eid or '',L,hp,tq,None,num(c['tow']),sl))
