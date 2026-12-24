@@ -27,7 +27,7 @@ def chk(k,kind,lab,txt,sk,ys=()):
 if __name__=='__main__':
     for a in sys.argv[1:]: importlib.import_module(a)
     for k,L in core.TRIMS.items():
-        for t in L: chk(k,'trim',t['t'],t['d'],t['s'],t['y'])
+        for t in L: chk(k,'trim',t['t'],t['d'],t['s'],t.get('y') or ())
     for k,L in core.TERMS.items():
         for t in L: chk(k,'term',t['t'],t['d'],t['s'])
     for k,L in core.NOTES.items():

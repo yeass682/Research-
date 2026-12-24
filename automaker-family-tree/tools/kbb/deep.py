@@ -3,10 +3,10 @@ import json,re
 import core,auto as A
 from auto import *
 PWX={}
-BEF=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v229/kbb_before.json'));NEWKD={k:v for k,v in KD.items() if k not in BEF}
-PWX_ALL=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v229/pw.json'))
-for r in json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v229/pw.json')): PWX.setdefault(r[0],[]).append(r)
-ENM,OLDDIFF=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v229/en.json'))[:2];OLDDIFF=set(OLDDIFF)
+BEF=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v230/kbb_before.json'));NEWKD={k:v for k,v in KD.items() if k not in BEF}
+PWX_ALL=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v230/pw.json'))
+for r in json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v230/pw.json')): PWX.setdefault(r[0],[]).append(r)
+ENM,OLDDIFF=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v230/en.json'))[:2];OLDDIFF=set(OLDDIFF)
 OLDX={'ford/bronco-sport/2021':['Base','Big Bend','Outer Banks'],'ford/edge/2011':['SE','SEL','Limited'],'ford/fusion/2006':['SE','SEL'],
 'chevrolet/trailblazer/2006':['LS','LS (extended)','LT','LT (extended)'],'chevrolet/impala/2006':['LS','LT'],'chevrolet/impala/2000':['Base'],'chevrolet/equinox/2018':['L','LS','LT','Premier'],
 'gmc/acadia/2017':['SL','SLE-1','SLE-2','SLT-1'],'gmc/acadia/2020':['SL','SLE','SLT'],'jeep/cherokee/2017':['Sport','Latitude','75th Anniversary','Limited'],'jeep/compass/2017':['Sport','Latitude','High Altitude Edition'],
@@ -66,6 +66,9 @@ def deep(key,slugs,new=(),eras=(),skip=None,strip=None,skipy=(),drop=(),force={}
                 if len({r[1] for r in same})>1:
                     d_=re.search(r'\d\.\d',c['e'] or '');dz=bool(re.search('Diesel|Dsl',c['e'] or ''))
                     s2=[r for r in same if d_ and d_[0] in (r[6] or '')+' '+ENM.get(r[1],'')]
+                    pk={'gm:l8b':'eAssist' in (c['e'] or ''),'gm:l83':'eAssist' not in (c['e'] or ''),'gm:l84':'DFM' in (c['e'] or ''),'gm:l82':'DFM' not in (c['e'] or ''),'stellantis:ram57etorque':'eTorque' in (c['e'] or ''),'stellantis:hemi57':'eTorque' not in (c['e'] or ''),'gm:gen4':False,'gm:atlas42':False}
+                    s3=[r for r in s2 if pk.get(r[1],True)]
+                    if s3 and len({r[1] for r in s2})>1: s2=s3
                     if len({r[1] for r in s2})==1: same=s2
                     elif s2: LOG.append('AMB %s %d %d %s %s'%(key,y,hp,c['e'],sorted({r[1] for r in s2})));same=s2
                     else: LOG.append('AMB0 %s %d %d %s %s'%(key,y,hp,c['e'],sorted({r[1] for r in same})))
