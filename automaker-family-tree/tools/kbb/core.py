@@ -35,7 +35,7 @@ def row(eid,y1,y2,hp,tq,trims,etxt,ys=None,x='',slug=None,src=None,basis='n'):
         if mids and not x: t+=' Years between are grouped.' if y1 in ys and y2 in ys else ' Other years are grouped from the model\'s documented run.'
     else:
         u=src if src and src!='w' else cur['wiki'];t="Wikipedia's %s article: %d hp%s."%(u.split('/wiki/')[1].replace('_',' ').replace('%C3%A9','é').replace('%C3%A1','á') if '/wiki/' in u else m,hp,' / %d lb-ft'%tq if tq else ' (no torque printed)')
-    note='Checked December 2026 (v231). '+t+(' '+x if x else '')
+    note='Checked December 2026 (v232). '+t+(' '+x if x else '')
     ROWS.setdefault(eid,[]).append([v,y1,y2,hp,tq,trims+' · '+etxt,'',{'source':u,'basis':BASIS[basis],'coverage':'Grouped era','note':note}])
 def _s(src):
     if src in(None,'w'):return _key(cur['wiki'])
