@@ -7,15 +7,18 @@ W='https://en.wikipedia.org/wiki/'
 def _key(url):
     for k,u in SRC.items():
         if u==url:return k
-    k='s230_%d'%(len(SRC)+1);SRC[k]=url;return k
+    k='s231_%d'%(len(SRC)+1);SRC[k]=url;return k
 def eng(gid,eid,name,code,layout,fuel,desc): ENG.append((gid,[eid,name,code,layout,fuel,desc,"",""]))
+def GF(g):
+    if len(g)==3:return list(g)
+    a,b=g[:2];return [str(a) if a==b else '%d–%02d'%(a,b%100) if a//100==b//100 else '%d–%d'%(a,b)]+list(g[2:])
 def veh(key,kbb,wiki=None,about=None,note=None,gens=None,ident=None):
     global cur
     cur=dict(key=key,kbb=kbb,wiki=W+wiki if wiki else None);VEHS.append(key)
     if about:
         a={'s':about}
         if note:a['note']=note
-        if gens:a['g']=[list(g) for g in gens]
+        if gens:a['g']=[GF(g) for g in gens]
         if ident:a['id']=ident
         ABOUT[key]=a;ABW[key]=cur['wiki']
 def kurl(y,slug=None): return 'https://www.kbb.com/%s/%d/specs/'%(slug or cur['kbb'],y)
@@ -32,7 +35,7 @@ def row(eid,y1,y2,hp,tq,trims,etxt,ys=None,x='',slug=None,src=None,basis='n'):
         if mids and not x: t+=' Years between are grouped.' if y1 in ys and y2 in ys else ' Other years are grouped from the model\'s documented run.'
     else:
         u=src if src and src!='w' else cur['wiki'];t="Wikipedia's %s article: %d hp%s."%(u.split('/wiki/')[1].replace('_',' ').replace('%C3%A9','é').replace('%C3%A1','á') if '/wiki/' in u else m,hp,' / %d lb-ft'%tq if tq else ' (no torque printed)')
-    note='Checked December 2026 (v230). '+t+(' '+x if x else '')
+    note='Checked December 2026 (v231). '+t+(' '+x if x else '')
     ROWS.setdefault(eid,[]).append([v,y1,y2,hp,tq,trims+' · '+etxt,'',{'source':u,'basis':BASIS[basis],'coverage':'Grouped era','note':note}])
 def _s(src):
     if src in(None,'w'):return _key(cur['wiki'])
