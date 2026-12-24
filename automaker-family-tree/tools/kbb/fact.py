@@ -1,13 +1,14 @@
 """every name, number and year in hand-written trims, terms, abouts and notes must be on the cited page"""
 import sys,re,importlib,core
-sys.path.insert(0,'/tmp/claude-0/s/476234644542/scratchpad/v227');import pg
+sys.path.insert(0,'/tmp/claude-0/s/476234644542/scratchpad/v228');import pg
 from functools import lru_cache
 S0=set('A An The In It Its Of On Sold No Name From First Last One Two Three Four Both And Until For With These They That Also Not Only Until Equipment Red Base Regular Later Used Version Custom Used Half Drive American America US GM Ford Chevrolet GMC Dodge Jeep Kbb KBB Wikipedia'.split())
 @lru_cache(None)
 def T(u):
-    n=re.sub('[/%]','_',u.split('/wiki/')[1])
-    try:return pg.txt(n+'.txt').replace(',','')
-    except Exception: return None
+    import find
+    fs=find.files(u.split('/wiki/')[1])
+    if not fs: return None
+    return '\n'.join(pg.clean(pg.raw(f)) for f in fs).replace(',','')
 def yrs(t): return set(map(int,re.findall(r'\b(1[89]\d\d|20\d\d)\b',t)))
 def chk(k,kind,lab,txt,sk,ys=()):
     u=core.SRC.get(sk,sk)
