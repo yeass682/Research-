@@ -1,7 +1,7 @@
 import json,re,importlib,collections
-for m in ['f1','f2','f3','f4','f5','f6']: importlib.import_module(m)
+for m in ['f1','f2','f3','f4','f5']: importlib.import_module(m)
 import deep
-C=json.load(open('../../v228/cand.json'));OUT=collections.defaultdict(list);why=collections.Counter();left=[]
+C=json.load(open('../../v229/cand.json'));OUT=collections.defaultdict(list);why=collections.Counter();left=[]
 nz=lambda s:re.sub(r'\s+',' ',s.lower().replace('’',"'")).strip()
 DL=collections.defaultdict(lambda:collections.defaultdict(set))
 for key,y,eid,hp,t,sl in deep.LINK: DL[key,nz(t)][eid,hp].add(y)
@@ -45,5 +45,8 @@ for c in C['out']:
     else: left.append(c)
 print(why,sum(len({x[0] for x in v}) for v in OUT.values()),'trims linked on',len(OUT),'vehicles; left',len(left))
 if __name__=='__main__':
-    json.dump(OUT,open('../../v228/trim_eng.json','w'),ensure_ascii=False)
-    json.dump(left,open('../../v228/left.json','w'),ensure_ascii=False)
+    T0=json.loads(open('../../v229/te0.json').read());T0=set(json.loads(T0) if isinstance(T0,str) else T0)
+    OUT={k:[x for x in v if k+'|'+x[0] not in T0] for k,v in OUT.items()};OUT={k:v for k,v in OUT.items() if v}
+    print('new links',sum(len({x[0] for x in v}) for v in OUT.values()),'on',len(OUT));print({k:v for k,v in list(OUT.items())[:12]})
+    json.dump(OUT,open('../../v229/trim_eng.json','w'),ensure_ascii=False)
+    json.dump(left,open('../../v229/left.json','w'),ensure_ascii=False)

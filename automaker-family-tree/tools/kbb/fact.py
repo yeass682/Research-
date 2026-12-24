@@ -1,6 +1,6 @@
 """every name, number and year in hand-written trims, terms, abouts and notes must be on the cited page"""
 import sys,re,importlib,core
-sys.path.insert(0,'/tmp/claude-0/s/476234644542/scratchpad/v228');import pg
+sys.path.insert(0,'/tmp/claude-0/s/476234644542/scratchpad/v229');import pg
 from functools import lru_cache
 S0=set('A An The In It Its Of On Sold No Name From First Last One Two Three Four Both And Until For With These They That Also Not Only Until Equipment Red Base Regular Later Used Version Custom Used Half Drive American America US GM Ford Chevrolet GMC Dodge Jeep Kbb KBB Wikipedia'.split())
 @lru_cache(None)
