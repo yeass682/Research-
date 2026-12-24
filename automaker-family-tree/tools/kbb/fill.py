@@ -1,13 +1,9 @@
 """torque fills and second sources from saved pages -> tqfix.json, odsame.json"""
 import json,re,collections,odmap as o
-S='/tmp/claude-0/s/476234644542/scratchpad/v231/'
+S='/tmp/claude-0/s/476234644542/scratchpad/v232/'
 OLD=json.load(open(S+'tqfix_old.json'));old={tuple(x[:4]) for x in OLD}
 new=[];same=[];diff=[];gap=[]
-RS='uhttps://www.therangerstation.com/tech/ford-ranger-engine-ratings'
-HAND={('ford:lima','ford|Ford|Ranger',1983,73):(107,RS,'The Ranger Station'),('ford:lima','ford|Ford|Ranger',1985,90):(134,RS,'The Ranger Station'),('ford:lima','ford|Ford|Ranger',1989,100):(133,RS,'The Ranger Station'),
- ('ford:cologne2829','ford|Ford|Ranger',1983,115):(150,RS,'The Ranger Station'),('ford:cologne2829','ford|Ford|Ranger',1986,140):(170,RS,'The Ranger Station'),('ford:cologne40ohv','ford|Ford|Ranger',1990,160):(220,RS,'The Ranger Station')}
-AD='uhttps://www.auto-data.net/en/ford-f-series-f-100-v-';F1='ford|Ford|F-100'
-HAND.update({('ford:six240',F1,1967,150):(234,AD+'3.9-240-six-150hp-40164','Auto-Data'),('ford:windsor302',F1,1969,205):(300,AD+'5.0-302-v8-205hp-40148','Auto-Data'),('ford:fetruck',F1,1968,215):(327,AD+'5.9-360-v8-215hp-40158','Auto-Data'),('ford:fetruck',F1,1968,255):(376,AD+'6.4-390-v8-255hp-40155','Auto-Data')})
+HAND={}
 BAD={(273,235)}
 for r in o.R:
     key=(r['e'],r['k'],r['a'],r['hp'])
@@ -41,3 +37,6 @@ print('fills',len(new),'same',len(same),'gap',len(gap));
 for d in diff: print('DIFF',d)
 json.dump([(r['e'],r['k'],r['a'],r['b'],r['hp'],r['t'][:90],r['s'][:60]) for r in gap],open(S+'gap.json','w'))
 c=collections.Counter(r['k'] for r in gap);print(c.most_common(45))
+
+for x in new: print(' ',x[:5])
+print('--- diff');[print(' ',d) for d in diff]

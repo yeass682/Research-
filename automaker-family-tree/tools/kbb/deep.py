@@ -3,10 +3,10 @@ import json,re
 import core,auto as A
 from auto import *
 PWX={}
-BEF=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v231/kbb_before.json'));NEWKD={k:v for k,v in KD.items() if k not in BEF}
-PWX_ALL=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v231/pw.json'))
-for r in json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v231/pw.json')): PWX.setdefault(r[0],[]).append(r)
-ENM,OLDDIFF=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v231/en.json'))[:2];OLDDIFF=set(OLDDIFF)
+BEF=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v232/kbb_before.json'));NEWKD={k:v for k,v in KD.items() if k not in BEF}
+PWX_ALL=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v232/pw.json'))
+for r in json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v232/pw.json')): PWX.setdefault(r[0],[]).append(r)
+ENM,OLDDIFF=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v232/en.json'))[:2];OLDDIFF=set(OLDDIFF)
 OLDX={'ford/bronco-sport/2021':['Base','Big Bend','Outer Banks'],'ford/edge/2011':['SE','SEL','Limited'],'ford/fusion/2006':['SE','SEL'],
 'chevrolet/trailblazer/2006':['LS','LS (extended)','LT','LT (extended)'],'chevrolet/impala/2006':['LS','LT'],'chevrolet/impala/2000':['Base'],'chevrolet/equinox/2018':['L','LS','LT','Premier'],
 'gmc/acadia/2017':['SL','SLE-1','SLE-2','SLT-1'],'gmc/acadia/2020':['SL','SLE','SLT'],'jeep/cherokee/2017':['Sport','Latitude','75th Anniversary','Limited'],'jeep/compass/2017':['Sport','Latitude','High Altitude Edition'],
