@@ -3,7 +3,7 @@ HAND=[
 ]
 if __name__=='__main__':
     import json,re,fact
-    S='/tmp/claude-0/s/476234644542/scratchpad/v238/';R=json.load(open(S+'pw1.json'))['rows']
+    S='/tmp/claude-0/s/476234644542/scratchpad/v239/';R=json.load(open(S+'pw1.json'))['rows']
     T=json.load(open(S+'tqfix.json'));T=[x for x in T if x[6]!='Wikipedia'];n=0
     for e,k,L,p in HAND:
         t=re.sub(r'\s*\n[\s|]*',' / ',fact.T('https://en.wikipedia.org/wiki/'+p))

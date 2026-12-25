@@ -1,6 +1,6 @@
 """gap rows (hp, no torque) against the Wikipedia engine pages on disk"""
 import json,re,sys
-S='/tmp/claude-0/s/476234644542/scratchpad/';sys.path.insert(0,S+'gen/v238')
+S='/tmp/claude-0/s/476234644542/scratchpad/';sys.path.insert(0,S+'gen/v239')
 import fact
 W='https://en.wikipedia.org/wiki/'
 M={'stellantis:amcv8':'AMC_V8_engine','stellantis:amcsix':'AMC_straight-6_engine','ford:windsor302':'Ford_Windsor_engine','ford:windsor58':'Ford_Windsor_engine','gm:atlas15':'Chevrolet_Gemini_small-block_engine',
@@ -8,7 +8,7 @@ M={'stellantis:amcv8':'AMC_V8_engine','stellantis:amcsix':'AMC_straight-6_engine
 'stellantis:k2':'Chrysler_K_engine','stellantis:edz24':'Chrysler_K_engine','toyota:2jz':'Toyota_JZ_engine','toyota:1jz':'Toyota_JZ_engine','ford:crown462v':'Ford_Modular_engine','ford:m335':'Ford_335_engine','ford:v460':'Ford_385_engine','gm:oldsv8':'Oldsmobile_V8_engine','gm:buickv8':'Buick_V8_engine',
 'nissan:vq':'Nissan_VQ_engine','toyota:1gfe':'Toyota_G_engine','gm:ls4bb':'Chevrolet_big-block_engine','gm:l72':'Chevrolet_big-block_engine','ford:cologne':'Ford_Cologne_engine','nissan:z24':'Nissan_Z_engine','nissan:l16':'Nissan_L_engine','toyota:rtruck':'Toyota_R_engine','toyota:a25':'Toyota_Dynamic_Force_engine','toyota:2az':'Toyota_AZ_engine','toyota:ths':'Toyota_AR_engine',
 'toyota:3sge':'Toyota_S_engine','honda:j':'Honda_J_engine','vw:p944':'Porsche_944','vw:p928':'Porsche_928','stellantis:atlas18':'Chrysler_LA_engine','stellantis:atlas17':'Chrysler_LA_engine','stellantis:atlas1':'Chrysler_Slant-6_engine','gm:lb4':'Chevrolet_90°_V6_engine','ford:pinto':'Ford_Pinto_engine','ford:vulcan':'Ford_Vulcan_engine','stellantis:pt':'Chrysler_PowerTech_engine','gm:pontiacv8':'Pontiac_V8_engine','gm:stove':'Chevrolet_Stovebolt_engine'}
-R=json.load(open(S+'v238/pw1.json'))['rows'];n=0
+R=json.load(open(S+'v239/pw1.json'))['rows'];n=0
 for r in sorted((r for r in R if r['hp'] and not r['tq'] and r['f']!='e'),key=lambda r:r['e']):
     p=[M[k] for k in sorted(M,key=len,reverse=True) if r['e'].startswith(k)][:1]
     if not p: continue
