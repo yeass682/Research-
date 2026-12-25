@@ -1,7 +1,7 @@
 import re,sys
 def load():
     P={};cur=None
-    for f in ['cz291.txt','c2.txt','c3.txt','c4.txt','c5.txt']:
+    for f in ['cz291.txt','c2.txt','c3.txt','c4.txt','c5.txt','c6.txt']:
         try:T=open(f).read().split('\n')
         except: continue
         for l in T:
