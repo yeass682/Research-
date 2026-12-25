@@ -1,5 +1,5 @@
 import json,sys
-V='/tmp/claude-0/s/476234644542/scratchpad/v238/'
+V='/tmp/claude-0/s/476234644542/scratchpad/v239/'
 sys.path.insert(0,V);import czl
 from g2 import IXU
 D=json.load(open(V+'dup.json'));B=json.load(open(V+'base_pw.json'));O=json.load(open(V+'odsame_v237.json'))

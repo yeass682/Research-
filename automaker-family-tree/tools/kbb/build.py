@@ -3,7 +3,7 @@ sys.path.insert(0,'.')
 from auto import *
 import core,auto
 OUTDIR='/tmp/claude-0/s/476234644542/scratchpad/v225/'
-O6='/tmp/claude-0/s/476234644542/scratchpad/v238/'
+O6='/tmp/claude-0/s/476234644542/scratchpad/v239/'
 SRCF='/home/user/Research-/automaker-family-tree/automaker-family-tree.html'
 OUT=sys.argv[1] if len(sys.argv)>1 else O6+'built.html'
 for m in ['g1','g2','g3']: importlib.import_module(m)
@@ -65,18 +65,18 @@ new={}
 for g,e in core.ENG: assert (g,e[0]) not in new;new[g,e[0]]=1
 used={e for e in core.ROWS}
 print('unused new engines',[g+':'+e for g,e in new if g+':'+e not in used])
-pre="/* v238: engine cards and companies for the new vehicles */\n"
+pre="/* v239: engine cards and companies for the new vehicles */\n"
 if core.GROUPS: pre+="for(const g of %s){G.push(g);GI[g.id]=g;}\n"%J(core.GROUPS)
 pre+="for(const [g,e] of %s) G.find(x=>x.id===g).e.push(e);\n"%J([[g,e] for g,e in core.ENG])
 pre+="for(const [i,b] of %s){const g=G.find(x=>x.id===i);if(!g.br.includes(b))g.br.push(b);}\n"%J(core.BRANDS)
 once("const ENG=[]; const EI={};",pre+"const ENG=[]; const EI={};")
 nv=len(core.VEHS);nr=sum(map(len,core.ROWS.values()));nt=sum(map(len,core.TRIMS.values()));ng=sum(map(len,core.TERMS.values()))
-b=["/* ---- Batch 235 (v238): %d vehicles added or deepened from KBB spec pages and Wikipedia. ---- */"%len(set(core.VEHS)|set(sys.modules["deep"].SEENDEEP))]
+b=["/* ---- Batch 236 (v239): %d vehicles added or deepened from KBB spec pages and Wikipedia. ---- */"%len(set(core.VEHS)|set(sys.modules["deep"].SEENDEEP))]
 assert not [k for k in core.SRC if '"%s":'%k in H],"source ids already used"
 b.append("Object.assign(B82SRC,%s);"%J(core.SRC))
 for e,rs in core.ROWS.items(): b.append("addRows(%s,'',%s);"%(J(e),J(rs)))
 once("const NOW=2026;\nconst PW=[];","\n".join(b)+"\nconst NOW=2026;\nconst PW=[];")
-c=["/* v238: about, trims, terms, year notes, disagreements */"]
+c=["/* v239: about, trims, terms, year notes, disagreements */"]
 c.append("(function(T){for(const k in T){const a=TRIM_INFO[k]||(TRIM_INFO[k]=[]);for(const t of T[k]) if(!a.some(x=>x.t===t.t)) a.push(t);}})(%s);"%J(core.TRIMS))
 c.append("(function(T){for(const k in T){const a=GLOSSARY[k]||(GLOSSARY[k]=[]);for(const t of T[k]) if(!a.some(x=>x.t===t.t)) a.push(t);}})(%s);"%J(core.TERMS))
 c.append("(function(A){for(const k in A) if(!VEH_ABOUT[k]) VEH_ABOUT[k]=A[k];})(%s);"%J(core.ABOUT))
@@ -85,10 +85,11 @@ c.append("(function(D){for(const k in D)DIFFER[k]=DIFFER[k]&&DIFFER[k]!==D[k]?DI
 once("\nfunction aboutHTML","\n"+"\n".join(c)+"\nfunction aboutHTML")
 if core.NOTSOLD:
     m=re.search(r"\n/\* v225 \*/ Object\.assign\(LINEUP_NOT_SOLD",H);assert m
-    H=H[:m.start()]+"\n/* v238 */ Object.assign(LINEUP_NOT_SOLD,%s);"%J(core.NOTSOLD)+H[m.start():]
+    H=H[:m.start()]+"\n/* v239 */ Object.assign(LINEUP_NOT_SOLD,%s);"%J(core.NOTSOLD)+H[m.start():]
 TEF=O6+'trim_eng.json'
-AL={'|'.join(str(x) for x in k):v for k,v in json.load(open(O6+'also_const.json'))} if os.path.exists(O6+'also_const.json') else {}
-once("\nfunction aboutHTML","\n// v238: more trims whose engine a source states\n(function(T){for(const k in T)TRIM_ENG[k]=(TRIM_ENG[k]||[]).concat(T[k]);})(%s);\n"%J(json.load(open(TEF)) if os.path.exists(TEF) else {})+"function aboutHTML")
+import tow
+AL=json.loads(re.search(r'\nconst ALSO=(\{.*\});\n',H)[1])
+once("\nfunction aboutHTML","\n// v239: more trims whose engine a source states\n(function(T){for(const k in T)TRIM_ENG[k]=(TRIM_ENG[k]||[]).concat(T[k]);})(%s);\n"%J(json.load(open(TEF)) if os.path.exists(TEF) else {})+"function aboutHTML")
 i=H.index('\nconst ALSO={');j=H.index('\nfunction alsoHTML(r)');e=H.index('\n',H.index(' return `<br><span class="also-src">',j))
 H=H[:i]+"""
 const ALSO=%s;
@@ -97,7 +98,7 @@ const hostOf=u=>(u||'').split('/')[2]||'';
 const alsoOf=r=>{const a=ALSO[[r.eid,r.key,r.y1,r.y2,r.hp,r.tq].join('|')];return a&&hostOf(r.source)!==hostOf(alsoU(a[0]))?a:null;}; // never the same site twice
 function alsoHTML(r){const a=alsoOf(r),q=r.tqs,c=q?q[0]:a&&a[0];if(!c)return '';const n=(q?q[1]:a[2])||(c[0]==='k'?'KBB':'Wikipedia');
  return `<br><span class="also-src"><a class="src" target="_blank" rel="noopener" href="${esc(alsoU(c))}">Second source: ${esc(n)}</a> prints the same ${q?'horsepower and supplies the torque':'figure'+(a[1]?' for '+esc(a[1]):'')}</span>`;}"""%J(AL)+H[e:]
-TQ=json.load(open(O6+'tqfix.json'))
+import g1;TQ=g1.FIX
 m=re.search(r"\nconst TQFIX=(\{.*?\});\n",H);assert m
 OT=json.loads(m[1]);NT={'|'.join(map(str,x[:4])):x[4:] for x in TQ};print('torque fills',len(OT),'->',len({**OT,**NT}))
 H=H[:m.start()]+"\nconst TQFIX=%s;\n"%J({**OT,**NT})+H[m.end():]
@@ -106,7 +107,7 @@ sys.path.insert(0,O6);from patch import patch;patch(once)
 if os.path.exists(O6+'layer.html'):
     layer=open(O6+'layer.html',encoding='utf8').read()
     i=H.rindex('</body>');H=H[:i]+layer.rstrip()+"\n"+H[i:]
-# v238: notes that named Wikipedia although the rating links to another site
+# v239: notes that named Wikipedia although the rating links to another site
 SITE={'blueovaltrucks.com':'Blue Oval Trucks','drivingline.com':'DrivingLine','terryhowe.github.io':'Jeep Tech','hooniverse.com':'Hooniverse','cars.com':'Cars.com','carsales.com.au':'Carsales','thetruthaboutcars.com':'The Truth About Cars','trailer-bodybuilders.com':'Trailer/Body Builders','dieselhub.com':'Diesel Hub','itstillruns.com':'It Still Runs','conceptcarz.com':'ConceptCarz','theautochannel.com':'The Auto Channel','auto-data.net':'Auto-Data','truckinginfo.com':'Heavy Duty Trucking','xr793.com':"Xr793's Corner",'dieselworldmag.com':'Diesel World','kbb.com':'KBB','oldride.com':'OldRide','blog.consumerguide.com':'Consumer Guide','ford.ca':'Ford of Canada','mwsmag.com':'Modern WorkTruck Solutions','slashgear.com':'SlashGear','oldcarsweekly.com':'Old Cars Weekly','autorestorer.com':'Auto Restorer'}
 _n=[0]
 def _site(m):
