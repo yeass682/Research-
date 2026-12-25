@@ -1,6 +1,6 @@
 """Over-Drive Magazine fact sheets: one record per engine block (title, displacement, hp, lb-ft)"""
 import re,json
-O='/tmp/claude-0/s/476234644542/scratchpad/v235/other/'
+O='/tmp/claude-0/s/476234644542/scratchpad/v236/other/'
 IX=json.load(open(O+'ix.json'))
 def text(u):
     t=open(O+IX[u],encoding='utf8').read()

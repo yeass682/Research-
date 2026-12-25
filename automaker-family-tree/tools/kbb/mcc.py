@@ -1,6 +1,6 @@
 """Muscle Car Club engine tables: year, engine, horsepower, torque -> torque fills and second sources"""
 import json,re,collections
-S='/tmp/claude-0/s/476234644542/scratchpad/v235/'
+S='/tmp/claude-0/s/476234644542/scratchpad/v236/'
 IX=json.load(open(S+'other/ix.json'))
 G='gm|Chevrolet|';PO='gm|Pontiac|';OL='gm|Oldsmobile|';BU='gm|Buick|';F='ford|Ford|';M='ford|Mercury|';P='stellantis|Plymouth|';D='stellantis|Dodge|';C='stellantis|Chrysler|';A='stellantis|AMC|'
 MAP={'pontiac-firebird':[PO+'Firebird'],'pontiac-firebird-1982-2002':[PO+'Firebird'],'plymouth-duster':[P+'Duster'],'ford-mustang':[F+'Mustang'],'chevrolet-camaro':[G+'Camaro'],'mercury-cougar':[M+'Cougar'],'pontiac-grand-prix':[PO+'Grand Prix'],
