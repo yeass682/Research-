@@ -1,14 +1,14 @@
-# v232: early versions pasted one brand-wide trim list onto every model. Keep an entry only where it belongs.
+# v234: early versions pasted one brand-wide trim list onto every model. Keep an entry only where it belongs.
 import re,json,collections
 S='/tmp/claude-0/s/476234644542/scratchpad/'
 SH=collections.defaultdict(dict)
-for l in open(S+'v232/share.txt'):
+for l in open(S+'v234/share.txt'):
     p=l.rstrip('\n').split(' | ')
     if len(p)<4: continue
     for x in p[3].split(', '):
         m=re.match(r'(.*?)([*+]*)$',x);SH[p[0],m[1]][p[1]]=(m[2],p[2])
 PW=collections.defaultdict(list)
-for r in json.load(open(S+'v232/pw.json')): PW[r[0]].append(r[6].split('·')[0])
+for r in json.load(open(S+'v234/pw.json')): PW[r[0]].append(r[6].split('·')[0])
 def fix(H,show=False):
     L=H.split('\n');n=0;log=[]
     for i,l in enumerate(L):
@@ -26,6 +26,6 @@ def fix(H,show=False):
         log.append((i+1,mo,[t['t'] for t in k],[t['t'] for t in d]))
     return '\n'.join(L),n,log
 if __name__=='__main__':
-    h,n,log=fix(open(S+'v232/base.html').read())
+    h,n,log=fix(open(S+'v234/base.html').read())
     for x in log: print(x[0],x[1],'\n   KEEP',x[2],'\n   DROP',x[3])
     print(n)

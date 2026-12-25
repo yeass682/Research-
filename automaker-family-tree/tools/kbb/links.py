@@ -2,7 +2,7 @@ import json,re,importlib,collections
 for m in ['g1','g2','g3']: importlib.import_module(m)
 import auto,post;auto.finish_trims();post.clean()
 import deep
-C=json.load(open('../../v232/cand.json'));OUT=collections.defaultdict(list);why=collections.Counter();left=[]
+C=json.load(open('../../v234/cand.json'));OUT=collections.defaultdict(list);why=collections.Counter();left=[]
 nz=lambda s:re.sub(r'\s+',' ',s.lower().replace('’',"'")).strip()
 DL=collections.defaultdict(lambda:collections.defaultdict(set))
 for key,y,eid,hp,t,sl in deep.LINK: DL[key,nz(t)][eid,hp].add(y)
@@ -82,11 +82,11 @@ for c in C['out']:
     else: left.append(c)
 print(why,sum(len({x[0] for x in v}) for v in OUT.values()),'trims linked on',len(OUT),'vehicles; left',len(left))
 if __name__=='__main__':
-    T0=json.loads(open('../../v232/te0.json').read());T0=set(json.loads(T0) if isinstance(T0,str) else T0)
+    T0=json.loads(open('../../v234/te0.json').read());T0=set(json.loads(T0) if isinstance(T0,str) else T0)
     OUT={k:[x for x in v if k+'|'+x[0] not in T0] for k,v in OUT.items()};OUT={k:v for k,v in OUT.items() if v}
     print('new links',sum(len({x[0] for x in v}) for v in OUT.values()),'on',len(OUT));print({k:v for k,v in list(OUT.items())[:12]})
-    json.dump(OUT,open('../../v232/trim_eng.json','w'),ensure_ascii=False)
-    json.dump(left,open('../../v232/left.json','w'),ensure_ascii=False)
+    json.dump(OUT,open('../../v234/trim_eng.json','w'),ensure_ascii=False)
+    json.dump(left,open('../../v234/left.json','w'),ensure_ascii=False)
 
     for n,L in (('NEAR',NEAR),('NAME',NAME),('SOLE',SOLE)):
         print('=====',n,len(L))
