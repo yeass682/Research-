@@ -1,6 +1,6 @@
 """torque fills and second sources from saved pages -> tqfix.json, odsame.json"""
 import json,re,collections,odmap as o
-S='/tmp/claude-0/s/476234644542/scratchpad/v233/'
+S='/tmp/claude-0/s/476234644542/scratchpad/v234/'
 OLD=json.load(open(S+'tqfix_old.json'));old={tuple(x[:4]) for x in OLD}
 new=[];same=[];diff=[];gap=[]
 HAND={}
