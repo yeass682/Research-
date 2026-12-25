@@ -1,8 +1,8 @@
 """second sources: another site's saved page that prints the same figure for the same vehicle, engine size and model year"""
 import json,re,collections,sys
 S='/tmp/claude-0/s/476234644542/scratchpad/'
-sys.path.insert(0,S+'gen/v234');import find,fact
-D=json.loads(open(S+'v234/pw1.json').read());D=json.loads(D) if isinstance(D,str) else D
+sys.path.insert(0,S+'gen/v235');import find,fact
+D=json.loads(open(S+'v235/pw1.json').read());D=json.loads(D) if isinstance(D,str) else D
 K=json.load(open(S+'v225/kbb.json'));R=D['rows']
 host=lambda u:'kbb' if 'kbb.com/' in u else 'wiki' if 'wikipedia' in u else (u.split('/')[2] if u.startswith('http') else '')
 num=lambda x:int((re.match(r'[\d,]+',x or '') or ['0'])[0].replace(',','') or 0)
@@ -67,7 +67,7 @@ q_+'Dodge|Durango':[(6.4,475,470),(5.7,360,390),(3.6,293,260),(3.6,295,260)],q_+
 q_+'Dodge|Challenger':[(6.4,485,475),(6.2,808,717),(6.2,840,770),(6.2,707,650),(5.7,372,400),(5.7,375,410),(3.6,305,268)],q_+'Dodge|Charger':[(6.4,485,475),(6.2,707,650),(5.7,370,395),(3.6,292,260),(3.6,300,264)],
 q_+'Chrysler|300':[(5.7,363,394),(3.6,292,260),(3.6,300,264)],q_+'Chrysler|Pacifica':[(3.6,287,262)],q_+'Dodge|Grand Caravan':[(3.6,283,260)],q_+'Dodge|Journey':[(3.6,283,260),(2.4,173,166)],q_+'Jeep|Wrangler':[(3.6,285,260),(2.0,270,295)],
 q_+'Ram|ProMaster':[(3.6,280,260),(3.0,174,295)],q_+'Ram|ProMaster City':[(2.4,178,174)],q_+'Jeep|Cherokee':[(3.2,271,239),(2.4,184,171)],q_+'Jeep|Compass':[(2.4,180,175)],q_+'Jeep|Renegade':[(2.4,180,175),(1.4,160,184)],q_+'FIAT|500X':[(2.4,180,175),(1.4,160,184)],q_+'FIAT|500L':[(1.4,160,184)]}
-CS={int(y):[tuple(x[:2]) for x in v] for y,v in json.load(open(S+'v234/cs.json')).items()}
+CS={int(y):[tuple(x[:2]) for x in v] for y,v in json.load(open(S+'v235/cs.json')).items()}
 CS.update({1953:[(150,223)],1954:[(150,223)],1955:[(195,260)],1956:[(225,270)]})  # read by hand from the saved pages
 BNK='https://bennetts.co.uk/bikesocial/news-and-views/features/bikes/history-of-the-yamaha-yzf-r1';VDU='https://www.visordown.com/features/general/yamaha-r1-evolution-yamaha’s-iconic-flagship-sportsbike'
 HANDS={('yamaha:r1i4',2007,180):(VDU,'Visordown'),('tata:lr25d',1986,85):(W+'Land_Rover_Defender','Wikipedia'),('tata:deftd5',1998,122):(W+'Land_Rover_Defender','Wikipedia'),('tata:deftd5',2003,122):(W+'Land_Rover_Defender','Wikipedia'),('tata:rover35',1987,134):(W+'Land_Rover_Defender','Wikipedia'),('ford:six240',1969,150):('https://econoline.org/engine.php','econoline.org'),('ford:six240',1965,150):(W+'Ford_straight-six_engine','Wikipedia')}
@@ -157,11 +157,11 @@ if __name__=='__main__':
         if o['w']=='KBB': m=re.match(r'https://www.kbb.com/(.+)/(\d+)/specs/',o['u']);C.setdefault(K,['k'+m[1]+'@'+m[2],yrs(o['y'])])
         elif o['w']=='Wikipedia': C.setdefault(K,['w'+o['u'].split('/wiki/')[1]])
         else: C.setdefault(K,['u'+o['u'],yrs(o['y']) if o.get('y') else '',o['w']])
-    for k_,v_ in json.load(open(S+'v234/odsame.json')): C.setdefault(tuple(k_),[v_[0],yrs(v_[1]),v_[2]])
-    json.dump([[list(k),v] for k,v in C.items()],open(S+'v234/also_const.json','w'),ensure_ascii=False)
-    print(len(R),c,'conflicts',len(CONF));json.dump(OUT,open(S+'v234/also.json','w'))
+    for k_,v_ in json.load(open(S+'v235/odsame.json')): C.setdefault(tuple(k_),[v_[0],yrs(v_[1]),v_[2]])
+    json.dump([[list(k),v] for k,v in C.items()],open(S+'v235/also_const.json','w'),ensure_ascii=False)
+    print(len(R),c,'conflicts',len(CONF));json.dump(OUT,open(S+'v235/also.json','w'))
     import random;random.seed(3)
     W=[(i,o) for i,o in OUT.items() if 'l' in o];X=[(i,o) for i,o in OUT.items() if o['w']=='KBB']
     for i,o in random.sample(W,min(70,len(W))): r=R[i];print(r['k'],r['a'],r['b'],r['hp'],r['tq'],r['t'][:50],'<<',o['l'][:330])
     for i,o in random.sample(X,min(10,len(X))): r=R[i];print(r['k'],r['a'],r['b'],r['hp'],r['tq'],r['t'][:50],host(r['s']),'<<',o['u'],o['y'])
-    json.dump(CONF,open(S+'v234/conf.json','w'))
+    json.dump(CONF,open(S+'v235/conf.json','w'))

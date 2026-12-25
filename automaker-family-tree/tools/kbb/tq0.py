@@ -30,5 +30,5 @@ for r in R:
                 if any(a<=r['a'] and b>=min(r['b'],2026) for a,b in sp): got.setdefault(int(m[1].replace(',','')),[]).append((u.split('/wiki/')[1],seg.strip()[:260]))
     if len(got)==1:
         t,q=list(got.items())[0];OUT.append([r['i'],t,'w'+q[0][0],q[0][1]]);C['wiki']+=1
-print(C);json.dump(OUT,open(A.S+'v234/tq0.json','w'))
+print(C);json.dump(OUT,open(A.S+'v235/tq0.json','w'))
 for i,t,s,l in OUT: r=R[i];print(r['k'].split('|',1)[1],r['e'].split(':')[1],r['a'],r['b'],r['hp'],'->',t,'|',r['t'][:46],'|',s[:50],'|',l[:200])
