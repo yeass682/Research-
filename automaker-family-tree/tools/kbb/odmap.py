@@ -2,7 +2,7 @@
 import json,re,collections,sys
 S='/tmp/claude-0/s/476234644542/scratchpad/'
 import od
-D=json.load(open(S+'v237/pw1.json'));D=json.loads(D) if isinstance(D,str) else D;R=D['rows']
+D=json.load(open(S+'v238/pw1.json'));D=json.loads(D) if isinstance(D,str) else D;R=D['rows']
 G='gm|Chevrolet|';F='ford|Ford|';M='ford|Mercury|';P='stellantis|Plymouth|';DD='stellantis|Dodge|'
 MAP=[('195[5-8]-chevrolet-full',[G+'Bel Air',G+'Impala']),('chevrolet-corvette|corvette',[G+'Corvette']),('19(54|55|56|57|58)-ford-cars',[F+'Fairlane']),('dodge-lancer',[DD+'Lancer']),('19(60|61|64)-plymouth-valiant',[P+'Valiant']),('chrysler',['stellantis|Chrysler|300 letter series','stellantis|Chrysler|New Yorker','stellantis|Chrysler|Newport']),('packard',['independents|Packard|Caribbean','independents|Packard|Clipper']),('hudson',['stellantis|Hudson|Hornet','stellantis|Hudson|Jet','stellantis|Hudson|Wasp']),('chevrolet-mid-size|chevelle',[G+'Chevelle',G+'El Camino']),('chevy-ii|chevrolet-nova',[G+'Chevy II / Nova']),('camaro',[G+'Camaro']),
  ('chevrolet-pickup',[G+'C/K (1960–91)',G+'Suburban']),('gmc-pickup',['gm|GMC|C/K (1960–91)','gm|GMC|Suburban']),('19(59|60)-chevrolet-full',[G+'Impala',G+'El Camino']),('chevrolet-full',[G+'Impala',G+'Bel Air',G+'Caprice']),

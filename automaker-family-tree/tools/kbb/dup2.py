@@ -1,8 +1,8 @@
 import json,sys
-V='/tmp/claude-0/s/476234644542/scratchpad/v237/'
+V='/tmp/claude-0/s/476234644542/scratchpad/v238/'
 sys.path.insert(0,V);import czl
 from g2 import IXU
-D=json.load(open(V+'dup.json'));B=json.load(open(V+'base_pw.json'));O=json.load(open(V+'odsame_v236.json'))
+D=json.load(open(V+'dup.json'));B=json.load(open(V+'base_pw.json'));O=json.load(open(V+'odsame_v237.json'))
 have={json.dumps(o[0]) for o in O};n=0;P=czl.load()
 W={'C Series':'d100','Toronado':'toronado'}
 for k,e,y,h,t in D:
