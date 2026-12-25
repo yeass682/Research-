@@ -1,5 +1,5 @@
 import re
-D='/tmp/claude-0/s/476234644542/scratchpad/v236/pdfs/rc%d/d.txt'
+D='/tmp/claude-0/s/476234644542/scratchpad/v237/pdfs/rc%d/d.txt'
 DOC={2024:0,2023:1,2022:2,2021:3,2019:4,2014:6}
 ROW=re.compile(r'(\d\.\d\d)\s+((?:[\d,]{5,7}\s+){3,9}[\d,]{5,7})\s*$')
 def parse(y):
