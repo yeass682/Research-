@@ -1,18 +1,11 @@
-# v235: disagreements between sources
+# v236: disagreements between sources
 from g2 import *
-import json,core,os
-S_='/tmp/claude-0/s/476234644542/scratchpad/v235/'
-def dif(eid,k,y,hp,text): on(k);differ(eid,y,hp,text)
-OLD=set(json.load(open(S_+'differ_old.json')))
-def site(u): return 'KBB' if 'kbb.com' in u else 'Wikipedia' if 'wikipedia' in u else 'Over-Drive Magazine' if 'over-drive' in u else 'Steeda' if 'steeda' in u else 'the atlas\'s first source'
-for e,k,y,hp,tq,u,qs in json.load(open(S_+'mcc_bad.json')):
-    q=qs[0]
-    if len(qs)>1 or not 5<=abs(q-tq)<=60 or '%s|%s|%d|%d'%(e,k.split('|')[2],y,hp) in OLD: continue
-    dif(e,k,y,hp,'Muscle Car Club lists %d lb-ft of torque. %s, used here, lists %d.'%(q,site(u)[0].upper()+site(u)[1:],tq))
-def nd(e,k,y,hp,t):
-    if '%s|%s|%d|%d'%(e,k.split('|')[2],y,hp) not in OLD: dif(e,k,y,hp,t)
-    else: print('HAS',e,k,y,hp)
-nd('ford:triton68','ford|Ford|F-650 / F-750',2018,320,"Ford's 2018 brochure lists 320 hp and 460 lb-ft. Another source gives 362 hp and 457 lb-ft for the same V10 in 2012 to 2016 trucks.")
-nd('ford:yblock','ford|Ford|F-100',1956,172,"Wikipedia's article disagrees with itself. Its engine table lists 172 hp for the 272 V8, and its text says the 1956 V8s made up to 167 hp.")
-nd('stellantis:hurricane','stellantis|Jeep|Forward Control',1957,72,'The same Wikipedia page gives two ratings for this engine: 72 hp and 112 lb-ft with low compression, or 75 hp and 114 lb-ft with high compression.')
-nd('stellantis:super226','stellantis|Jeep|Forward Control',1957,105,'Wikipedia gives both 105 hp and 115 hp for this engine, depending on the year, without saying which years.')
+def nd(e,k,y,hp,t): on(k);differ(e,y,hp,t)
+nd('gm:sbc265',G+'Task Force',1955,162,'Sources give three ratings for the 265 truck V8. SlashGear, used here, lists 162 hp and 257 lb-ft. ConceptCarz lists 130 net hp and 250 lb-ft. Carsales lists 114.9 kW, which is about 154 hp.')
+nd('gm:gmcsix',GC+'New Design',1955,125,"Wikipedia's engine article lists the 1955 248 six at 100 hp and 202 lb-ft. It Still Runs, used here, lists 125 hp and 214 lb-ft.")
+nd('gm:gmcsix',GC+'Blue Chip',1955,125,"Wikipedia's engine article lists the 1955 248 six at 100 hp and 202 lb-ft. It Still Runs, used here, lists 125 hp and 214 lb-ft.")
+nd('ford:yblock',F+'F-100',1957,171,'Auto-Data lists the 272 V8 through 1958. Another F-100 guide says it was dropped after 1957.')
+nd('gm:cad368',CA+'DeVille',1980,150,'The same Wikipedia article says 150 hp in its text and 145 hp and 270 lb-ft in its engine table.')
+nd('gm:ht41',CA+'DeVille',1982,135,"Wikipedia's DeVille article lists 135 hp for 1982 in its table, but its text says power rose by 10 hp to reach 135 in 1983.")
+nd('gm:ht41',CA+'DeVille',1986,135,'The DeVille article lists 200 lb-ft for this engine. The article on the engine itself lists 190 lb-ft.')
+nd('gm:ht41',CA+'Fleetwood',1985,135,"Wikipedia's Fleetwood article lists 125 hp for the 4.1L V8. Its article on the engine, used here, lists 135 hp.")
