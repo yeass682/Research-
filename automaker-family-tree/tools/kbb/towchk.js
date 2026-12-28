@@ -1,4 +1,4 @@
-// v239 tow chart: every vehicle-year with data opens, counts match, no overflow; filters behave
+// v240 tow chart: every vehicle-year with data opens, counts match, no overflow; filters behave
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const out=await Promise.all([360,390,820,1280].map(async w=>{const p=await b.newPage({viewport:{width:w,height:900}});const er=[];p.on('pageerror',e=>er.push(e.message));p.on('console',m=>/warn|error/.test(m.type())&&er.push(m.text()));
 await p.goto('file://'+__dirname+'/built.html');await p.waitForTimeout(700);
 return [w,await p.evaluate(async()=>{const bad=[];let n=0,rows=0;const W=t=>new Promise(r=>setTimeout(r,t));
