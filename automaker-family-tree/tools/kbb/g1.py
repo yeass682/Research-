@@ -1,225 +1,206 @@
-# v240: research files job3 to job6 (every figure re-read on its page), plus matching rows on the same pages
+# v241: Jobs 7, 8 and 10 (truck torque, new full-size Jimmy, disagreements), with every figure re-read on its page
 import json
 from core import *
 import core
 from hlp import tr,tm,T,E as EP,D as DT,N as NH,P as PB,BS,CB,C
-SV='/tmp/claude-0/s/476234644542/scratchpad/v240/'
+SV='/tmp/claude-0/s/476234644542/scratchpad/v241/'
 def on(k,wiki=None): core.cur=dict(key=k,kbb='',wiki=W+wiki if wiki else core.ABW.get(k))
-BASE=json.load(open(SV+'base_pw.json'));FIX=[];SECOND=[]
+BASE=json.load(open(SV+'base_pw.json'));FIX=[]
 def have(k,e,a,b,hp,tq=0): return [r for r in BASE if r[0]==k and r[1]==e and r[4]==hp and r[2]<=b and r[3]>=a and not(r[5] and tq and r[5]!=tq)]
-def R(L,b='n'):
+def R(L,b='n',site=None):
     for r in L:
         a,z=(r[1],r[1]) if isinstance(r[1],int) else r[1]
         if not(len(r)>9 and r[9]): assert not have(core.cur['key'],r[0],a,z,r[2],r[3]),(core.cur['key'],r[:4])
         o(r[0],r[1],r[2],r[3],r[4],r[5],r[8] if len(r)>8 and r[8] else b,r[6] if len(r)>6 else '',r[7] if len(r)>7 and r[7] else 'w')
+        if site:
+            n=core.ROWS[r[0]][-1][7];n['note']=__import__('re').sub(r"Wikipedia's [^:]*? article:",site+':',n['note'])
 def fill(e,y1,hp,tq,url,site): FIX.append([e,core.cur['key'],y1,hp,tq,'u'+url,site])
-CARS='https://www.cars.com/research/'
-def cc(s): return CARS+s+'/'
-CC='Cars.com';WP='Wikipedia'
-KB=lambda s,y:'https://www.kbb.com/%s/%d/specs/'%(s,y)
-F='ford|Ford|';CH='gm|Chevrolet|'
-# ================================================================ TRUCKS
-# ---------------------------------------------------------------- Dodge Ram 2500 / 3500: the 2007 change from 5.9 to 6.7
-c67='cummins:c67';c59='cummins:c59';CB_=W+'Cummins_B_Series_engine'
-AU='Paired with the six-speed 68RFE automatic. The six-speed G56 manual cuts torque to 610 lb-ft.';MA='Paired with the six-speed G56 manual, which carries a lower torque rating than the automatic.'
-for n in('2500','3500'):
-    on('stellantis|Dodge|Ram '+n,'Ram_pickup')
-    R([(c59,2007,325,610,'ST / SLT / Laramie','5.9L Cummins high-output turbo-diesel six','Fitted to trucks built before the 6.7L arrived in January 2007.'),
-       (c67,(2007,2009) if n=='3500' else (2007,2008),350,650,'ST / SLT / Laramie','6.7L Cummins turbo-diesel six, automatic',AU,CB_),
-       (c67,2007 if n=='3500' else (2007,2009),350,610,'ST / SLT / Laramie','6.7L Cummins turbo-diesel six, manual',MA,CB_)])
-    tm([(EP,'68RFE and G56',"The two six-speed transmissions behind the 6.7L Cummins. The 68RFE automatic takes the full 650 lb-ft. The Mercedes-built G56 manual is rated at 610 lb-ft.",CB_)])
-# ---------------------------------------------------------------- Suburban / Tahoe / Yukon 5.3L, 2009-14
-v53='gm:gen4vortec53'
-on(CH+'Suburban','Chevrolet_Suburban')
-R([(v53,2009,310,335,'LS / LT / LTZ','5.3L flex-fuel V8',"Cars.com's 2009 page gives the same figures.",KB('chevrolet/suburban-1500',2009)),
-   (v53,(2010,2014),320,335,'LS / LT / LTZ','5.3L flex-fuel V8',"Read on KBB's 2010 to 2013 pages. Cars.com's 2010, 2011 and 2012 pages agree.",KB('chevrolet/suburban-1500',2010),None,1)])
-SB={2009:'2009',2010:'2010',2011:'2011',2012:'2012'}
-tr([('75th Anniversary Edition',2010,2010,'An LTZ-based special for 75 years of the Suburban. 2,570 were built.')])
-yn(2012,2012,'A heated steering wheel joins the LTZ.','https://www.carvana.com/buy/2012-chevrolet-suburban/')
-on(CH+'Tahoe','Chevrolet_Tahoe')
-R([(v53,2009,310,335,'LS / LT / LTZ','5.3L flex-fuel V8',"KBB's 2009 page prints this for some trims and 320 hp for others.",KB('chevrolet/tahoe',2009)),
-   (v53,(2010,2014),320,335,'LS / LT / LTZ','5.3L flex-fuel V8',"Read on KBB's 2011 to 2014 pages. Cars.com's 2010, 2011 and 2012 pages agree. On E85 it makes 326 hp and 348 lb-ft.",KB('chevrolet/tahoe',2011),None,1)])
-on('gm|GMC|Yukon','Chevrolet_Tahoe')
-R([(v53,2009,310,335,'SLE / SLT','5.3L flex-fuel V8',"KBB's 2009 page prints this for some trims and 320 hp for others.",KB('gmc/yukon',2009)),
-   (v53,(2010,2014),320,335,'SLE / SLT','5.3L flex-fuel V8',"Read on KBB's 2010 to 2014 pages.",KB('gmc/yukon',2010),None,1)])
-yn(2012,2012,'Heated leather front seats become standard on the SLT.','https://www.carvana.com/buy/2012-gmc-yukon/')
-# ---------------------------------------------------------------- Ford Ranger, Explorer
-on(F+'Ranger')
-differ('ford:lima',1983,73,"The Ranger Station's four-cylinder table gives the 2.0L 73 hp / 107 lb-ft for 1983 to 1986, then 80 hp / 106 lb-ft for 1987 and 1988. Wikipedia keeps 73 hp to the end.")
-differ('ford:lima',1985,90,"Horsepower agrees, but The Ranger Station prints two torque figures: 134 lb-ft at 2,000 rpm in its engine ratings and 130 lb-ft at 1,800 rpm in its four-cylinder guide.")
-differ('ford:cologne40ohv',1990,160,"The Ranger Station's engine table gives the 4.0L 155 hp / 220 lb-ft for 1990 and 1991, then 160 hp / 220 lb-ft from 1992. Wikipedia gives 160 hp from the start.")
-on(F+'Explorer','Ford_Explorer');w50='ford:windsor302'
-G98='https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/98expog1e.pdf';G99='https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/99expog1e.pdf'
-R([(w50,1996,210,280,'XLT four-door, two-wheel drive','5.0L V8','First year for the V8.','w',None,1),
-   (w50,1997,211,274,'XLT and up, not XL','5.0L V8, all-wheel drive available','',cc('ford-explorer-1997/specs/104772'),None,1),
-   (w50,(1998,1999),215,288,'XLT and up, not XL','5.0L V8',"Read in Ford's 1998 and 1999 owner's guides.",G98,None,1),
-   (w50,(2000,2001),215,0,'XLT and up, not XL','5.0L V8',"The article says output rose to 215 hp, and gives no torque with it.",'w',None,1)])
-differ(w50,1996,210,"Wikipedia's table prints 210 hp / 280 lb-ft for every year from 1996 to 2001. Its text says 215 hp from 1997, and Ford's 1998 and 1999 owner's guides print 215 hp / 288 lb-ft.")
-differ(w50,1997,211,"Cars.com prints 211 hp / 274 lb-ft for 1997. Wikipedia's text says the V8 went to 215 hp that year.")
-yn(1996,1996,'A 5.0L V8 becomes an option, at first only on the two-wheel-drive XLT four-door.');yn(1997,1997,'The V8 spreads to nearly every trim except the XL and can be had with all-wheel drive. The V6 trucks get a five-speed automatic.')
-fill('ford:cologne40ohv',1997,160,225,G98,"Ford's 1998 owner's guide")
-# ---------------------------------------------------------------- F-100
-on(F+'F-100')
-FV='https://www.fordification.info/tech/vin61-62.htm'
-# ================================================================ CARS
-# ---------------------------------------------------------------- Camaro 1973-81
-on(CH+'Camaro','Chevrolet_Camaro_(second_generation)')
-TE=lambda y:'https://www.teufert.net/camaro/%d.htm'%y
-a14='gm:atlas14';a15='gm:atlas15';b305='gm:sbc305c'
-CA="California cars: %s."
-L=[(a14,1973,100,175,'Sport Coupe','250 six'),('gm:sbc307',1973,115,205,'Sport Coupe','307 V8, two-barrel'),(a15,1973,145,255,'Type LT (standard) / Sport Coupe','350 V8, two-barrel (L65)','The standard V8 with the Type LT.'),(a15,1973,175,260,'Sport Coupe / Type LT','350 V8, four-barrel (L48)'),
- (a14,1974,100,175,'Sport Coupe','250 six'),(a15,1974,145,250,'Sport Coupe / Type LT','350 V8, two-barrel (L65)','Not sold in California.'),(a15,1974,160,250,'Sport Coupe / Type LT','350 V8, four-barrel (LM1)','California only.'),(a15,1974,185,270,'Sport Coupe / Type LT','350 V8, four-barrel (L48)'),(a15,1974,245,280,'Z28','350 V8, four-barrel','Last Z28 until 1977.'),
- (a14,1975,105,185,'Sport Coupe','250 six'),(a14,1976,105,185,'Sport Coupe','250 six'),(b305,1976,140,245,'Sport Coupe / Type LT','305 V8, two-barrel (LG3)','First year for the 305.'),
- (a14,1977,110,195,'Sport Coupe / Type LT','250 six',CA%'90 hp and 180 lb-ft'),
- (a14,1978,110,195,'Sport Coupe / Rally Sport / Type LT','250 six',CA%'90 hp and 175 lb-ft'),(b305,1978,145,245,'Sport Coupe / Rally Sport / Type LT','305 V8, two-barrel (LG3)',CA%'135 hp and 240 lb-ft'),(a15,1978,170,270,'Sport Coupe / Rally Sport / Type LT','350 V8, four-barrel (LM1)',CA%'160 hp and 260 lb-ft'),
- (a14,1979,115,200,'Sport Coupe / Rally Sport / Berlinetta','250 six','Last year for the inline six. '+CA%'90 hp and 175 lb-ft'),(b305,1979,130,245,'Sport Coupe / Rally Sport / Berlinetta','305 V8, two-barrel (LG3)',CA%'125 hp and 235 lb-ft'),(a15,1979,170,270,'Sport Coupe / Rally Sport / Berlinetta','350 V8, four-barrel (LM1)',CA%'165 hp and 260 lb-ft'),(a15,1979,175,270,'Z28','350 V8, four-barrel',CA%'170 hp and 265 lb-ft'),
- ('gm:v6229',1980,115,175,'Sport Coupe / Rally Sport / Berlinetta','229 V6'),('gm:buick231',1980,110,190,'Sport Coupe / Rally Sport / Berlinetta','231 V6','California only.'),('gm:sbc267',1980,120,215,'Sport Coupe / Rally Sport / Berlinetta','267 V8, two-barrel'),(b305,1980,155,240,'Sport Coupe / Rally Sport / Berlinetta','305 V8, four-barrel (LG4)',CA%'155 hp and 230 lb-ft'),(b305,1980,165,245,'Z28 (California)','305 V8, four-barrel (LG4)','Standard in the California Z28 for the first time.'),(a15,1980,190,280,'Z28','350 V8, four-barrel (LM1)','The strongest since 1974.'),
- ('gm:v6229',1981,110,170,'Sport Coupe / Berlinetta','229 V6'),('gm:buick231',1981,110,190,'Sport Coupe / Berlinetta','231 V6','California only.'),('gm:sbc267',1981,115,200,'Sport Coupe / Berlinetta','267 V8, two-barrel'),(b305,1981,150,240,'Sport Coupe / Berlinetta','305 V8, four-barrel (LG4)')]
-R([(r[0],r[1],r[2],r[3],r[4],r[5],r[6] if len(r)>6 else '',TE(r[1])) for r in L])
-for e,y,h,t in((a15,1973,245,280),(a15,1975,145,250),(a15,1975,155,250),(a15,1981,175,275)): fill(e,y,h,t,TE(y),'Teufert.net')
-P=lambda n:'{:,}'.format(n)
-for y,n,x in((1973,96751,'32,327 of them were the new Type LT'),(1974,151008,'48,963 were the Type LT'),(1975,145770,'39,843 were the Type LT. There was no Z28'),(1976,182959,'52,421 were the Type LT'),(1977,218853,'14,349 were the returning Z28'),(1978,272631,'54,907 were the Z28 and 17,598 had the Rally Sport package'),(1979,282571,'84,877 were the Z28, 67,236 the new Berlinetta and 19,101 the Rally Sport'),(1980,152005,'45,137 were the Z28, 26,679 the Berlinetta and 12,015 the Rally Sport'),(1981,126139,'43,272 were the Z28 and 20,253 the Berlinetta')):
-    yn(y,y,'%s Camaros were built. %s.'%(P(n),x),TE(y))
-yn(1974,1974,'Larger bumpers take the length from 188.5 to 195.4 inches.',TE(1974))
-yn(1980,1980,'California Z28s switch to a 165 hp 305, while the 350 elsewhere goes up to 190 hp.',TE(1980))
-tr([('Rally Sport',1978,1980,'Offered on the Sport Coupe, and in 1978 on the Type LT too.',TE(1978))])
-TG=lambda y:'https://www.thirdgen.org/%d-pontiac-firebird/'%y
-C83='https://www.thirdgen.org/1983-chevy-camaro/'
-on(CH+'Camaro','Chevrolet_Camaro_(third_generation)')
-yn(1983,1983,'154,831 were built: 63,806 Sport Coupes, 27,925 Berlinettas and 62,650 Z28s.',C83)
-tp='gm:tpi';l03='gm:l03';l69='gm:l69';v28='gm:gm60v6';id4='gm:ironduke'
-fill(tp,1987,190,295,TG(1987),'ThirdGen.org');fill(tp,1987,215,295,TG(1987),'ThirdGen.org');fill(b305,1982,145,240,TG(1982),'ThirdGen.org')
-IZ='Z28 / IROC-Z'
-R([(b305,1986,155,245,'Sport Coupe / Berlinetta','5.0L V8, four-barrel (LG4)','',TG(1986)),(tp,1986,190,285,IZ,'5.0L TPI V8 (LB9), automatic','',TG(1986)),(b305,1987,165,245,'LT','5.0L V8, four-barrel (LG4), automatic','',TG(1987)),(b305,1987,170,250,IZ,'5.0L V8, four-barrel (LG4)','Last year for a carburetor.',TG(1987)),
-   (tp,1989,195,295,'IROC-Z','5.0L TPI V8 (LB9), automatic','',TG(1989)),(tp,1989,220,290,'IROC-Z','5.0L TPI V8 (LB9), manual','',TG(1989)),(tp,1989,240,345,'IROC-Z','5.7L TPI V8 (L98), automatic, performance axle (G92)','',TG(1989)),(tp,1990,230,300,'IROC-Z','5.0L TPI V8 (LB9), manual, performance axle (G92)','',TG(1990)),(tp,1991,230,300,'Z28','5.0L TPI V8 (LB9), manual, performance axle (G92)','',TG(1991)),(tp,1992,230,300,'Z28','5.0L TPI V8 (LB9), manual, performance axle (G92)','',TG(1992))])
-differ(tp,1986,190,"Wikipedia's text and ThirdGen.org's table both give the 1986 TPI 305 190 hp. Wikipedia's own table keeps the 1985 figure of 215 hp.")
-tm([(EP,'TPI',"Tuned Port Injection: long intake runners and an injector for each cylinder. It came on the 305 (LB9) from 1985 and the 350 (L98) from 1987.",TG(1987)),
-    (DT,'G92','The performance axle option. On 1989 and later five-speed TPI 305 cars it went with the freer-breathing 230 hp version.',TG(1989)),
-    (EP,'LG4, L69, LB9, L98, L03',"The V8 order codes of 1982 to 1992. LG4 is the ordinary four-barrel 305, L69 the high-output 305, LB9 the injected 305, L98 the injected 350 and L03 the simpler throttle-body 305.",TG(1988)),
-    (NH,'LT, LM1, L48, L65',"Second-generation names. Type LT was the luxury model of 1973 to 1978. L65 is the two-barrel 350, LM1 and L48 the four-barrel ones.",TE(1974))])
-# ---------------------------------------------------------------- Firebird 1982-92
-on('gm|Pontiac|Firebird','Pontiac_Firebird_(third_generation)')
-TN="ThirdGen.org says of its 1992 table that these are Camaro ratings and that the Firebird's intake costs it about 5 to 10 hp."
-F_='Firebird';FT='Formula / Trans Am';G3='Formula / Trans Am / GTA'
-L=[(id4,1984,92,134,F_,'2.5L four'),(v28,1984,107,145,'Firebird / S/E','2.8L V6, two-barrel'),(b305,1984,150,240,'S/E / Trans Am','5.0L V8, four-barrel (LG4)'),
- (id4,1985,88,132,F_,'2.5L four','Last year for the four.'),(b305,1985,155,245,'Firebird / S/E / Trans Am','5.0L V8, four-barrel (LG4)'),(l69,1985,190,240,'Trans Am','5.0L H.O. V8 (L69), manual'),
- (v28,1986,135,160,'Firebird / S/E','2.8L V6, fuel injected (LB8)','Now the standard engine.'),(b305,1986,155,245,'Firebird / S/E','5.0L V8, four-barrel (LG4)'),(b305,1986,165,250,'Trans Am','5.0L V8, four-barrel (LG4)'),(l69,1986,190,240,'Trans Am','5.0L H.O. V8 (L69)','Only 26 were built.'),(tp,1986,190,285,'Trans Am','5.0L TPI V8 (LB9), automatic',TN),
- (v28,1987,135,160,F_,'2.8L V6, fuel injected (LB8)'),(b305,1987,165,245,F_,'5.0L V8, four-barrel (LG4), automatic'),(b305,1987,170,250,'Firebird / Formula / Trans Am','5.0L V8, four-barrel (LG4)','Last year for a carburetor.'),(tp,1987,190,295,G3,'5.0L TPI V8 (LB9), automatic',TN),(tp,1987,215,295,G3,'5.0L TPI V8 (LB9), manual',TN),(tp,1987,225,330,G3,'5.7L TPI V8 (L98), automatic',TN),
- (tp,1988,195,295,FT,'5.0L TPI V8 (LB9), automatic',TN),(tp,1988,220,290,G3,'5.0L TPI V8 (LB9), manual',TN),(tp,1988,230,330,G3,'5.7L TPI V8 (L98), automatic',TN),
- (v28,1989,135,160,F_,'2.8L V6, fuel injected (LB8)'),(l03,1989,170,255,'Firebird / Formula / Trans Am','5.0L V8, throttle-body injection (L03)'),(tp,1989,195,295,FT,'5.0L TPI V8 (LB9), automatic',TN),(tp,1989,220,290,FT,'5.0L TPI V8 (LB9), manual',TN),(tp,1989,230,300,G3,'5.0L TPI V8 (LB9), manual, performance axle (G92)',TN),(tp,1989,230,330,FT,'5.7L TPI V8 (L98), automatic',TN),(tp,1989,240,345,G3,'5.7L TPI V8 (L98), automatic, performance axle (G92)',TN),
- (v28,1990,140,180,F_,'3.1L V6 (LH0)'),(l03,1990,170,255,'Firebird / Formula','5.0L V8, throttle-body injection (L03)'),(tp,1990,210,285,G3,'5.0L TPI V8 (LB9)',TN),(tp,1990,230,300,FT,'5.0L TPI V8 (LB9), manual, performance axle (G92)',TN),(tp,1990,245,345,G3,'5.7L TPI V8 (L98), automatic',TN),
- (v28,1991,140,185,F_,'3.1L V6 (LH0)'),(l03,1991,170,255,'Firebird / Formula','5.0L V8, throttle-body injection (L03)'),(tp,1991,205,285,G3,'5.0L TPI V8 (LB9)',TN),(tp,1991,230,300,G3,'5.0L TPI V8 (LB9), manual, performance axle (G92)',TN),(tp,1991,245,345,G3,'5.7L TPI V8 (L98), automatic',TN),
- (l03,1992,170,255,'Firebird / Formula','5.0L V8, throttle-body injection (L03)'),(tp,1992,205,285,G3,'5.0L TPI V8 (LB9)',TN),(tp,1992,230,300,G3,'5.0L TPI V8 (LB9), manual, performance axle (G92)',TN),(tp,1992,245,345,G3,'5.7L TPI V8 (L98), automatic',TN)]
-R([(r[0],r[1],r[2],r[3],r[4],r[5],r[6] if len(r)>6 else '',TG(r[1])) for r in L])
-R([(tp,(1991,1992),350,390,'Formula Firehawk (built by SLP)','5.7L TPI V8, modified by SLP','')])
-fill(v28,1982,102,142,TG(1982),'ThirdGen.org');fill(l03,1988,170,255,TG(1988),'ThirdGen.org')
-fill(id4,1982,90,132,TG(1982),'ThirdGen.org');fill('gm:lu5',1982,165,240,TG(1982),'ThirdGen.org');fill(l69,1984,190,240,TG(1984),'ThirdGen.org');fill(v28,1985,135,165,TG(1985),'ThirdGen.org')
-differ(tp,1985,210,"Wikipedia gives the Trans Am's TPI 305 210 hp. ThirdGen.org's text and table say 215 hp / 275 lb-ft, which is the Camaro rating.")
-differ(tp,1986,190,"Wikipedia says sources split between 210 hp and 190 hp for 1986. ThirdGen.org's table gives 190 hp / 285 lb-ft.")
-differ(tp,1987,215,"ThirdGen.org's table gives the manual TPI 305 215 hp and the automatic 190 hp. Wikipedia gives the engine 205 hp in the 1987 Firebird.")
-differ(tp,1987,225,"ThirdGen.org gives the first TPI 350 225 hp / 330 lb-ft. Wikipedia gives it 215 hp in the Firebird.")
-differ(tp,1989,230,"With the dual-converter exhaust (N10), Wikipedia gives the TPI 305 225 hp. ThirdGen.org's table gives 230 hp / 300 lb-ft.")
-differ(tp,1989,240,"With the dual-converter exhaust (N10), Wikipedia gives the TPI 350 235 hp. ThirdGen.org's table gives 240 hp / 345 lb-ft.")
-WT='w'
-tr([('S/E',1982,1986,'The luxury Firebird of the early third generation. It could be loaded with nearly every Trans Am option.',TG(1982)),('GTA',1987,1992,'The top Trans Am, in full the Trans Am GTA. It added gold 16-inch diamond-spoke wheels, seats with inflatable lumbar and side bolsters and body-color ground effects.',TG(1987)),
-    ('Recaro Trans Am',1982,1984,'Black and gold, with Recaro seats and WS6 suspension. 2,000 were built for 1982 and 1,321 for 1984.',TG(1984)),('15th Anniversary Trans Am',1984,1984,'1,500 built in white and blue, with the first 16-inch wheels on this generation, a gray and white leather Recaro interior and T-tops.',TG(1984)),
-    ('GTA Notchback',1988,1988,'A GTA option that swaps the big glass hatch for a fiberglass lid with a small upright window. 718 were built for 1988.',TG(1988)),('1LE',1988,1992,'The factory road-racing package. Only a handful were built: 3 for 1988, 26 for 1989, 4 for 1990, 52 for 1991 and 31 for 1992.',TG(1989)),
-    ('Firehawk',1991,1992,'A Formula rebuilt by SLP with a 350 hp TPI 350 and a six-speed ZF manual.',TG(1992)),('Convertible',1991,1992,'The factory convertible returned for 1991, converted by ASC.',TG(1991))])
-for y,t in((1982,'116,364 were built: 41,683 base cars, 21,719 S/Es and 52,962 Trans Ams.'),(1984,'128,304 were built: 62,621 base cars, 10,309 S/Es and 55,374 Trans Ams.'),(1985,'95,880 were built, 44,028 of them Trans Ams. All get a new nose and dashboard.'),(1986,'110,465 were built, 48,870 of them Trans Ams. A center high brake lamp is added and the V6 becomes the standard engine.'),
- (1987,'88,612 were built, with 13,164 of the reborn Formula and 11,102 of the new Trans Am GTA. The 5.7L TPI V8 arrives.'),(1988,'62,445 were built. The throttle-body L03 replaces the last carbureted V8.'),(1989,'64,409 were built. Rear shoulder belts and a chip-in-key theft system are added. Four-wheel-disc cars get bigger rotors.'),(1990,'A short model year of 20,553 cars. A driver airbag becomes standard.'),
- (1991,'51,184 were built. The nose is restyled after the Banshee show car, and the convertible returns.'),(1992,'27,569 were built. Last year of the third generation.')): yn(y,y,t,TG(y))
-tm([(EP,'TPI',"Tuned Port Injection: long intake runners and an injector for each cylinder. The 305 (LB9) had it from 1985 and the 350 (L98) from 1987.",TG(1987)),
-    (DT,'WS6','The handling package: four-wheel disc brakes, stiffer springs, thicker sway bars and quicker steering. It began on the S/E and Trans Am.',TG(1982)),
-    (DT,'G92 and N10','G92 is the performance axle. N10 is the dual-converter exhaust that freed up extra power on some TPI cars from 1989.',TG(1991)),
-    (NH,'GTA','Short for Gran Turismo Americano, the top Trans Am from 1987.'),
-    (EP,'LG4, L69, LB9, L98, L03',"The V8 order codes. LG4 is the ordinary four-barrel 305, L69 the high-output 305, LB9 the injected 305, L98 the injected 350 and L03 the throttle-body 305.",TG(1988))])
-# ---------------------------------------------------------------- Buick Regal and Grand National
-b38='gm:b38t'
-RG=[(b38,(1984,1985),200,300,'Grand National / T-Type','3.8L turbo V6, sequential injection'),(b38,1986,235,330,'Grand National / T-Type','3.8L intercooled turbo V6'),(b38,1987,245,355,'Grand National / Turbo T / WE4 / Limited','3.8L intercooled turbo V6'),(b38,1987,276,360,'GNX','3.8L intercooled turbo V6, finished by McLaren/ASC','The article says the true output was closer to 300 hp and 420 lb-ft.')]
-on('gm|Buick|Regal','Buick_Regal');R(RG)
-fill('gm:buick231t',1983,180,280,W+'Buick_Regal',"Wikipedia's Buick Regal article")
-fill('gm:l67',1997,240,280,cc('buick-regal-1997/specs/103484'),CC)
-differ('gm:l36',1999,200,"KBB's 1999 and 2000 pages print 200 hp / 225 lb-ft for the LS. Cars.com's 1999 LS page prints 195 hp / 220 lb-ft, the 1998 figure.")
-tr([('Grand National',1982,1987,'Named after the NASCAR series Buick had been winning. The 1982 cars were gray. From 1984 it came only in black, with a turbo V6. None for 1983.'),('T-Type',1983,1986,'The turbo Regal without the Grand National paint. It replaced the Sport Coupe.'),
-    ('Turbo T',1987,1987,'The 1987 sport package that replaced the T-Type.'),('WE4',1987,1987,'A lighter Turbo T with aluminum rear drums and bumper supports. 1,547 were built.'),('GNX',1987,1987,'547 Grand Nationals reworked by McLaren and ASC, with a bigger turbocharger, a new rear axle setup, fender vents and black mesh wheels.')])
-yn(1984,1984,'The Grand National returns in all-black paint with a sequentially injected turbo V6. 2,000 were built.');yn(1986,1986,'An air-to-air intercooler takes the turbo V6 to 235 hp. 5,512 Grand Nationals and 2,384 T-Types were built.')
-yn(1987,1987,'Last rear-wheel-drive Regal. The turbo engine becomes available on any Regal, even the Limited, and 27,590 turbo cars were built.')
-on('gm|Buick|Grand National','Buick_Regal');R([RG[0][:4]+('Grand National',RG[0][5])])
-core.ABOUT['gm|Buick|Grand National']={'s':"The black turbocharged Regal of 1984 to 1987, and the 1982 special that came before it.",'note':"It was always a Regal, so the Regal page lists it too. (Wikipedia)",'g':[['1982','First cars','Charcoal and silver, most with a 4.1L V6'],['1984–1985','All black','200 hp turbo V6'],['1986–1987','Intercooled','235, then 245 hp; GNX 276 hp']]}
-yn(1984,1984,'All-black paint and a fuel-injected turbo V6. 2,000 were built.');yn(1986,1986,'An intercooler adds 35 hp. 5,512 were built.');yn(1987,1987,'Up 10 hp again. 547 cars became the GNX.')
-tr([('Grand National',1984,1987,'The regular model, in black only.'),('GNX',1987,1987,'547 cars reworked by McLaren and ASC, rated at 276 hp.')])
-tm([(NH,'Grand National','Named after the NASCAR Winston Cup Grand National Series, where Buick won the Manufacturers Cup in 1981 and 1982.'),(NH,'GNX','Grand National Experimental, the last and quickest version.')])
-# ---------------------------------------------------------------- other GM cars
-on(CH+'Malibu','Chevrolet_Malibu')
-R([('gm:v3100',(2000,2003),170,190,'Base / LS','3.1L V6','The stronger engine arrived during the 1999 model year and became the only one for 2000.')])
-yn(2000,2000,'New grille with a chrome center bar. The V6 becomes the only engine.')
-on(CH+'Impala');fill('gm:l36',2000,200,225,cc('chevrolet-impala-2000/specs/11070'),CC)
-on(CH+'Monte Carlo');fill('gm:lq1',1997,215,220,cc('chevrolet-monte_carlo-1997/specs/103533'),CC);fill('gm:l36',2000,200,225,cc('chevrolet-monte_carlo-2000/specs/11068'),CC)
-on('gm|Pontiac|Grand Prix');fill('gm:v3100',1997,160,185,cc('pontiac-grand_prix-1997/specs/104172'),CC)
-NS=W+'Northstar_engine_series';NW="Wikipedia's Northstar engine article"
-on('gm|Cadillac|Eldorado');fill('gm:ld8',1994,295,290,NS,NW);fill('gm:ld8',1995,300,295,NS,NW)
-on('gm|Cadillac|Seville');fill('gm:ld8',1995,300,295,NS,NW)
-on(CH+'Monza')
-VG=W+'Chevrolet_Vega';VW_="Wikipedia's Chevrolet Vega article"
-for y,h,t in((1975,78,120),(1975,87,122),(1976,70,120),(1976,84,122)): fill('gm:vega23',y,h,t,VG,VW_)
-on(CH+'Caprice','Chevrolet_Caprice')
-XG='The gross figure. 1971 was the one year Chevrolet quoted both ways.'
-R([('gm:sbc400',1971,255,390,'Caprice','400 V8, two-barrel (gross)'),('gm:atlas16',1971,300,400,'Caprice','402 V8 (Turbo-Jet 400), four-barrel (gross)'),('gm:ls5c3',1971,365,465,'Caprice','454 V8, four-barrel (gross)')],b='g')
-CW=W+'Chevrolet_Caprice';CN="Wikipedia's Chevrolet Caprice article"
-fill('gm:sbc400',1972,170,325,CW,CN);fill('gm:atlas16',1972,210,320,CW,CN);fill('gm:ls5c3',1972,230,360,CW,CN)
-eng('gm','saab900v6','2.5L V6 (Saab 900)','2.5 V6','V6','g','The V6 option in the second-generation Saab 900, sold with an automatic.')
-on('gm|Saab|900');R([('gm:saab900v6',1997,170,167,'SE V6','2.5L V6, automatic','',cc('saab-900-1997/specs/104216'))])
-fill('gm:saab20t',1994,185,194,cc('saab-900-1997/specs/104215'),CC)
-on('checker|Checker|Marathon');fill(a14,1965,140,220,W+'Chevrolet_Turbo-Thrift_engine',"Wikipedia's Turbo-Thrift engine article")
-on('stellantis|AMC|Javelin');fill('stellantis:amcv8',1970,325,425,W+'AMC_Javelin',"Wikipedia's AMC Javelin article")
-# ---------------------------------------------------------------- Lincoln Continental
-on('ford|Lincoln|Continental');mel='ford:mel430';CN6='https://carnut.com/specs/gen/linc60.html'
-fill(mel,1961,300,465,'https://www.topspeed.com/cars/lincoln/1961-lincoln-continental-ar15800.html','TopSpeed')
-for y,h,t in((1964,320,465),(1965,320,465),(1966,340,485),(1967,340,485),(1968,340,485)): fill(mel,y,h,t,CN6,'Carnut')
-fill('ford:v460',1968,365,500,CN6,'Carnut');fill('ford:v460',1972,212,342,'https://www.jegs.com/tech-articles/the-ford-460-big-block-engine-guide-for-optimal-horsepower-torque/','JEGS')
-R([('ford:v460',1969,365,500,'Sedan / Hardtop Coupe','460 V8, four-barrel','',CN6,'g')])
-for y,h in((1961,300),(1962,300),(1963,320)): differ(mel,y,h,"ConceptCarz lists %d hp for %d. Carnut's table lists the 430 at 315 hp / 465 lb-ft for every year from 1960 to 1963%s."%(h,y,', while TopSpeed also gives the 1961 car 300 hp' if y==1961 else ''))
-# ---------------------------------------------------------------- Ford cars
-on(F+'Thunderbird','Ford_Thunderbird_(ninth_generation)')
-R([('ford:essex38',1983,110,0,'Base / Heritage','3.8L V6'),(w50,1983,140,0,'Base / Heritage','5.0L V8'),('ford:lima23t',(1985,1986),155,0,'Turbo Coupe','2.3L turbo four'),('ford:lima23t',(1987,1988),150,0,'Turbo Coupe','2.3L intercooled turbo four, automatic','Turbo boost was cut to protect the transmission.')])
-tr([('Turbo Coupe',1983,1988,'The performance Thunderbird, with a turbo four, a five-speed manual and a limited-slip differential.'),('Heritage',1983,1983,'The dressier version, renamed élan for 1984.'),('élan',1984,1986,'The dressier version, called Heritage in 1983.'),('Fila',1984,1984,'Two-tone white and gray with red and blue pinstripes, a white leather interior and Fila badges.'),('30th Anniversary Edition',1985,1985,'Unique blue paint and stripes on a loaded car. Most had the 5.0L V8.')])
-yn(1983,1983,'Smooth new body, down in size. The Turbo Coupe brings the first manual transmission since 1960.');yn(1984,1984,'The Turbo Coupe can be had with a three-speed automatic. The Heritage becomes the élan.');yn(1985,1985,'New instrument panel, grille and taillamps. The Turbo Coupe goes up to 155 hp.')
-yn(1987,1987,'The Turbo Coupe gains an intercooler, antilock disc brakes and automatic ride control. It was the Motor Trend Car of the Year.')
-on(F+'Mustang','Ford_Mustang_(second_generation)')
-tr([('King Cobra',1978,1978,'A V8-only limited edition of 4,313 cars, with a deep air dam, stripes and a cobra decal on the hood.')]);yn(1978,1978,'Last year of the Mustang II, marked by the King Cobra.')
-on(F+'Falcon','Ford_Falcon_(North_America)');yn(1962,1962,'New grille, front bumper and taillights give it a more angular look.')
-on('stellantis|Plymouth|Valiant','Plymouth_Valiant');yn(1962,1962,'The instrument cluster is new, with an asymmetric layout.')
-on('gm|Buick|Skylark','Buick_Skylark')
-yn(1962,1962,'The Skylark becomes a model of its own, as a convertible or a pillarless hardtop. Its 215 V8 makes 190 hp.');yn(1963,1963,'Boxier new sheet metal adds five inches of length. The 215 V8 rises to 200 hp.')
-DA='stellantis|Dodge|Dart (classic A-body)';on(DA,'Dodge_Dart');a17='stellantis:atlas17'
-R([(a17,(1964,1965),180,0,'Dart','273 V8, two-barrel'),(a17,1965,235,0,'Dart / GT / Charger 273','273 V8, four-barrel')],b='g')
-tr([('Charger 273',1965,1965,'Yellow Dart GT hardtops with black interiors and the four-barrel 273. They were the first Dodges to wear the Charger name.'),('D-Dart',1966,1966,'A Dart GT built for D/Stock drag racing, with its 273 tuned to 275 hp.')])
-yn(1964,1964,'The 273 V8 joins the two slant sixes, a little into the model year. Last year for the push-button automatic.');yn(1965,1965,'A 235 hp four-barrel version of the 273 is new.')
-tm([(EP,'Commando and Charger 273','The same four-barrel 273 V8. Plymouth sold it as the Commando and Dodge as the Charger.')])
-# ---------------------------------------------------------------- Honda, Mazda, Mitsubishi, Subaru, Suzuki, Toyota
-HN='https://hondanews.com/en-US/honda-automobiles/releases/'
-H4=HN+'release-5b0124065ec8cad213f5b7004c34c996-1998-honda-accord-sedan-specifications';H6=HN+'release-64e45b2dccf777411b57bd004c34c996-1998-honda-accord-v-6-sedan-specifications'
-on('honda|Honda|Accord');R([('honda:f23',1998,150,152,'LX / EX','2.3L VTEC four','',H4)]);fill('honda:j30na',1998,200,195,H6,'Honda')
-on('mazda|Mazda|MX-6');MX=W+'Mazda_MX-6'
-for y in(1993,1997): fill('mazda:millenia25',y,164,160,MX,"Wikipedia's Mazda MX-6 article")
-differ('mazda:millenia25',1996,160,"KBB's 1996 page prints 160 hp / 156 lb-ft. Wikipedia's table gives 164 hp / 160 lb-ft for 1993 to 1997, though its text says power fell to 160 hp after 1995.")
-on('mazda|Mazda|626');differ('mazda:mazda20fs',1997,114,"KBB's 1997 page prints 114 hp for the 2.0L four. Cars.com's 1997 LX page prints 118 hp / 127 lb-ft.")
-on('mitsubishi|Mitsubishi|Mirage');fill('mitsubishi:mir15',1998,92,93,cc('mitsubishi-mirage-1998/specs/105507'),CC)
-on('suzuki|Suzuki|Sidekick');fill('suzuki:j18a',1996,120,114,cc('suzuki-sidekick-1997/specs/104283'),CC)
-on('toyota|Toyota|Solara');fill('toyota:1mzfe',1999,200,214,cc('toyota-camry_solara-1999/specs/107345'),CC)
-C1='https://www.cars101.com/'
-on('subaru|Subaru|Legacy');fill('subaru:ej25',1996,155,140,C1+'subaru_legacy_archive95_97.html','Cars101');fill('subaru:ej25',1997,165,162,C1+'subaru_legacy_archive98_99.html','Cars101')
-on('subaru|Subaru|Impreza');fill('subaru:ej22',1995,135,140,C1+'impreza_archive93_96.html','Cars101');fill('subaru:ej25',1998,165,162,C1+'impreza_archive97-99.html','Cars101')
-R([('subaru:ej25',1999,165,166,'2.5 RS','2.5L Phase II boxer four','Shares its engine with the 1999 Forester.',C1+'impreza_archive97-99.html',None,1)])
-yn(1999,1999,'The 2.5 RS moves to the Phase II engine shared with the Forester.',C1+'impreza_archive97-99.html')
-# ---------------------------------------------------------------- Volkswagen
-VK='vw|Volkswagen|';i4='vw:i420';td='vw:tdi19';t18='vw:ea113_18t';vr='vw:vr628'
-def vc(m,y,i): return cc('volkswagen-%s-%d/specs/%d'%(m,y,i))
-on(VK+'Golf');R([(i4,1997,115,122,'GL','2.0L four','',vc('golf',1997,104391)),(td,1999,90,155,'GL TDI','1.9L turbo-diesel four','',vc('golf',1999,107446))])
-fill(td,2000,90,155,vc('golf',2000,7651),CC);fill(t18,2000,150,155,vc('golf',2000,7657),CC)
-on(VK+'Jetta');R([(td,1997,90,149,'TDI','1.9L turbo-diesel four','',vc('jetta',1997,104424)),(i4,1999,115,122,'GL / Wolfsburg','2.0L four','',vc('jetta',1999,107427)),(vr,1999,174,181,'GLS V6','2.8L VR6','The new, fourth-generation body. The last GLX of the old body made 172 hp.',vc('jetta',1999,107440)),(t18,2000,150,155,'GLS Turbo','1.8L turbo four','',vc('jetta',2000,7685))])
-fill(td,1998,90,149,vc('jetta',1998,105879),CC);fill(td,2000,90,155,vc('jetta',2000,7679),CC);fill(vr,1995,172,173,vc('jetta',1997,104419),CC)
-differ(td,1999,90,"KBB's 1999 page prints 90 hp / 149 lb-ft, the older engine's figure. Cars.com's 1999 GL TDI page prints 90 hp / 155 lb-ft.")
-on(VK+'Passat');fill(vr,1997,172,173,vc('passat',1997,104439),CC);fill('vw:v628',1998,190,206,vc('passat',1998,105891),CC);fill(td,1998,90,155,vc('passat',1998,105897),CC)
-on(VK+'New Beetle');fill(td,1998,90,149,vc('new_beetle',1998,105848),CC);fill(t18,1999,150,162,vc('new_beetle',1999,107402),CC)
-R([(td,1999,90,155,'GLS TDI','1.9L turbo-diesel four','',vc('new_beetle',1999,107395),None,1)])
+X='https://xr793.com/wp-content/uploads/';FD='https://www.fordification.com/'
+B53,B54,B57,B62,B66,B70=X+'2022/08/1953-Ford-F-100-Trucks.pdf',X+'2016/11/1954-Ford-F100.pdf',X+'2020/08/1957-Ford-Light-Duty-Trucks.pdf',X+'2020/08/1962-Ford-F-100-Trucks-Rev.pdf',X+'2020/11/1966-Ford-F-100-F-250-4WD-Trucks-Rev.pdf',X+'2020/11/1970-Ford-Light-Truck-Sales-Features.pdf'
+ST68=FD+'downloads/PDFs/Ford%20Shop%20Tips%20-%201968%20Vol6%20No1.pdf'
+B90,B93,BR94,BR95=X+'2016/10/1990-Ford-F-Series.pdf',X+'2022/11/1993-Ford-Commercial-Trucks-Pickups-Chassis.pdf',X+'2022/12/1994-Ford-Bronco-Fold-Out.pdf',X+'2016/10/1995-Ford-Bronco.pdf'
+C11,C12,G13=X+'2016/10/2011-Ford-Comercial-Truck.pdf',X+'2016/10/2012-Ford-Super-Duty-Chassis-Cab.pdf',X+'2022/05/2013-Ford-RV-Trailer-Towing-Guide.pdf'
+G17='https://pictures.dealer.com/chastangfordfd/512847420a0e0acc50b3c5429ed35849.pdf'
+VIN=lambda y:FD+'tech/VIN%s.htm'%y
+RS22='https://www.therangerstation.com/tech/1983-1987-ford-ranger-2-2-2-3-diesels/'
+STU='https://studebakerdriversclub.com/wp-content/uploads/2020/03/A-Brief-History-of-Studebaker-Trucks.pdf'
+FB="Ford's brochure"
+TQDEL=[]
+# ================================================================ FORD F-SERIES
+YB,M6,F8='ford:yblock','ford:mileage6','ford:flat8'
+on('ford|Ford|F-100','Ford_F-Series_(second_generation)')
+fill('ford:six215',1953,101,185,B53,"Ford's 1953 brochure");fill(M6,1954,115,193,B54,"Ford's 1954 brochure");fill(YB,1954,130,214,B54,"Ford's 1954 brochure")
+R([(M6,1955,115,0,'F-100','223 six','',None,'g',True),(YB,1955,130,0,'F-100','239 Y-block V8','',None,'g',True)])
+for m in('F-100','F-250','F-350'):
+    on('ford|Ford|'+m,'Ford_F-Series_(fifth_generation)')
+    TQDEL+=['%s|ford|Ford|%s|1967|%d'%(e,m,h) for e,h in(('ford:thrift6',105),)]
+    two=' Ford fitted the 390 only to two-wheel-drive trucks.'
+    R([('ford:i6300',1967,170,0,m,'300 inline-six','','%s'%VIN(67),'u',True),
+       ('ford:i6300',(1968,1971),165,294,m,'300 inline-six',"Ford's 1970 sales book. Ford's 1968 Shop Tips magazine still prints 170 hp / 283 lb-ft.",B70,'u'),
+       ('ford:i6300',1972,165,0,m,'300 inline-six','',VIN(72),'u',True),('ford:six240',1972,121,0,m,'240 inline-six','The 1972 rating is lower than the 150 hp of 1967 to 1971.',VIN(72),'u'),
+       ('ford:fetruck',1972,196,0,m,'360 V8','The 1972 rating is lower than the 215 hp of 1968 to 1971.',VIN(72),'u'),('ford:fetruck',1972,201,0,m,'390 V8','The 1972 rating is lower than the 255 hp of 1968 to 1971.'+two,VIN(72),'u')],site="FORDification's VIN table")
+    core.ROWS['ford:i6300'][-2][7]['note']=core.ROWS['ford:i6300'][-2][7]['note'].replace("FORDification's VIN table:","Ford's 1970 truck sales book:")
+    fill('ford:i6300',1967,170,283,ST68,"Ford's Shop Tips magazine")
+    if m!='F-100':
+        fill('ford:fetruck',1968,215,327,B70,"Ford's 1970 sales book");fill('ford:fetruck',1968,255,376,B70,"Ford's 1970 sales book")
+    yn(1967,1967,"New body and frame design. Ford's VIN codes for 1967 to 1972 list the 240 and 300 sixes and V8s only. Wikipedia also lists a 170 six for these years, which those codes and Ford's 1970 sales book leave out.",VIN(67))
+    yn(1972,1972,'Most engines carry lower ratings than in 1971: 121 hp for the 240, 196 for the 360 and 201 for the 390. The 390 comes only with two-wheel drive.',VIN(72))
+on('ford|Ford|F-100','Ford_F-Series_(fifth_generation)')
+R([('ford:windsor302',1972,154,0,'F-100','302 V8','The 1972 rating is lower than the 205 hp of 1969 to 1971.',VIN(72),'u')],site="FORDification's VIN table")
+yn(1969,1969,'The 302 V8 arrives partway through the model year, and only in the F-100.',B70)
+for m in('F-250','F-350'):
+    on('ford|Ford|'+m,'Ford_F-Series_(fifth_generation)');yn(1969,1969,"Ford's 1970 sales book offers the new 302 V8 only in the F-100, not in this truck.",B70)
+for m in('F-100','F-250'):
+    on('ford|Ford|'+m,'Ford_F-Series_(fourth_generation)')
+    fill('ford:i6300',1965,170,283,B66,"Ford's 1966 four-wheel-drive brochure");fill('ford:fetruck',1964,208,315,B66,"Ford's 1966 four-wheel-drive brochure")
+    yn(1966,1966,"Ford's four-wheel-drive brochure prints both ratings. Gross: 150, 170 and 208 hp. Net, as fitted in the truck: 129 hp / 218 lb-ft for the 240, 150 / 272 for the 300 and 172 / 295 for the 352.",B66)
+for m in('F-250','F-350'):
+    on('ford|Ford|'+m,'Ford_F-Series_(third_generation)')
+    r=[(M6,1957,139,207,m,'223 six','',B57,'g'),(YB,1957,171,260,m,'272 Y-block V8','',B57,'g')]
+    if m=='F-350': r.append((YB,1957,181,262,m,'272 Y-block V8 · dual rear wheels only','',B57,'g'))
+    R(r,site="Ford's 1957 light-duty truck brochure")
+    yn(1957,1957,'New third generation, with the smooth-sided Styleside bed.')
+for m,g in(('F-250',0),('F-350',0)):
+    on('ford|Ford|'+m)
+    differ('ford:i6300',1987,150,"Wikipedia, used here, prints 150 hp / 265 lb-ft. Ford's 1990 brochure prints 150 hp / 260 lb-ft, and keeps 145 hp / 265 lb-ft for F-150s with the 3.08 axle.")
+    differ('ford:idi',1983,170,"Wikipedia, used here, prints 315 lb-ft for every year of the 6.9L diesel. Blue Oval Trucks gives 315 lb-ft for 1983 and 338 lb-ft for 1984 to 1987.")
+on('ford|Ford|F-150');differ('ford:i6300',1990,145,"Ford's 1990 brochure prints 145 hp / 265 lb-ft with the 3.08 axle and 150 hp / 260 lb-ft with the others.")
+# ================================================================ FORD CHASSIS CABS, BRONCO, RANGER
+cab="Ford's 2011 commercial truck guide"
+for m in('F-350','F-450','F-550'):
+    on('ford|Ford|%s Chassis Cab'%m,'Ford_Super_Duty')
+    L=[('ford:ps',(2011,2013),300,660,m,'6.7L Power Stroke diesel',"The chassis cab's own tune, lower than the pickup's. Ford's 2012 chassis cab guide prints the same.",C11)]
+    if m=='F-350': L.append(('ford:boss62',(2011,2013),316,397,m,'6.2L V8 · over 10,000 lb GVWR',"The 385 hp version is for trucks of 10,000 lb GVWR or less. Ford's 2012 chassis cab guide prints the same.",C11))
+    R(L,site=cab)
+    if m!='F-350':
+        differ('ford:triton68',2005,288,"Wikipedia's Modular engine article, used here, gives 288 hp / 424 lb-ft for 2005 to 2019. Ford's own guides print 362 hp / 457 lb-ft for 2011 to 2016 and say the lower figure comes from new test rules for 2017, so these trucks were probably sold with the higher one.")
+        yn(2017,2017,"The V10's figures drop from 362 hp / 457 lb-ft to 288 / 424 without a change to the engine. Ford's guide says it was re-rated to the latest SAE test and emission standards.",G17)
+on('ford|Ford|Bronco','Ford_Bronco')
+w5='ford:windsor302'
+fill(w5,1994,205,275,BR94,"Ford's 1994 Bronco brochure")
+R([(w5,1995,205,275,'XL / XLT / Eddie Bauer','5.0L V8, manual transmission','',BR95,'n',True),(w5,1995,195,275,'XL / XLT / Eddie Bauer','5.0L V8, automatic transmission','',BR95)],site="Ford's 1995 Bronco brochure")
+yn(1975,1975,'The Sport and Ranger take the two-spoke steering wheel of the F-Series.')
+yn(1995,1995,'The 5.0L V8 is rated at 205 hp with the manual and 195 hp with the automatic. Both make 275 lb-ft.',BR95)
+tm([(PB,'Preferred Equipment Package','The order code that set the trim in the 1990s Bronco: 680A for the XL, 684A for the XLT and 686A for the Eddie Bauer.')],BR95)
+on('ford|Ford|Ranger','Ford_Ranger_(Americas)')
+fill('ford:rangerdiesel',1983,59,90,RS22,'The Ranger Station');fill('ford:rangerdiesel',1985,86,134,RS22,'The Ranger Station')
+# ================================================================ GM
+on('gm|Chevrolet|El Camino','Chevrolet_El_Camino')
+E0,E1,E2=X+'2017/07/1980-Chevrolet-El-Camino.pdf',X+'2017/07/1981-Chevrolet-El-Camino.pdf',X+'2021/08/1982-Chevrolet-El-Camino.pdf'
+s,c,b="gm:sbc305c","gm:buick231","El Camino / Super Sport"
+fill('gm:v6229',1980,115,175,E0,"Chevrolet's 1980 brochure");fill(s,1980,155,240,E0,"Chevrolet's 1980 brochure");fill(c,1981,110,190,E1,"Chevrolet's 1981 brochure")
+R([(c,1980,110,190,b,'231 V6 · California only','',E0),(s,1980,155,230,'El Camino','305 V8 · California only','',E0,None,True)],site="Chevrolet's 1980 El Camino brochure")
+R([('gm:v6229',1982,110,170,b,'229 V6 · not sold in California','',E2),('gm:sbc267',1982,115,200,b,'267 V8 · not sold in California','',E2),(s,1982,150,240,'El Camino','305 V8','',E2),(c,1982,110,190,b,'231 V6 · California only','',E2)],site="Chevrolet's 1982 El Camino brochure")
+yn(1980,1980,'California buyers get a Buick-built 231 V6 in place of the 229, and their own version of the 305 V8.',E0)
+CAB=X+'2023/10/1987-GMC-Caballero.pdf'
+tr([('GMC Caballero',1978,1987,'The same vehicle sold by GMC, which had called it the Sprint before 1978.'),('GMC Caballero Amarillo',1987,1987,'Bright moldings and a two-tone paint treatment.',CAB),('GMC Caballero Diablo',1987,1987,"The sporty one of GMC's three versions.",CAB)])
+yn(1987,1987,"GMC's Caballero comes as the standard model, the Amarillo and the Diablo. A fuel-injected 4.3L V6 is standard and a four-barrel 5.0L V8 is optional.",CAB)
+on('gm|Chevrolet|S-10 Blazer','Chevrolet_S-10_Blazer')
+SB=X+'2022/05/1984-Chevrolet-S-10-Blazer.pdf'
+fill('gm:cav20',1983,83,108,SB,"Chevrolet's 1984 brochure");fill('gm:gm60v6',1983,110,145,SB,"Chevrolet's 1984 brochure")
+R([('gm:isug200',1984,82,101,'S-10 Blazer','1.9L four · California only','Buyers in the other states got the 83 hp 2.0L instead.',SB)],site="Chevrolet's 1984 S-10 Blazer brochure")
+on('gm|GMC|Jimmy','Chevrolet_S-10_Blazer')
+SJ=X+'2017/07/1985-GMC-S-15-Jimmy.pdf'
+R([('gm:ironduke',1985,92,134,'S-15 Jimmy','2.5L four, fuel-injected','',SJ),('gm:gm60v6',1985,115,150,'S-15 Jimmy','2.8L V6','',SJ)],site="GMC's 1985 S-15 Jimmy brochure")
+yn(1985,1985,'A fuel-injected 2.5L four becomes the standard engine, with the 2.8L V6 optional.',SJ)
+eng('gm','lb1','4.3L LB1 V6 (four-barrel)','LB1','V6','g',"The first version of Chevrolet's 4.3L V6 (262 cu in), with a four-barrel carburetor. The fuel-injected LB4 followed.")
+on('gm|GMC|Safari','Chevrolet_Astro')
+SF=X+'2017/07/1985-GMC-Safari.pdf'
+R([('gm:ironduke',1985,92,134,'SL / SLX / SLE','2.5L four, fuel-injected','The standard engine.',SF),('gm:lb1',1985,145,225,'SL / SLX / SLE','4.3L V6, four-barrel (LB1)','Required for the eight-person seating.',SF)],site="GMC's 1985 Safari brochure")
+tr([('SLE',1985,1985,'Top level of the first People Mover: bright trim, two-tone paint choices, full carpet and custom cloth or vinyl seats.'),('SLX',1985,1985,'The middle level, a step up from the SL.')],SF)
+yn(1985,1985,'First year, as a passenger People Mover or a Cargo Mover. The passenger van comes as the SL, SLX or SLE.',SF)
+yn(1985,1985,'Towing: 5,000 lb with the 4.3L V6, 3.73 axle and Heavy-duty Trailering equipment (Z82), 4,000 lb with the 3.42 axle, and 2,000 lb with the 2.5L four. The weights include passengers and cargo.',SF)
+on('gm|Chevrolet|Astro','Chevrolet_Astro');yn(1985,1985,"First year. General Motors' first minivan, sold by GMC as the Safari.")
+# full-size Jimmy
+J5,J6=X+'2017/07/1985-GMC-Jimmy.pdf',X+'2017/08/1986-GMC-Jimmy.pdf'
+veh('gm|GMC|Jimmy (full-size)','','Chevrolet_K5_Blazer',"GMC's version of the full-size Chevrolet Blazer, sold from 1970 to 1991: a short, two-door 4x4 cut down from the half-ton pickup, with a removable roof.",
+    "GMC called it the K-Jimmy from 1983, when the smaller S-15 Jimmy arrived, and the V-Jimmy from 1987. The Yukon replaced it for 1992. The S-15 Jimmy has its own page.",
+    None)
+core.ABOUT['gm|GMC|Jimmy (full-size)']['g']=[['1970–72','First generation','On the shortened pickup chassis. The whole roof came off.'],['1973–91','Second generation','The square body. From 1976 only the rear part of the roof came off.']]
+JW="The article's engine table covers the Blazer and the Jimmy together."
+J='Jimmy'
+R([('gm:atlas14',(1973,1978),105,185,J,'250 inline-six',JW),('gm:sbc307',1973,115,205,J,'307 V8',JW),('gm:atlas15',(1973,1984),160,275,J,'350 V8',JW),('gm:sbc400',(1975,1979),185,300,J,'400 V8',JW),
+   ('gm:sbc305c',(1977,1982),130,240,J,'305 V8, two-barrel',JW),('gm:atlas14',(1979,1982),130,210,J,'250 inline-six',JW),('gm:sbc305c',(1981,1984),155,240,J,'305 V8, California emissions',JW),('gm:sbc305c',(1981,1984),160,235,J,'305 V8, federal emissions',JW),
+   ('gm:lh6',(1982,1984),135,240,J,'6.2L diesel V8',JW),('gm:lh6',(1987,1991),135,240,'V-Jimmy','6.2L diesel V8',JW),('gm:l03',1987,170,260,'V-Jimmy','305 V8, throttle-body injection',JW),('gm:l05',(1987,1991),210,300,'V-Jimmy','350 V8, throttle-body injection',JW)],'u')
+X8='The 1986 brochure prints the same.'
+R([('gm:sbc305c',(1985,1986),160,235,'Sierra / Sierra Classic','305 V8 (LE9) · not sold in California',X8+' Wikipedia gives the same figure.',J5),('gm:atlas15',(1985,1986),165,275,'Sierra / Sierra Classic','350 V8 (LS9) · California only',X8,J5),('gm:lh6',(1985,1986),130,240,'Sierra / Sierra Classic','6.2L diesel V8 (LH6)','Sold in every state for 1985, and outside California for 1986. '+X8,J5)],site="GMC's 1985 Jimmy brochure")
+differ('gm:lh6',1985,130,"GMC's 1985 and 1986 brochures, used here, print 130 hp / 240 lb-ft. Wikipedia gives 135 hp / 240 lb-ft for 1982 to 1991.")
+differ('gm:atlas15',1985,165,"GMC's 1985 and 1986 brochures, used here, print 165 hp / 275 lb-ft. Wikipedia gives 160 hp / 275 lb-ft for 1973 to 1986.")
+tr([('Sierra',1985,1986,'The standard trim: single rectangular headlamps, chromed bumpers, bright mirrors and hubcaps, and vinyl seats.',J5),('Sierra Classic',1985,1986,'The upper trim: dual headlamps, bright moldings, a deluxe instrument panel, a center console, color-keyed carpet and vinyl or velour bucket seats.',J5),
+    ('Casa Grande',1976,1977,'A factory-offered camper by Chinook, with a pop-up roof that raises headroom from 59 to 79.5 inches. About 1,800 were built with its Chevrolet twin, the Blazer Chalet.')])
+tm([(NH,'K-Jimmy and V-Jimmy',"GMC's names for the full-size truck once the S-15 Jimmy arrived for 1983. K became V for 1987."),(NH,'S-15 Jimmy','The smaller, separate truck sold from 1983. It took over the plain Jimmy name for 1992.'),(BS,'Removable roof','The whole roof came off until 1975. From 1976 the front of the cab was fixed and only the rear section came off.'),
+    (EP,'LE9, LS9 and LH6',"GMC's order codes for the 5.0L V8, the 5.7L V8 and the 6.2L diesel in 1985 and 1986. California buyers got the 5.7L instead of the 5.0L.",J5),(BS,'Casa Grande','A Jimmy with a pop-up camper body, built with Chinook in 1976 and 1977.')])
+yn(1970,1970,"First year. The engine choices matched the pickups: 250 and 292 sixes, 307 and 350 V8s. No source was found for their output in the Jimmy.")
+yn(1973,1973,'New square-body truck, larger than before.')
+yn(1976,1976,'The front of the cab becomes fixed, so only the rear roof section comes off. The Casa Grande camper arrives.')
+yn(1985,1985,'The 5.0L V8 is not sold in California, where the 5.7L V8 replaces it. The 6.2L diesel is sold everywhere.',J5)
+yn(1986,1986,'The 6.2L diesel is no longer sold in California.',J6)
+yn(1987,1987,'Renamed the V-Jimmy. Both gasoline V8s get throttle-body fuel injection.')
+yn(1991,1991,'Last full-size Jimmy. The Yukon takes over for 1992.')
+on('gm|Chevrolet|K5 Blazer','Chevrolet_K5_Blazer')
+yn(1969,1969,'First year, with part-time four-wheel drive only. The hardtop, the soft top and even the passenger seat were options.')
+yn(1970,1970,'A rear-wheel-drive version joins, and GMC starts selling its own copy as the Jimmy.')
+differ('gm:lh6',1982,135,"Wikipedia, used here, gives the diesel 135 hp / 240 lb-ft. GMC's 1985 and 1986 brochures for the matching Jimmy print 130 hp / 240 lb-ft.")
+for k in('gm|Chevrolet|Kodiak','gm|GMC|TopKick'):
+    on(k,'Chevrolet_Kodiak');yn(1981,1981,'First year, as the biggest of the C70 (Chevrolet) and C7000 (GMC) medium-duty trucks.')
+# ================================================================ DODGE, PLYMOUTH, JEEP, INTERNATIONAL
+on('stellantis|Dodge|B Series','Dodge_B_series')
+R([('stellantis:flatsix',1949,102,187,'B-1-D (one-ton)','230 flathead six','',X+'2017/01/1949-Dodge-1-Ton-.pdf','u')],site="Dodge's 1949 one-ton truck brochure")
+on('stellantis|Dodge|Dakota');fill('stellantis:amc25',1996,120,145,'https://www.kbb.com/dodge/dakota-regular-cab/1996/specs/','KBB')
+on('stellantis|Dodge|Ramcharger','Dodge_Ramcharger');yn(1981,1981,'Restyled along with the new Dodge Ram pickup, with an egg-crate grille and a fixed steel roof.')
+on('stellantis|Plymouth|Trail Duster','Dodge_Ramcharger');yn(1981,1981,'Restyled along with the Dodge Ram pickup, and dropped after this one year.')
+on('stellantis|Dodge|Ram Van','Dodge_Ram_van');yn(1971,1971,'First year of the full-size B-series van, sold as the Tradesman and Sportsman.')
+on('stellantis|Jeep|Cherokee (SJ)','Jeep_Cherokee_(SJ)');yn(1976,1976,'The Cherokee Chief arrives, with larger fenders and wider axles to fit bigger tires.')
+on('stellantis|Jeep|Wagoneer (SJ)','Jeep_Wagoneer_(SJ)');yn(1974,1974,'Front disc brakes become standard.');yn(1978,1978,'The Limited arrives midway through the year, with Quadra-Trac, air conditioning, power seats and leather.')
+on('vw|International|Travelall','International_Harvester_Travelall');yn(1959,1959,'The A series is revised and becomes the B series.')
+on('ford|Ford|Ranchero','Ford_Ranchero');yn(1966,1966,'Falcon front sheet metal and trim on a modified station wagon platform. Late 1966 trucks have the Fairlane front end.')
+# ================================================================ STUDEBAKER TRUCKS
+SDC="The Studebaker Drivers Club's truck history"
+eng('independents','stude226','217 / 226 cu in Studebaker Commander six','226','I6','g','The side-valve Commander six in its 217 and 226 cu in sizes, used in Studebaker trucks from 1937 to 1949. It grew to 245 cu in at the end of 1948.')
+eng('independents','stude233','233 cu in Studebaker V8','233','V8','g',"Studebaker's first overhead-valve V8. In trucks it went to export models from 1951 and to American buyers in 1954.")
+eng('independents','hercjxd','320 cu in Hercules JXD six','JXD','I6','g',"A side-valve six built by Hercules. It powered Studebaker's 2½-ton US6 military trucks.")
+eng('independents','dd159','159 cu in Detroit Diesel two-stroke','3-53','I3','d',"The three-cylinder version of GM's 53-series two-stroke diesel, offered in Studebaker's 1963 and 1964 one-ton and 1½-ton trucks.")
+s170,s185,s226,s245,s224,s259,s289='independents:stude170','independents:stude185','independents:stude226','independents:stude245','independents:stude224','independents:stude259','independents:stude289'
+def SR(L): R([(e,y,h,0,t,x,n,STU,'u',True) for e,y,h,t,x,n in L],site=SDC)
+on('independents|Studebaker|E-Series trucks','Studebaker_E-series_truck')
+SR([(s185,(1956,1958),92,'Half-ton and ¾-ton','185 Champion six',''),(s245,1956,102,'Half-ton to one-ton','246 Commander six',''),(s224,1956,140,'Half-ton and ¾-ton','224 V8',''),(s224,1956,160,'Half-ton and ¾-ton','224 V8, four-barrel, optional',''),
+    (s259,1956,156,'One-ton to two-ton','259 V8',''),(s259,1956,175,'One-ton to two-ton','259 V8, four-barrel, optional',''),(s245,(1957,1958),106,'Half-ton to two-ton','246 Commander six',''),
+    (s259,(1957,1958),170,'Half-ton to two-ton','259 V8',''),(s259,(1957,1958),178,'Half-ton to two-ton','259 V8, four-barrel, optional',''),(s289,(1957,1958),182,'3E40 heavy-duty two-ton','289 heavy-duty V8',''),(s289,(1957,1958),192,'3E40 heavy-duty two-ton','289 heavy-duty V8, four-barrel, optional',''),
+    (s170,1959,90,'Half-ton (Scotsman and 4E5)','170 Champion six',''),(s245,1959,118,'Half-ton to 1½-ton','246 Commander six',''),(s259,1959,180,'Scotsman 4E2','259 V8',''),(s289,1959,210,'Half-ton to two-ton','289 V8',''),(s289,1959,225,'Half-ton to two-ton','289 V8, four-barrel, optional',''),
+    (s245,1960,118,'Transtar one-ton and 1½-ton','246 Commander six',''),(s259,(1960,1964),180,'Transtar one-ton and 1½-ton','259 V8',''),(s289,(1960,1964),210,'Transtar two-ton · optional from one-ton','289 heavy-duty V8',''),('independents:dd159',(1963,1964),97,'8E15 one-ton / 8E25 1½-ton','159 Detroit Diesel 3-53','')])
+yn(1957,1957,'The 3E40, a new heavy-duty two-ton, brings the 289 V8 to the truck line.',STU)
+yn(1958,1958,'Half-ton to one-ton four-wheel-drive trucks join the catalog, along with the bare-bones Scotsman.',STU)
+yn(1960,1960,'The half-ton and ¾-ton trucks become the Champ, which has its own page. The Transtar name stays on the one-ton and bigger trucks.',STU)
+yn(1961,1961,'The old Commander six is dropped, so the bigger Transtars come only with V8s.',STU)
+on('independents|Studebaker|Champ','Studebaker_Champ')
+SR([(s259,(1960,1964),180,'Champ','259 V8',''),(s289,(1960,1964),210,'Champ','289 V8, optional','')])
+differ(s245,1960,110,"Wikipedia, used here, gives the 245 six 110 hp. The Studebaker Drivers Club's truck history lists it at 118 hp for 1959 and 1960.")
+differ(s170,1961,112,"Wikipedia, used here, gives the overhead-valve 170 six 112 hp. The Studebaker Drivers Club's truck history lists it at 110 hp for 1961 to 1964.")
+yn(1961,1961,'The 170 six gets overhead valves. A wide Spaceside bed is offered, made with tooling bought from Dodge.',STU)
+tr([('Zip Van (8E5FC)',1964,1964,'A forward-control delivery van on an 85-inch wheelbase, with the 110 hp six.')],STU)
+M='independents|Studebaker|M Series trucks'
+veh(M,'',None,"Studebaker's trucks from 1941 to 1948, with a cab that shared panels and a dashboard with the 1941 Champion car. The M5 half-ton was the farm pickup of the line.",
+    "Studebaker's adverts called the half-ton pickup the Coupe-Express, although it shares nothing with the 1937 to 1939 car-based one.")
+SR([(s170,(1941,1942),80,'M5 half-ton / M15 one-ton','170 Champion six',''),(s170,(1945,1948),80,'M5 half-ton (from 1946) / M15 one-ton','170 Champion six',''),(s226,(1941,1942),94,'M16 1½-ton','226 Commander six',''),(s226,(1946,1948),94,'M16 1½-ton / M17 two-ton','226 Commander six',''),('independents:hercjxd',(1941,1945),86,'US6 2½-ton military truck','320 Hercules JXD six','')])
+tr([('M5',1941,1948,'Half-ton on a 113-inch wheelbase, most often with a 6½-foot pickup box.'),('M15',1941,1948,'One-ton, on wheelbases of 120 inches and up. The shortest came with an 8-foot pickup box.'),('M16',1941,1948,'1½-ton with the bigger Commander six.'),('M17',1946,1948,'Two-ton, added after the war.'),
+    ('DeLuxe',1941,1948,'Stainless grille bars, bright side moldings and body-colored fenders. Standard trucks had a painted grille and black fenders.'),('US6',1941,1945,"A 2½-ton 6x6 or 6x4 built for the Army with a modified M-series cab. More than 100,000 went to the Soviet Union under Lend-Lease."),('US6 open cab',1942,1943,'A version without a roof, built at the Army\'s request. 10,006 were made.')],STU)
+tm([(NH,'M Series',"Studebaker's 1941 to 1948 truck line. The number after the M gives the size: M5 half-ton, M15 one-ton, M16 1½-ton and M17 two-ton."),(BS,'Interchangeable fenders','The front fender on one side also fits the rear of the same side, which saved tooling.'),(NH,'Coupe-Express',"The name Studebaker's adverts used for the half-ton pickup. It began with the car-based pickup of 1937 to 1939."),(NH,'Lend-Lease','The wartime program that supplied the Allies. It took most of the US6 trucks to the Soviet Union.')],STU)
+yn(1941,1941,'New line of light and medium trucks. Production began in November 1940.',STU);yn(1942,1942,'The last trucks before the wartime stop had their bright trim painted black.',STU);yn(1948,1948,'Last year. 19,316 were built in the first three months, before the 2R trucks took over.',STU)
+notsold([],'') if 0 else None
+R2='independents|Studebaker|2R and 3R trucks'
+veh(R2,'',None,"Studebaker's trucks from 1949 to 1954, styled by Robert Bourke of Raymond Loewy's studio. They were the first American trucks without exposed running boards, and the pickup bed was smooth inside and out.",
+    "The model number gives the size and engine: 2R5 is a half-ton with the Champion six, and 2R6 is the same truck with the bigger Commander six. The 1954 trucks became the 3R.")
+SR([(s170,(1949,1953),85,'2R5 / 2R10 / 2R15','170 Champion six',''),(s226,1949,94,'2R16 1½-ton / 2R17 two-ton','226 Commander six',''),(s245,(1950,1953),102,'2R6 / 2R11 / 2R14 / 2R16A / 2R17A','246 Commander six',''),('independents:stude233',(1951,1953),120,'2R28 1½-ton · four-wheel drive, export only','233 V8',''),
+    (s170,1954,85,'3R5 / 3R10 / 3R15','170 Champion six',''),(s245,1954,102,'3R6 / 3R11 / 3R14 / 3R16 / 3R17','246 Commander six',''),('independents:stude233',1954,127,'3R28 1½-ton / 3R38 two-ton','233 V8','')])
+tr([('2R5',1949,1953,'Half-ton on a 112-inch wheelbase, most with a 6½-foot box. The October 1949 list price was $1,262.'),('2R6',1950,1953,'The half-ton with the 102 hp Commander six.'),('2R10',1949,1953,'¾-ton on a 122-inch wheelbase, with an 8-foot pickup or stake body.'),('2R11',1950,1953,'The ¾-ton with the Commander six.'),('2R15',1949,1953,'One-ton with the Champion six.'),('2R16 / 2R17',1949,1953,'The 1½-ton and two-ton trucks. An A was added to the name when the bigger 102 hp six arrived.'),
+    ('2R28',1951,1953,'An export truck with right-hand drive, four-wheel drive and the V8, believed to have been built for the Indian Army.'),('3R5 / 3R6',1954,1954,'The 1954 half-tons. The 3R5 pickup listed at $1,372.'),('3R28 / 3R38',1954,1954,"The first V8 trucks Studebaker sold at home, at 1½ and two tons.")],STU)
+tm([(NH,'2R and 3R',"Studebaker's second post-war truck design. An earlier design was dropped, which is why the line starts at 2."),(EP,'Econ-o-miser','The truck name for the 170 cu in Champion six.'),(EP,'Power-Plus','The truck name for the Commander six, and later for the 259 V8.'),(BS,'Double-walled bed','The 2R pickup box has smooth panels inside and out, so a shifting load does not dent the outside.')],STU)
+yn(1949,1949,'New truck, on sale from early 1948 as a 1949 model. Studebaker built 67,981 trucks in 1948, its record.',STU);yn(1950,1950,'The 102 hp Commander six is offered in the half-ton to one-ton trucks as the 2R6, 2R11 and 2R14.',STU)
+yn(1954,1954,"Facelift, and the first V8s in Studebaker's domestic truck line. Built for only eight months.",STU)
+CE='independents|Studebaker|Coupe-Express'
+veh(CE,'',None,"A car-based pickup from 1937 to 1939, built from Studebaker's passenger car with a separate double-walled bed.",
+    "Studebaker listed it as a car, not a truck. A few 1937 station wagons with wooden bodies were built on it too.")
+SR([(s226,1937,85,'J5','217 Studebaker six',''),(s226,(1938,1939),90,'K5 (1938) / L5 (1939)','226 Commander six','')])
+tr([('J5',1937,1937,'The first year. 3,500 were built: 3,125 in South Bend and 375 in California.'),('K5',1938,1938,'Restyled with the 1938 cars. 1,000 were built.'),('L5',1939,1939,'Restyled with the 1939 cars. 1,200 were built, and then it was dropped.')],STU)
+tm([(NH,'J5, K5 and L5','The model codes for 1937, 1938 and 1939.'),(BS,'Double-walled bed','The bed has separate inner and outer panels, well ahead of most pickups.'),(BS,'Wind wings','Small swiveling front windows. No other American truck had them until after the Second World War.')],STU)
+yn(1937,1937,'First year, built from January to July.',STU);yn(1939,1939,'Last year. Production ended in August 1939.',STU)

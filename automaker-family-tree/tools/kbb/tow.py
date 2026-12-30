@@ -1,6 +1,6 @@
-# v240: factory tow charts, by configuration. Rows come from the research file (job2) or, where marked, straight from the same guide.
+# v241: factory tow charts, by configuration. Rows come from the research file (job2) or, where marked, straight from the same guide.
 import json,re,collections
-V='/tmp/claude-0/s/476234644542/scratchpad/v240/'
+V='/tmp/claude-0/s/476234644542/scratchpad/v241/'
 J=[json.loads(l) for l in open('/root/.claude/uploads/4f000660-2808-5bba-92ad-a40b342fd3f2/4eb4b957-job2.jsonl')]
 PD={u:n for n,u in (l.split() for l in open(V+'pdfs/ix.txt'))};U={n:u for u,n in PD.items()}
 def txt(n):

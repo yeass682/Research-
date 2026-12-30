@@ -1,8 +1,8 @@
 import sys,json,re,io,contextlib
-sys.path.insert(0,'/tmp/claude-0/s/476234644542/scratchpad/gen/v240')
+sys.path.insert(0,'/tmp/claude-0/s/476234644542/scratchpad/gen/v241')
 import core,g1
 S='/tmp/claude-0/s/476234644542/scratchpad/'
-O=json.load(open(S+'v240/opt.json'));K=json.load(open(S+'v225/kbb.json'));B=json.load(open(S+'v240/base_pw.json'))
+O=json.load(open(S+'v241/opt.json'));K=json.load(open(S+'v225/kbb.json'));B=json.load(open(S+'v241/base_pw.json'))
 R={}
 for r in B: R.setdefault(r[0],[]).append((r[1],r[2],r[3],r[4]))
 key={}
