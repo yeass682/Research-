@@ -1,28 +1,35 @@
-"""second sources for rows that were already there, from the pages read for v241"""
+"""second sources for rows that were already there, from the pages read for v242"""
 import json
 def build(H_AL,core,g1,RENAME):
-    B=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v241/base_full.json'))
-    F='ford|Ford|';V=[]
+    B=json.load(open('/tmp/claude-0/s/476234644542/scratchpad/v242/base_full.json'))
+    V=[]
     def v(k,e,y,h,t,u,s): V.append((k,e,y,h,t,u,s))
-    b90,b93,b57=("Ford's 1990 brochure","Ford's 1993 brochure","Ford's 1957 brochure")
-    for m in('F-250','F-350'):
-        for e,h,t in(('ford:windsor58',210,315),('ford:v460',230,390),('ford:idi',180,345)): v(F+m,e,1990,h,t,g1.B90,b90)
-        for e,h,t in(('ford:windsor58',200,310),('ford:v460',230,390),('ford:idi',185,360),('ford:i6300',145,265)): v(F+m,e,1993,h,t,g1.B93,b93)
-    v(F+'F-150','ford:windsor302',1990,185,270,g1.B90,b90);v(F+'F-150','ford:windsor302',1993,185,270,g1.B93,b93)
-    v(F+'F-100','ford:mileage6',1957,139,207,g1.B57,b57);v(F+'F-100','ford:yblock',1957,171,260,g1.B57,b57)
-    for m in('F-100','F-250'): v(F+m,'ford:six240',1966,150,234,g1.B66,"Ford's 1966 brochure")
-    v(F+'Bronco','ford:windsor58',1994,210,325,g1.BR94,"Ford's brochure");v(F+'Bronco','ford:windsor58',1995,210,325,g1.BR95,"Ford's brochure")
-    C='https://content.fordpro.com/content/dam/fordpro/us/en-us/pdf/towing-guides/Ford_Linc_'
-    for m in('F-450 Chassis Cab','F-550 Chassis Cab'):
-        for y,u in((2011,g1.C11),(2012,g1.C12),(2013,g1.G13),(2014,C+'14RVTTowGuide.pdf'),(2015,C+'15RVTTowGuide.pdf'),(2016,g1.X+'2022/05/2016-Ford-RV-Trailer-Towing-Guide.pdf')): v(F+m,'ford:triton68',y,362,457,u,"Ford's guides")
-        v(F+m,'ford:triton68',2017,288,424,g1.G17,"Ford's 2017 chassis cab guide");v(F+m,'ford:triton68',2000,310,425,'https://blueovaltrucks.com/tech/pdf_documents/2000_ford_towing_guide.pdf',"Ford's 2000 towing guide")
-    for m in('F-350','F-450','F-550'): v(F+m+' Chassis Cab','ford:ps',2017,330,750,g1.G17,"Ford's 2017 chassis cab guide")
-    v(F+'E-Series','ford:triton542v',2000,255,350,'https://blueovaltrucks.com/tech/pdf_documents/2000_ford_towing_guide.pdf',"Ford's 2000 towing guide")
-    G='gm|Chevrolet|El Camino'
-    v(G,'gm:v6229',1981,110,170,g1.E1,"Chevrolet's brochure");v(G,'gm:sbc267',1981,115,200,g1.E1,"Chevrolet's brochure")
-    v('independents|Studebaker|Champ','independents:stude170',1960,90,0,g1.STU,'The Studebaker Drivers Club')
-    for e,h in(('stude245',102),('stude224',140),('stude185',92),('stude259',156)): v('independents|Studebaker|E-Series trucks','independents:'+e,1955,h,0,g1.STU,'The Studebaker Drivers Club')
-    v('independents|Studebaker|E-Series trucks','independents:dd212',1962,130,0,g1.STU,'The Studebaker Drivers Club')
+    M='ford|Mercury|';A='stellantis|AMC|';O='gm|Oldsmobile|';F='ford|Ford|';m64,m66,m71="Mercury's 1964 brochure","Mercury's 1966 brochure","Mercury's 1971 brochure"
+    for h,t in((240,350),(285,370)): v(M+'Cougar','ford:boss351',1971,h,t,g1.M71,m71)
+    v(M+'Cougar','ford:cj429',1971,370,450,g1.M71,m71)
+    for h,t in((320,460),(360,480)): v(M+'Marquis','ford:v460',1971,h,t,g1.M71,m71)
+    for h,t in((100,148),(115,180)): v(M+'Comet','ford:thrift6',1971,h,t,g1.M71,m71)
+    v(M+'Comet','ford:thrift6',1964,101,156,g1.M64,m64);v(M+'Cyclone','ford:windsor302',1964,210,300,g1.M64,m64)
+    v(M+'Comet','ford:thrift6',1966,120,190,g1.M66,m66)
+    for k in('Comet','Cyclone'):
+        v(M+k,'ford:windsor302',1966,200,282,g1.M66,m66)
+        for h,t in((265,401),(275,405)): v(M+k,'ford:fe',1966,h,t,g1.M66,m66)
+    v(M+'Cyclone','ford:fe',1966,335,427,g1.M66,m66)
+    ob="Oldsmobile's 1966 brochure"
+    v(O+'Toronado','gm:oldsv8',1966,385,475,g1.O66,ob);v(O+'4-4-2','gm:oldsv8',1966,350,440,g1.O66,ob)
+    a70,a71,a72=["AMC's %d brochure"%y for y in(1970,1971,1972)];S6,V8='stellantis:amcsix','stellantis:amcv8'
+    v(A+'Hornet',V8,1970,210,305,g1.A70,a70)
+    for k in('Hornet','Gremlin'):
+        v(A+k,S6,1970,128,182,g1.A70,a70);v(A+k,S6,1970,145,215,g1.A70,a70)
+    v(A+'Gremlin',V8,1972,150,245,g1.A72,a72);v(A+'Matador',V8,1972,150,245,g1.A72,a72);v(A+'Javelin',V8,1972,150,245,g1.A72,a72)
+    v(A+'Ambassador',V8,1970,210,305,g1.A70,a70);v(A+'Ambassador',V8,1970,325,420,g1.A70,a70)
+    v(A+'Javelin',V8,1970,245,365,g1.A70,a70);v(A+'Javelin',V8,1971,330,430,g1.A71,a71);v(A+'AMX',V8,1970,325,420,g1.A70,a70)
+    for h,t in((210,305),(245,365),(325,420),(340,430)): v(A+'Rebel',V8,1970,h,t,g1.A70,a70)
+    WK=core.W;C='gm|Chevrolet|Caprice'
+    v('gm|Buick|Riviera','gm:buickv8',1967,360,475,WK+'Buick_Riviera','Wikipedia');v('gm|Buick|Century','gm:b33',1992,160,185,WK+'Buick_Century','Wikipedia');v('gm|Buick|Century','gm:v3100',1994,160,185,WK+'Buick_Century','Wikipedia')
+    v(C,'gm:atlas15',1976,145,250,WK+'Chevrolet_Caprice','Wikipedia');v(C,'gm:sbc400',1976,175,305,WK+'Chevrolet_Caprice','Wikipedia');v(C,'gm:sbc400',1974,150,295,WK+'Chevrolet_Caprice','Wikipedia')
+    X=F+'Mustang';st='Steeda'
+    for e,y,h,t in(('ford:cologne2829',1979,109,142),('ford:windsor302',1979,139,250),('ford:windsor302',1983,175,245),('ford:lima23t',1984,175,210),('ford:windsor302',1985,210,270),('ford:windsor302',1986,200,285)): v(X,e,y,h,t,g1.STD,st)
     host=lambda u:(u or '').split('/')[2] if u else ''
     M={}
     for k,e,y,h,t,u,s in V:
@@ -35,13 +42,6 @@ def build(H_AL,core,g1,RENAME):
     out={}
     for key,L in M.items():
         r=L[0][3];ys=sorted({x[0] for x in L});out[key]=['u'+L[0][1],'' if len(ys)==r[3]-r[2]+1 else ', '.join(map(str,ys[:-1]))+' and '+str(ys[-1]) if len(ys)>1 else str(ys[0]),L[0][2]]
-    n=lambda e,k,a,b,h,t,u,y,s: out.__setitem__('|'.join(map(str,[e,k,a,b,h,t])),['u'+u,y,s])
-    s70="Ford's 1970 sales book"
-    for m in('F-100','F-250','F-350'):
-        n('ford:six240',F+m,1967,1971,150,234,g1.B70,'1970',s70);n('ford:fetruck',F+m,1968,1971,215,327,g1.B70,'1970',s70);n('ford:fetruck',F+m,1968,1971,255,376,g1.B70,'1970',s70)
-        n('ford:i6300',F+m,1968,1971,165,294,g1.VIN(71),'',"FORDification's VIN tables") if 0 else None
-    n('ford:windsor302',F+'F-100',1969,1971,205,300,g1.B70,'1970',s70)
-    n('gm:sbc305c','gm|GMC|Jimmy (full-size)',1985,1986,160,235,core.W+'Chevrolet_K5_Blazer','','Wikipedia')
     for a,b in RENAME.items():
         if a in H_AL: out.setdefault(b,H_AL[a])
     out={k:x for k,x in out.items() if k not in H_AL}
